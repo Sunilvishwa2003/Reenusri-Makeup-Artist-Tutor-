@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-background: #fff8f3;
+  --color-primary: #b76e79;
+  --color-secondary: #e8c4c4;
+  --color-accent: #c6a15b;
+  --color-text: #292323;
+  --color-surface: #ffffff;
+
+  --color-action: #884654;
+  --color-action-hover: #723743;
+  --color-muted: #655458;
+  --color-line: #ebd9d6;
+  --color-control: #a17179;
+  --color-focus: #834153;
+  --color-error: #9c263f;
+  --color-inverse: #321521;
+  --color-whatsapp: #216849;
+  --color-whatsapp-hover: #19523a;
+  --shadow-soft: 0 14px 32px -24px rgb(71 31 45 / 28%);
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), Arial, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-text antialiased;
+  }
+
+  ::selection {
+    @apply bg-secondary text-text;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-color, var(--color-focus));
+    outline-offset: 4px;
+  }
+}
+
+@utility on-inverse {
+  --focus-color: var(--color-secondary);
+}
