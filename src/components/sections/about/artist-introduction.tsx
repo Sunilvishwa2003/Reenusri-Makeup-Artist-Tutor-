@@ -5,15 +5,18 @@ import { EditorialPhoto } from "@/components/ui/editorial-photo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { publicPages } from "@/lib/site";
 import type { ArtistProfile } from "@/types/about";
+import type { SitePhoto } from "@/types/site";
 
 interface ArtistIntroductionProps {
-  profile: ArtistProfile;
+  profile: Omit<ArtistProfile, "portrait"> & { portrait?: Pick<SitePhoto, "src" | "alt" | "caption"> };
+  headingId?: string;
+  bookingHref?: string;
 }
 
-export function ArtistIntroduction({ profile }: Readonly<ArtistIntroductionProps>) {
+export function ArtistIntroduction({ profile, headingId = "artist-name", bookingHref = publicPages.booking.href }: Readonly<ArtistIntroductionProps>) {
   const { name, professionalTitle, biography, introduction, biographyApproved, portrait } = profile;
   return (
-    <section aria-labelledby="artist-name" className="bg-surface">
+    <section aria-labelledby={headingId} className="bg-surface">
       <Container className={`grid items-center gap-8 py-12 sm:py-16 lg:gap-20 ${portrait ? "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : ""}`}>
         {portrait && (
           <EditorialPhoto
@@ -25,7 +28,7 @@ export function ArtistIntroduction({ profile }: Readonly<ArtistIntroductionProps
           />
         )}
         <div className="min-w-0 [overflow-wrap:anywhere]">
-          <SectionHeading eyebrow={professionalTitle} id="artist-name" title={name} />
+          <SectionHeading eyebrow={professionalTitle || undefined} id={headingId} title={name} />
           {(biography || introduction) && (
             <div className="mt-5 max-w-lg space-y-4 leading-relaxed text-muted sm:text-lg">
               {biography && <p>{biography}</p>}
@@ -34,7 +37,7 @@ export function ArtistIntroduction({ profile }: Readonly<ArtistIntroductionProps
           )}
           {!biographyApproved && <Badge className="mt-4" tone="rose">Biography pending approval</Badge>}
           <div className="mt-6">
-            <ButtonLink href={publicPages.booking.href}>Book Appointment</ButtonLink>
+            <ButtonLink href={bookingHref}>Book Appointment</ButtonLink>
           </div>
         </div>
       </Container>

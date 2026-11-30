@@ -8,17 +8,19 @@ const strengthIcons = { brush: Brush, heart: Heart, graduation: GraduationCap, s
 
 interface WhyChooseUsProps {
   strengths: readonly BrandStrength[];
+  title?: string;
+  description?: string;
 }
 
-export function WhyChooseUs({ strengths }: Readonly<WhyChooseUsProps>) {
+export function WhyChooseUs({ strengths, title, description }: Readonly<WhyChooseUsProps>) {
   const approved = strengths.filter(({ approved }) => approved);
-  if (!approved.length) return null;
+  if (!approved.length && !title && !description) return null;
 
   return (
     <section aria-labelledby="strengths-title" className="border-y border-line bg-background">
       <Container className="py-14 sm:py-20">
-        <SectionHeading align="center" id="strengths-title" title="Why choose us" />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading align="center" description={description} id="strengths-title" title={title ?? "Why choose us"} />
+        {approved.length > 0 && <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {approved.map(({ id, icon, title, description }) => {
             const Icon = strengthIcons[icon];
             return (
@@ -29,7 +31,7 @@ export function WhyChooseUs({ strengths }: Readonly<WhyChooseUsProps>) {
               </Card>
             );
           })}
-        </ul>
+        </ul>}
       </Container>
     </section>
   );

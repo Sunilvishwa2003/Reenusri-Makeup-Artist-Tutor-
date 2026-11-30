@@ -7,8 +7,10 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input, Select, Textarea } from "@/components/ui/form-field";
 import {
-  heroFieldLimits, homeSectionKeys, homeSections, maxHomeItems, type HomeItem, type HomeSection, type StoredHomeContent,
-} from "@/lib/validation/home-content";
+  heroFieldLimits, homeSectionKeys, homeSections, maxHomeItems, type HomeSection,
+} from "@/lib/home-editor-fields";
+import type { HomeItem, StoredHomeContent } from "@/lib/validation/home-content";
+import { serviceCategories } from "@/types/service";
 
 const sections = ["hero", ...homeSectionKeys] as const;
 const sectionHeadingId = "editor-section";
@@ -47,6 +49,11 @@ function ItemListEditor({ section, items, onChange }: Readonly<ItemListEditorPro
           <Plus aria-hidden="true" size={16} /> Add {settings.item}
         </Button>
       </div>
+      {section === "services" && (
+        <p className="max-w-2xl text-sm leading-relaxed text-muted">
+          Service edits are visible in development. The public homepage uses approved catalog copy and the featured order selected here.
+        </p>
+      )}
       {items.length === 0 && <EmptyState title="This section has no items yet." />}
       {items.map((item, index) => (
         <fieldset className="grid min-w-0 gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6" key={item.id}>
@@ -58,7 +65,16 @@ function ItemListEditor({ section, items, onChange }: Readonly<ItemListEditorPro
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label={settings.name} maxLength={100} onChange={(event) => updateItem(item.id, { name: event.target.value })} required value={item.name} />
-            <Input label={settings.label} maxLength={80} onChange={(event) => updateItem(item.id, { label: event.target.value })} value={item.label} />
+            {section === "services" ? (
+              <Select
+                label="Service category"
+                onChange={(event) => updateItem(item.id, { category: serviceCategories.find((category) => category === event.target.value) })}
+                value={item.category ?? ""}
+              >
+                <option value="">Use catalog or draft default</option>
+                {serviceCategories.map((category) => <option key={category} value={category}>{category}</option>)}
+              </Select>
+            ) : <Input label={settings.label} maxLength={80} onChange={(event) => updateItem(item.id, { label: event.target.value })} value={item.label} />}
           </div>
           <Textarea label={settings.details} maxLength={600} onChange={(event) => updateItem(item.id, { details: event.target.value })} required={section === "testimonials"} rows={3} value={item.details} />
           <div className="grid gap-4 sm:grid-cols-2">

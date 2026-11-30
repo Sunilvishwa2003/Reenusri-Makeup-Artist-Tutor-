@@ -1,43 +1,28 @@
-import { Brush, Camera, Heart, Layers, Scissors, Sparkles } from "lucide-react";
-import { ServiceCard } from "@/components/business/service-card";
+import { ServiceListingCard } from "@/components/sections/services/service-listing-card";
+import { ServicesGrid } from "@/components/sections/services/services-grid";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { publicPages } from "@/lib/site";
-import type { HomeItem } from "@/lib/validation/home-content";
-import { toCardContent } from "./card-content";
+import type { Service } from "@/types/service";
 
-const serviceIcons = [Brush, Heart, Sparkles, Camera, Layers, Scissors];
-
-interface FeaturedServicesProps {
-  items: readonly HomeItem[];
-}
-
-export function FeaturedServices({ items }: Readonly<FeaturedServicesProps>) {
+export function FeaturedServices({ items, title = "Featured makeup services", description, actionLabel = "View All Services" }: Readonly<{
+  items: readonly Service[]; title?: string; description?: string; actionLabel?: string;
+}>) {
   return (
     <section aria-labelledby="services-title" id="featured-services">
       <Container className="py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading id="services-title" title="Featured makeup services" />
-          <ButtonLink href={publicPages.services.href} variant="outline">View All Services</ButtonLink>
+          <SectionHeading description={description} id="services-title" title={title} />
+          <ButtonLink href={publicPages.services.href} variant="outline">{actionLabel}</ButtonLink>
         </div>
         {items.length ? (
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item, index) => {
-              const Icon = serviceIcons[index % serviceIcons.length];
-              return (
-                <ServiceCard
-                  as="li"
-                  bookingCta={{ href: publicPages.booking.href, label: "Book Appointment" }}
-                  cta={{ href: publicPages.services.href, label: "View Details" }}
-                  icon={<Icon size={23} strokeWidth={1.55} />}
-                  key={item.id}
-                  {...toCardContent(item)}
-                />
-              );
-            })}
-          </ul>
+          <div className="mt-8">
+            <ServicesGrid>
+              {items.map((service) => <ServiceListingCard key={service.id} reserveMedia service={service} />)}
+            </ServicesGrid>
+          </div>
         ) : <EmptyState className="mt-6" description={publicPages.services.description} title="Service details coming soon" />}
       </Container>
     </section>

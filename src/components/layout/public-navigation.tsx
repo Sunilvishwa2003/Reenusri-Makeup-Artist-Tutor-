@@ -48,7 +48,7 @@ export function PublicNavigation() {
 
       <nav
         aria-label="Primary"
-        className={`${isOpen ? "block" : "hidden"} absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-line bg-surface px-4 py-3 shadow-soft sm:px-8 lg:static lg:block lg:max-h-none lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none`}
+        className={`${isOpen ? "motion-menu-enter block" : "hidden"} absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-line bg-surface px-4 py-3 shadow-soft sm:px-8 lg:static lg:block lg:max-h-none lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none`}
         id="primary-navigation"
       >
         <ul className="flex flex-col items-stretch gap-1 lg:flex-row lg:items-center lg:gap-3 xl:gap-5">

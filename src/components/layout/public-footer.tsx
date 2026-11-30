@@ -1,17 +1,20 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/layout/brand-logo";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { publicPages, siteName } from "@/lib/site";
+import { publishedSitePolicies } from "@/lib/site-policies";
 
 const footerLinks = [publicPages.about, publicPages.courses, publicPages.testimonials, publicPages.contact];
 
-export function PublicFooter({ hasFloatingContact = false }: Readonly<{ hasFloatingContact?: boolean }>) {
+export function PublicFooter({ hasFloatingContact = false, businessName = siteName, logo }: Readonly<{ hasFloatingContact?: boolean; businessName?: string; logo?: { src: string; alt: string } }>) {
   return (
     <footer className="border-t border-line bg-surface">
       <Container className={`flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-8 ${hasFloatingContact ? "pb-22" : "pb-8"}`}>
-        <Link className="flex min-h-11 items-center font-display text-xl text-inverse hover:text-action" href="/">{siteName}</Link>
+        <Link aria-label={`${businessName} home`} className="flex min-h-11 min-w-0 items-center font-display text-xl text-inverse [overflow-wrap:anywhere] hover:text-action" href="/"><BrandLogo businessName={businessName} compact logo={logo} /></Link>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6">
-            {footerLinks.map(({ href, title }) => (
+            {[...footerLinks, ...publishedSitePolicies()].map(({ href, title }) => (
               <li key={href}>
                 <Link
                   className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-action"
@@ -23,6 +26,13 @@ export function PublicFooter({ hasFloatingContact = false }: Readonly<{ hasFloat
             ))}
           </ul>
         </nav>
+        <ButtonLink href="/admin" prefetch={false} size="sm" variant="outline">
+          Admin Dashboard
+        </ButtonLink>
+        <address className="w-full border-t border-line pt-4 text-sm not-italic text-muted">
+          <span className="font-semibold text-inverse">Reensmakeover Bridal Studio And Saloon</span>
+          <span className="block">22-a 1st Floor, Ambedkar Street, Shivaprakasham Rice Mundy Building, Sathy Rd, Ganapathy, Coimbatore, Tamil Nadu 641006, India</span>
+        </address>
       </Container>
     </footer>
   );

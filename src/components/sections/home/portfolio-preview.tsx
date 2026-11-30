@@ -9,16 +9,19 @@ import { toCardContent } from "./card-content";
 
 interface PortfolioPreviewProps {
   items: readonly HomeItem[];
+  title?: string;
+  description?: string;
+  actionLabel?: string;
 }
 
-export function PortfolioPreview({ items }: Readonly<PortfolioPreviewProps>) {
+export function PortfolioPreview({ items, title = "Portfolio preview", description, actionLabel = "View Full Portfolio" }: Readonly<PortfolioPreviewProps>) {
   const columns = items.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : items.length === 2 ? "mx-auto max-w-4xl sm:grid-cols-2" : "mx-auto max-w-md";
   return (
     <section aria-labelledby="portfolio-title" className="border-y border-line bg-secondary/35" id="portfolio-preview">
       <Container className="py-14 sm:py-20">
-        <SectionHeading align="center" id="portfolio-title" title="Portfolio preview" />
+        <SectionHeading align="center" description={description} id="portfolio-title" title={title} />
         {items.length ? (
-          <ul className={`mt-8 grid gap-4 sm:gap-6 ${columns}`}>
+          <ul className={`motion-stagger mt-8 grid gap-4 sm:gap-6 ${columns}`}>
             {items.map((item) => (
               <PortfolioCard
                 as="li"
@@ -30,7 +33,7 @@ export function PortfolioPreview({ items }: Readonly<PortfolioPreviewProps>) {
           </ul>
         ) : <EmptyState className="mt-6" description={publicPages.portfolio.description} title="Portfolio coming soon" />}
         <div className="mt-7 text-center">
-          <ButtonLink href={publicPages.portfolio.href} variant="outline">View Full Portfolio</ButtonLink>
+          <ButtonLink href={publicPages.portfolio.href} variant="outline">{actionLabel}</ButtonLink>
         </div>
       </Container>
     </section>

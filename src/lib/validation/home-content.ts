@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defaultHeroCopy } from "@/data/homepage";
-
-export const heroFieldLimits = { headline: 96, description: 240 } as const;
+import { heroFieldLimits, homeSectionKeys, maxHomeItems } from "@/lib/home-editor-fields";
+import { serviceCategories, type FeaturedServiceDraft } from "@/types/service";
 
 const heroCopySchema = z.object({
   headline: z.string().trim().min(1, "Enter the homepage headline.").max(heroFieldLimits.headline),
@@ -15,17 +15,6 @@ const imageSource = z.string().trim().max(600).refine((source) => {
   const url = URL.parse(source);
   return /^https:\/\//i.test(source) && url?.protocol === "https:" && !url.username && !url.password;
 }, "Use an HTTPS image URL or a file in /images/.");
-
-export const homeSections = {
-  services: { title: "Featured services", item: "service", name: "Service name", details: "Description", label: "Category or sample label" },
-  portfolio: { title: "Portfolio preview", item: "portfolio item", name: "Look title", details: "Caption", label: "Category or illustration label" },
-  courses: { title: "Course highlights", item: "course", name: "Course name", details: "Description", label: "Format or sample label" },
-  testimonials: { title: "Client testimonials", item: "testimonial", name: "Display name", details: "Approved quote", label: "Client or student context" },
-} as const;
-
-export const homeSectionKeys = ["services", "portfolio", "courses", "testimonials"] as const;
-export type HomeSection = (typeof homeSectionKeys)[number];
-export const maxHomeItems = 12;
 
 const homeItemSchema = z.object({
   id: z.string().min(1).max(60),
@@ -50,7 +39,8 @@ const testimonial = homeItemSchema.extend({
 
 export const homeContentSchema = z.object({
   hero: heroCopySchema.default(defaultHeroCopy),
-  services: itemWithImage.array().max(maxHomeItems),
+  services: homeItemSchema.extend({ category: z.enum(serviceCategories).optional() })
+    .superRefine(requireImageDescription).array().max(maxHomeItems),
   portfolio: itemWithImage.refine((item) => Boolean(item.image), {
     path: ["image"], message: "Add an image for this portfolio item.",
   }).array().max(maxHomeItems),
@@ -70,6 +60,6 @@ export const storedHomeContentSchema = z.object({
   content: homeContentSchema,
 });
 
-export type HomeItem = z.infer<typeof testimonial>;
+export type HomeItem = z.infer<typeof testimonial> & Pick<FeaturedServiceDraft, "category">;
 export type HomeContent = z.infer<typeof homeContentSchema>;
 export type StoredHomeContent = z.infer<typeof storedHomeContentSchema>;

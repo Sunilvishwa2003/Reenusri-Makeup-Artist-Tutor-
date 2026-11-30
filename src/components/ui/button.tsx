@@ -25,7 +25,7 @@ interface ButtonAppearance {
 }
 
 function buttonClasses({ variant = "primary", size = "md", className = "" }: ButtonAppearance) {
-  return `inline-flex items-center justify-center gap-2 rounded-full border text-center font-semibold motion-safe:transition-colors disabled:pointer-events-none disabled:opacity-55 ${sizes[size]} ${variants[variant]} ${className}`;
+  return `inline-flex items-center justify-center gap-2 rounded-full border text-center font-semibold motion-safe:transition-[transform,background-color,border-color,color,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 disabled:pointer-events-none disabled:opacity-55 ${sizes[size]} ${variants[variant]} ${className}`;
 }
 
 interface ButtonProps extends ComponentProps<"button">, ButtonAppearance {

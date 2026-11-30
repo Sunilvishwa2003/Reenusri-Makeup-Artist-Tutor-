@@ -5,13 +5,13 @@ import { defaultHomeContent } from "@/data/homepage";
 import { storedHomeContentSchema, type StoredHomeContent } from "@/lib/validation/home-content";
 
 function contentFile() {
-  const directory = resolve(process.env.HOME_CONTENT_DIRECTORY || ".data");
+  const directory = resolve(/* turbopackIgnore: true */ process.env.HOME_CONTENT_DIRECTORY || ".data");
   return { directory, filename: join(directory, "homepage.json") };
 }
 
 export async function getHomeContent(): Promise<StoredHomeContent> {
   try {
-    const data = await readFile(contentFile().filename, "utf8");
+    const data = await readFile(/* turbopackIgnore: true */ contentFile().filename, "utf8");
     return storedHomeContentSchema.parse(JSON.parse(data));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {

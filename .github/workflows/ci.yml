@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NOTIFICATIONS_MODE: "off"
+
+jobs:
+  quality:
+    name: Quality and database
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run test:integration
+      - run: npm run test:security
+      - name: Test MongoDB CMS
+        env:
+          MONGODB_TEST_URI: mongodb://127.0.0.1:37427/?replicaSet=reenusriTest
+        run: |
+          docker run --rm -d --name reenusri-mongo --network host mongo:8.2 --port 37427 --replSet reenusriTest
+          for attempt in {1..30}; do
+            if docker exec reenusri-mongo mongosh --quiet --port 37427 --eval 'db.adminCommand({ping:1}).ok'; then break; fi
+            sleep 1
+          done
+          docker exec reenusri-mongo mongosh --quiet --port 37427 --eval 'rs.initiate({_id:"reenusriTest",members:[{_id:0,host:"127.0.0.1:37427"}]})'
+          npm run test:mongo
+      - run: npm run build
+
+  browser:
+    name: Production browser fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: node ./node_modules/playwright/cli.js install --with-deps chromium firefox webkit
+      - run: npm run test:e2e

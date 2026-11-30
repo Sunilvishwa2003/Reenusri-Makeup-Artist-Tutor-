@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { ResilientImage } from "@/components/ui/resilient-image";
+import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -27,19 +28,22 @@ interface CardMediaProps {
   className: string;
   sizes: string;
   hover?: boolean;
+  priority?: boolean;
 }
 
-export function CardMedia({ image, className, sizes, hover = false }: Readonly<CardMediaProps>) {
+export function CardMedia({ image, className, sizes, hover = false, priority = false }: Readonly<CardMediaProps>) {
   return (
     <div className={`relative overflow-hidden bg-secondary/40 ${className}`}>
-      <Image
+      <ResilientImage
         alt={image.alt}
-        className={`object-cover ${hover ? "motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]" : ""}`}
+        className={`object-cover ${hover ? "motion-card-image" : ""}`}
+        fetchPriority={priority ? "high" : undefined}
         fill
+        loading={priority ? "eager" : "lazy"}
         referrerPolicy="no-referrer"
         sizes={sizes}
         src={image.src}
-        unoptimized={!image.src.startsWith("/")}
+        unoptimized={!image.src.startsWith("/") || image.src.startsWith("/api/media/")}
       />
     </div>
   );
@@ -47,14 +51,16 @@ export function CardMedia({ image, className, sizes, hover = false }: Readonly<C
 
 interface CardCopyProps extends Pick<ContentCardProps, "title" | "description" | "metadata" | "cta"> {
   secondaryCta?: CardAction;
+  children?: ReactNode;
 }
 
-export function CardCopy({ title, description, metadata, cta, secondaryCta }: Readonly<CardCopyProps>) {
+export function CardCopy({ title, description, metadata, cta, secondaryCta, children }: Readonly<CardCopyProps>) {
   return (
     <>
       {metadata && <Badge className="mb-3">{metadata}</Badge>}
       {title && <h3 className="font-display text-2xl leading-tight text-inverse">{title}</h3>}
       {description && <p className={`leading-relaxed text-muted ${title ? "mt-2" : ""}`}>{description}</p>}
+      {children}
       {(cta || secondaryCta) && (
         <div className="mt-4 flex flex-wrap gap-2">
           {cta && <ButtonLink aria-label={title ? `${cta.label} for ${title}` : undefined} href={cta.href} size="sm" variant="outline">{cta.label}</ButtonLink>}

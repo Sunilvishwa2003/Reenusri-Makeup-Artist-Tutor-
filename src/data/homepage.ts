@@ -1,5 +1,6 @@
 import type { HomeContent } from "@/lib/validation/home-content";
 import type { BrandStrength, HomeHeroCopy, HomePhoto } from "@/types/home";
+import { serviceCatalog, toFeaturedServiceDraft } from "@/data/services";
 
 export const defaultHeroCopy: HomeHeroCopy = {
   headline: "Makeup for moments that matter",
@@ -26,7 +27,6 @@ export const homepageConfig: HomepageConfig = {
     alt: "Illustrative bridal model in a burgundy and gold sari with jasmine in her hair",
     width: 1120,
     height: 1400,
-    caption: "Illustrative bridal image",
   },
   about: {
     name: "Reenusri",
@@ -59,22 +59,8 @@ export const homepageConfig: HomepageConfig = {
 
 export const defaultHomeContent: HomeContent = {
   hero: defaultHeroCopy,
-  services: [
-    { id: "bridal", name: "Bridal Makeup", label: "Provisional service", details: "Wedding-day makeup to complement your bridal styling.", image: "", imageAlt: "" },
-    { id: "engagement", name: "Engagement Makeup", label: "Provisional service", details: "Makeup for engagement celebrations and portraits.", image: "", imageAlt: "" },
-    { id: "reception", name: "Reception Makeup", label: "Provisional service", details: "Makeup for your reception, from soft finishes to more defined evening looks.", image: "", imageAlt: "" },
-    { id: "party", name: "Party Makeup", label: "Provisional service", details: "Occasion makeup for parties and celebrations.", image: "", imageAlt: "" },
-    { id: "saree", name: "Saree Draping", label: "Provisional service", details: "Saree draping to complement your outfit and occasion.", image: "", imageAlt: "" },
-    { id: "hair", name: "Hairstyling", label: "Provisional service", details: "Hairstyling to complement your makeup and overall look.", image: "", imageAlt: "" },
-  ],
-  portfolio: [
-    { id: "rose-veil", name: "The rose veil", label: "Illustrative style study", details: "Bronze eye makeup and a muted rose lip, framed by embroidered silk.", image: "/images/bridal-style-study.webp", imageAlt: "Illustrative portrait of a model wearing bronze eye makeup and a rose silk veil" },
-    { id: "plum-evening", name: "Evening in plum", label: "Illustrative style study", details: "Softly defined eyes and a berry lip with plum silk.", image: "/images/home-editorial.webp", imageAlt: "Illustrative portrait of a model in plum silk with rose-brown eye makeup" },
-  ],
-  courses: [
-    { id: "beginner", name: "Beginner Makeup Course", label: "Provisional course", details: "An introductory option for learners who are new to makeup.", image: "", imageAlt: "" },
-    { id: "professional", name: "Professional Makeup Course", label: "Provisional course", details: "A training option for learners interested in professional makeup artistry.", image: "", imageAlt: "" },
-    { id: "self-makeup", name: "Self-Makeup Workshop", label: "Provisional course", details: "A workshop option for learners who want to feel more comfortable doing their own makeup.", image: "", imageAlt: "" },
-  ],
+  services: serviceCatalog.filter(({ isFeatured }) => isFeatured).map(toFeaturedServiceDraft),
+  portfolio: [],
+  courses: [],
   testimonials: [],
 };

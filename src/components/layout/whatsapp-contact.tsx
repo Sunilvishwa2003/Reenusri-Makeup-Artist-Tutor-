@@ -1,8 +1,9 @@
 import { MessageCircle } from "lucide-react";
 
-export function getWhatsAppHref() {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim().replace(/^\+/, "");
-  return number && /^[1-9]\d{7,14}$/.test(number) ? `https://wa.me/${number}` : undefined;
+export function getWhatsAppHref(message?: string, configuredNumber?: string | null) {
+  const number = (configuredNumber === undefined ? process.env.NEXT_PUBLIC_WHATSAPP_NUMBER : configuredNumber)?.trim().replace(/^\+/, "");
+  if (!number || !/^[1-9]\d{7,14}$/.test(number)) return undefined;
+  return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
 export function WhatsAppContact({ href }: Readonly<{ href: string }>) {

@@ -1,0 +1,12 @@
+.git
+.next
+.npm-cache
+.data
+.vercel
+node_modules
+.env
+.env.*
+**/.env
+**/.env.*
+test-results
+coverage

@@ -2,9 +2,10 @@ import { PortfolioCard } from "@/components/business/portfolio-card";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { StudioGalleryItem } from "@/types/about";
+import type { SitePhoto } from "@/types/site";
 
 interface BehindTheScenesProps {
-  items: readonly StudioGalleryItem[];
+  items: readonly (Omit<StudioGalleryItem, "photo"> & { photo: Pick<SitePhoto, "src" | "alt" | "caption"> })[];
 }
 
 export function BehindTheScenes({ items }: Readonly<BehindTheScenesProps>) {

@@ -1,0 +1,16 @@
+# Image inventory
+
+All CMS-managed image fields use the shared Media Library. Upload or edit a file at `/admin/media`, select it in the relevant editor, and save. **Remove from this section** clears only that record relationship. Permanent deletion is blocked while any relationship exists.
+
+| Public route | Component or record | Media field | Admin route | Status |
+| --- | --- | --- | --- | --- |
+| `/` | Hero, artist, services, portfolio, courses, testimonials, booking sections | `homepage_sections.image_path` | `/admin/homepage` | Managed shared media field |
+| `/about` | Artist portrait and related gallery work | `artists.profile_path`, `gallery.media_path` | `/admin/artists`, `/admin/gallery` | Managed |
+| `/services`, `/services/[slug]` | Service card and detail cover | `services.cover_path` | `/admin/services` | Managed |
+| `/services/[slug]` | Service associated work | `gallery.media_path` | `/admin/gallery` | Managed |
+| `/courses`, `/courses/[slug]` | Course cover and training work | `courses.image_path`, `gallery.media_path` | `/admin/courses`, `/admin/gallery` | Managed |
+| `/portfolio` | Portfolio images and video | `gallery.media_path`, `gallery.thumbnail_path` | `/admin/gallery`, `/admin/media` | Managed |
+| `/testimonials` | Optional approved portrait | `testimonials.image_path` | `/admin/testimonials` | Managed |
+| All public pages | Logo and social-sharing fallback | `site_settings.logo_path` | `/admin/settings` | Managed |
+
+Decorative Lucide icons, fonts and code-only layout treatments are immutable technical assets and do not need Media Library controls. There are no CSS `background-image` assets in the active public component set. Legacy static illustrative placeholders remain identifiable and are not represented as client work.

@@ -5,8 +5,13 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores([".next/**", ".npm-cache/**", "out/**", "coverage/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".npm-cache/**", "out/**", "coverage/**", "test-results/**", "next-env.d.ts"]),
   js.configs.recommended,
+  {
+    files: ["tests/**/*.mjs"],
+    languageOptions: { globals: { Buffer: "readonly", File: "readonly", Request: "readonly", URL: "readonly", URLSearchParams: "readonly",
+      AbortSignal: "readonly", console: "readonly", document: "readonly", fetch: "readonly", process: "readonly", window: "readonly" } },
+  },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [tseslint.configs.recommended],

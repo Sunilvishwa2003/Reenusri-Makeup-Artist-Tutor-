@@ -2,9 +2,12 @@
 /.next/
 /out/
 /coverage/
+/test-results/
 /.vercel/
 /.npm-cache/
 /.data/
+/supabase/.temp/
+/supabase/.branches/
 
 *.tsbuildinfo
 next-env.d.ts
