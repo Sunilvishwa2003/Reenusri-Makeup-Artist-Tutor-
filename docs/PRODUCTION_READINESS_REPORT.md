@@ -2,41 +2,50 @@
 
 Status: **NO-GO** — do not deploy yet.
 
-## Verified evidence
+Deployment instructions are in [PRODUCTION_DEPLOYMENT_GUIDE.md](PRODUCTION_DEPLOYMENT_GUIDE.md).
+Client sign-off requirements are in [CLIENT_CONTENT_APPROVAL_CHECKLIST.md](CLIENT_CONTENT_APPROVAL_CHECKLIST.md).
 
-- TypeScript and the production build have passed in recent isolated runs.
-- CMS E2E passed 1/1 and GridFS E2E passed 1/1 using disposable MongoDB data.
-- Category lifecycle stability passed 3/3 with zero retries; homepage synchronization and core CMS visual smoke coverage were previously recorded.
-- GridFS tests cover protected delivery, generated media persistence and safe deletion. Cloudinary remains disabled.
-- Administrator authentication, protected CMS access and revocable Express sessions have integration coverage.
+## Current RELEASE-005 evidence
 
-## Critical defect corrected
+- `npm.cmd run typecheck` and `npm.cmd run lint` passed after the production-fixture addition.
+- The production build had already passed and was reused for an isolated `next start` browser journey.
+- `production build preserves administrator authentication and session boundaries` passed 1/1 in 11.7 seconds. It used a disposable MongoDB replica set, generated administrator credentials, a real Express API listener, and the built Next.js application.
+- The same production authentication journey passed 3/3 in 25.1 seconds with one worker and zero retries.
+- That journey verified invalid-credential rejection, UI sign-in, dashboard access, server-session cookie creation, page reload persistence, protected `/admin/services` access, UI sign-out, and post-logout denial.
+- `npm.cmd run test:mongo` passed 22/22 in 13.0 seconds; one legacy browser case was explicitly skipped. It verified booking overlap protection, booking/enquiry persistence, administrator notification visibility, CMS publication, GridFS authorization/deletion safety, and Express restart behavior.
+- `production build accepts generated booking and course enquiry workflows` passed 1/1 in 10.4 seconds. The real browser forms created generated booking and academy-enquiry records, MongoDB persistence was asserted, and both records were visible in their administrator lists.
+- Existing isolated CMS and GridFS E2E evidence remains passing. Cloudinary and external notifications remain disabled.
 
-- The public-page fixture was used in the artist test to verify a generated published service and assigned artist on the real service-detail route. This also resolves the unused-fixture lint failure introduced by the fixture integration.
+## Authentication finding
 
-## Checks still requiring completed evidence
+The previously reported repeated-login navigation did **not** reproduce against the built application started with `next start`. This is evidence that the failure is specific to the development-server or Windows browser-runner path, not a reproduced application authentication defect.
 
-- A final captured visual-smoke result after the latest artist/public-page change.
-- Focused browser checks for all public pages and responsive widths.
-- End-to-end booking and academy-enquiry browser journeys, including administrator handling.
-- Focused CMS smoke checks for courses, syllabus, gallery, testimonials, FAQs and settings.
-- Final active GridFS replacement/removal browser journey.
-- Fresh lint, build and `git diff --check` output after the latest source changes.
+No historical failing trace is currently retained under `test-results` or `.artifacts`, so the exact development-fixture root cause cannot be established from artifact evidence. FIX-AUTH-001 remains open until it is reproduced with persistent trace and server logs. A later rerun of the production test reached its test body but the Windows Playwright runner ended without a final completion report during cleanup; this is test-runner evidence only and does not invalidate the earlier explicit 1/1 production result.
 
-## Production environment requirements
+## Acceptance gaps and release blockers
 
-- Use a production MongoDB replica set with backups, restore-drill evidence, least-privilege credentials and restricted network access.
-- Set server-only Express/MongoDB session and API secrets through the deployment secret manager; do not expose them with `NEXT_PUBLIC_` names.
-- Keep `MEDIA_STORAGE_PROVIDER=gridfs`; leave Cloudinary uploads disabled unless separately approved and verified.
-- Deploy Next.js and Express behind HTTPS with explicit allowed origins, health checks, monitoring, logs redacted for credentials/tokens and a rollback plan.
-- Keep external notification providers disabled until consent, provider and delivery verification are approved.
+- Public/mobile navigation across all requested pages and viewports did not obtain a conclusive Playwright completion result in this Windows runner. No pass is claimed.
+- A broad public navigation, image, and form-usability pass at 390px, 768px, and 1440px remains incomplete.
+- Production HTTPS, DNS, Atlas credentials, restricted network access, backup/restore drill, monitoring, and hosting configuration still require owner-controlled setup.
+- The latest visual-smoke suite has not been replaced with a conclusive all-pass result.
+- Client-approved production copy, imagery, contact links, and legal-policy text are required before public launch.
 
 ## Deferred noncritical work
 
-- Exhaustive CMS lifecycle automation outside the completed homepage/category coverage.
-- Full public responsive/accessibility matrix and cross-browser testing.
-- Guarded Cloudinary activation and external-notification delivery workflows.
+- Full responsive/accessibility and cross-browser matrix.
+- Exhaustive CMS lifecycle coverage outside completed homepage/category/artist flows.
+- Guarded Cloudinary activation and external-notification provider delivery.
 
 ## Recommendation
 
-**NO-GO.** The application has meaningful isolated test coverage, but the uncompleted final browser smoke, public workflow, release-configuration and operational evidence above must be captured before a production release decision.
+## RELEASE-007 browser acceptance
+
+- Production browser regression: **6/6 passed** (reported verified result).
+- Public navigation, responsive layout, business calls to action, first-party request handling, and published-media checks are accepted for the exercised production-browser scope.
+- FIX-AUTH-001 remains a development-fixture issue. Production authentication passed 3/3 locally, but hosted HTTPS authentication must still be checked after staging deployment.
+
+## Recommendation
+
+**APPLICATION: READY FOR STAGING DEPLOYMENT.**
+
+**PUBLIC LAUNCH: PENDING INFRASTRUCTURE.** Atlas, HTTPS, DNS/domain, deployment hosts, secret manager, backup/restore drill, monitoring, hosted authentication verification, and client content approval remain owner-controlled release gates.

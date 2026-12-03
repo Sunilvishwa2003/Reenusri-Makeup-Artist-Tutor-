@@ -86,3 +86,21 @@ export async function startVisualCmsFixture(): Promise<VisualCmsFixture> {
   if (!ready) { await stop(next); await fixture.close(); throw new Error(`Visual Next.js fixture did not become ready. ${output.slice(-2_000)}`); }
   return { ...fixture, siteUrl, async close() { await stop(next); await fixture.close(); } };
 }
+
+/** Starts the already-built Next.js application rather than the development server. */
+export async function startProductionCmsFixture(): Promise<VisualCmsFixture> {
+  const fixture = await startMongoCmsFixture(); const port = await availablePort(); const siteUrl = `http://127.0.0.1:${port}`;
+  let output = "";
+  const next = spawn(process.execPath, ["./node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], {
+    windowsHide: true, stdio: "pipe", env: { ...process.env, NODE_ENV: "production", CMS_BACKEND: "mongo", DEPLOYMENT_ENV: "local", MONGO_API_ORIGIN: fixture.origin,
+      MONGO_API_KEY: fixture.key, MONGO_FRONTEND_ORIGIN: siteUrl, MONGO_PRODUCTION_API_ORIGIN: "", NEXT_TELEMETRY_DISABLED: "1" },
+  });
+  next.stdout?.on("data", value => { output += String(value); }); next.stderr?.on("data", value => { output += String(value); });
+  let ready = false;
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    try { ready = (await fetch(siteUrl + "/api/health", { signal: AbortSignal.timeout(1_000) })).ok; } catch { /* Server still starting. */ }
+    if (ready || next.exitCode !== null) break; await delay(300);
+  }
+  if (!ready) { await stop(next); await fixture.close(); throw new Error(`Production Next.js fixture did not become ready. ${output.slice(-2_000)}`); }
+  return { ...fixture, siteUrl, async close() { await stop(next); await fixture.close(); } };
+}
