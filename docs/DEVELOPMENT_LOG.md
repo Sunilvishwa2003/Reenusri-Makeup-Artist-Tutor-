@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-03 — FIX-003A-02A closure
+
+- Category lifecycle completed: generated create, native validation, edit/save/reload, MongoDB persistence, publish/unpublish, archive/restore-as-draft/republication, and public `/services` filtering across each applicable state.
+- Final evidence: lifecycle 3/3 passed (56.8s, zero retries, exit 0); visual smoke 4/4 (26.9s); CMS E2E 1/1 (4.0s); GridFS E2E 1/1 (3.8s); TypeScript, ESLint and `git diff --check` passed.
+- FIX-AUTH-001 remains open: prior stability 2/3; latest 3/3 and regression passed; failure not reproduced and no speculative authentication change made.
+
 ## 2026-12-03 — FIX-003A-01R
 
 - The independent homepage browser workflow passed. It signed in via the rendered administrator UI, edited hero heading, copy and CTA, selected generated GridFS media, saved the actual form, asserted MongoDB persistence, reloaded the editor, and confirmed the published content on `/`.
