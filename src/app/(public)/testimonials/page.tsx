@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { publicMetadata } from "@/lib/public-metadata";
 import { PlaceholderPage } from "@/components/ui/placeholder-page";
 import { publicPages } from "@/lib/site";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 import { TestimonialCard } from "@/components/business/testimonial-card";
 import { CmsPublicListing } from "@/components/sections/cms/listing-page";
 import { toCardContent } from "@/components/sections/home/card-content";

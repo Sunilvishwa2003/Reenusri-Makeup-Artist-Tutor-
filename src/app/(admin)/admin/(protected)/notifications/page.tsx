@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { CmsHeading } from "@/components/admin/cms/page-heading";
-import { DeliveryHistory } from "@/components/admin/notifications/delivery-history";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -33,7 +32,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
   }
 
   return <>
-    <CmsHeading actions={<ButtonLink href="/admin/settings/notifications" variant="outline">Notification settings</ButtonLink>} title="Notifications" />
+    <CmsHeading title="Notifications" />
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm text-muted">{summary?.unread ?? 0} unread</p>
       {!!summary?.unread && <form action={markNotificationRead}><Button size="sm" type="submit" variant="outline">Mark all as read</Button></form>}
@@ -63,6 +62,5 @@ export default async function NotificationsPage({ searchParams }: { searchParams
       {page>1 && <ButtonLink href={pageHref(page-1)} size="sm" variant="outline">Previous inbox page</ButtonLink>}
       {page*15<(inbox.count ?? 0) && <ButtonLink href={pageHref(page+1)} size="sm" variant="outline">Next inbox page</ButtonLink>}
     </nav>}
-    <DeliveryHistory params={params} zone={site.data?.booking_timezone ?? "Asia/Kolkata"} />
   </>;
 }

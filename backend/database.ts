@@ -63,6 +63,9 @@ export async function initializeDatabase(db: Db) {
     db.collection("cms_write_guard").createIndex({ key: 1 }, { unique: true }),
     db.collection("homepage_sections").createIndex({ section_key: 1 }, { unique: true }),
     db.collection("admin_sessions").createIndex({ expires: 1 }, { expireAfterSeconds: 0 }),
+    db.collection("password_reset_tokens").createIndex({ token_hash: 1 }, { unique: true }),
+    db.collection("password_reset_tokens").createIndex({ expires_at: 1 }, { expireAfterSeconds: 0 }),
+    db.collection("password_reset_tokens").createIndex({ admin_id: 1, consumed_at: 1 }),
     db.collection("media_grants").createIndex({ expires: 1 }, { expireAfterSeconds: 0 }),
     db.collection("cms_files.files").createIndex({ filename: 1 }, { unique: true }),
     db.collection("rate_limits").createIndex({ expires: 1 }, { expireAfterSeconds: 0 }),
@@ -70,12 +73,16 @@ export async function initializeDatabase(db: Db) {
     db.collection("bookings").createIndex({ booking_reference: 1 }, { unique: true }),
     db.collection("enquiries").createIndex({ reference: 1 }, { unique: true }),
     db.collection("notifications").createIndex({ recipient_id: 1, dedupe_key: 1 }, { unique: true }),
+    db.collection("notification_outbox").createIndex({ idempotency_key: 1 }, { unique: true }),
+    db.collection("notification_outbox").createIndex({ status: 1, available_at: 1 }),
+    db.collection("notification_outbox").createIndex({ lease_until: 1 }),
     db.collection("artist_services").createIndex({ artist_id: 1, service_id: 1 }, { unique: true }),
     db.collection("course_artists").createIndex({ course_id: 1, artist_id: 1 }, { unique: true }),
   ]);
   await db.collection("cms_write_guard").updateOne({ key: "cms" }, { $setOnInsert: { revision: 0 } }, { upsert: true });
   await db.collection("site_settings").updateOne({ id: settingsId }, { $setOnInsert: record({
     id: settingsId, business_name: "Reenusri Makeup Artist & Tutor", booking_timezone: "Asia/Kolkata",
+    business_description: null,
     booking_minimum_notice_hours: 0, booking_event_types: ["Wedding", "Engagement", "Reception", "Party", "Photoshoot", "Other"],
   }) }, { upsert: true });
   await db.collection("notification_settings").updateOne({ id: notificationSettingsId }, { $setOnInsert: record({

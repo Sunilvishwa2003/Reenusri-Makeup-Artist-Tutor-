@@ -5,7 +5,7 @@ import type { CmsField } from "@/lib/cms/modules";
 
 export const uuid = z.uuid();
 export const cmsRecordId = z.union([uuid, z.literal(siteSettingsId)]);
-export const mediaPath = z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp|mp4|webm)$/);
+export const mediaPath = z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp|avif|mp4|webm)$/);
 const phone = z.string().regex(/^\+?[1-9]\d{7,14}$/);
 const httpsUrl = z.url().max(500).pipe(z.string().refine(value => {
   const url = new URL(value);

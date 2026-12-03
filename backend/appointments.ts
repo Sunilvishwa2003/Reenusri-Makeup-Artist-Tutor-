@@ -8,6 +8,7 @@ import { courseEnquirySchema } from "@/lib/validation/course";
 import { audit, CmsError, published, record, settingsId, timestamp, versionAfter } from "./database";
 import { digest } from "./auth";
 import { escapeRegex, rowProjection } from "./queries";
+import { queueNotificationEvent } from "./notification-outbox";
 
 export const jsonObject = z.record(z.string(), z.unknown());
 const appointmentError = (message: string) => new CmsError("23514", message);
@@ -162,6 +163,7 @@ export async function intake(db: Db, session: ClientSession, input: unknown) {
       reference, related_id: id, read_at: null,
     }) }, { session, upsert: true });
   }
+  await queueNotificationEvent(db, session, { eventType, category, relatedId: id, reference, audience: "admin" });
   return reference;
 }
 

@@ -1,5 +1,9 @@
 # Online makeup booking
 
+## SPRINT-004 correction
+
+Converted service or bridal enquiries are linked through `bookings.enquiry_id`. The enquiry editor, booking detail page and conversion route use this same field. The transaction records `enquiries.converted_booking_id`, and a repeat conversion is rejected.
+
 At /booking, customers select published bookable services, optionally choose a published artist who offers all selected services, enter event and contact details, and review the request. Service and artist links accept validated slugs in the service and artist query parameters. The form displays a pending receipt and an RMB reference after the save commits. The approved WhatsApp number enables a voluntary follow-up link containing the reference.
 
 ## Review and schedule a request
@@ -31,4 +35,4 @@ Apply the booking migration after DEV-008. Existing requests retain their stored
 
 Request and status changes prepare private notification events in the same transaction. The events carry record identifiers and timestamps. The notification worker uses explicit customer channel preferences and currently approved configuration. See the [notifications module](NOTIFICATION_MODULE.md).
 
-Before release, confirm the event types, shared business timezone, artist assignments, working hours, approved prices and durations, booking terms, travel arrangements and privacy wording. Verify the hosted workflow using [the test plan](TESTING.md).
+Before release, confirm the event types, shared business timezone, artist assignments, working hours, approved prices and durations, booking terms, travel arrangements and privacy wording. Verify the workflow with the MongoDB test matrix documented in the README and record the result in the development log.

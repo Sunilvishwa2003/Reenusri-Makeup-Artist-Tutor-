@@ -3,9 +3,9 @@ import { cache } from "react";
 import { connection } from "next/server";
 import type { Rows } from "@/types/database";
 import type { HomeItem } from "@/lib/validation/home-content";
-import { cmsEnabled } from "@/lib/supabase/config";
-import { createCmsPublicClient } from "@/lib/supabase/server";
-import { cmsMediaHref } from "./media-response";
+import { cmsEnabled } from "@/lib/cms/config";
+import { createCmsPublicClient } from "@/lib/cms/client";
+import { cmsMediaHref } from "./cloudinary-media-response";
 
 export const getCmsPublicDb = cache(async () => {
   if (!cmsEnabled()) return null;

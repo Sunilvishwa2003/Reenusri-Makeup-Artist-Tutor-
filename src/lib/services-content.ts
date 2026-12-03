@@ -3,7 +3,7 @@ import { serviceCatalog } from "@/data/services";
 import { getHomeContent } from "@/lib/home-content";
 import { resolveServiceCatalog } from "@/lib/service-catalog";
 import type { StoredHomeContent } from "@/lib/validation/home-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 import { getCmsServiceBySlug, getCmsServices } from "@/lib/cms/public-services";
 
 function catalog(home?: StoredHomeContent) {

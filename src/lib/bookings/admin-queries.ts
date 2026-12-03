@@ -2,8 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { bookingStatusSchema } from "@/lib/validation/booking";
 import type { BookingListResult, CalendarResult } from "@/types/booking";
-import type { Database } from "@/types/database";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { MongoCmsClient } from "@/lib/mongo-cms";
 import type { AdminSearch } from "@/lib/cms/admin-content";
 
 export const bookingListSize = 15;
@@ -21,7 +20,7 @@ export function parseBookingFilters(search: AdminSearch) {
   };
 }
 
-export async function getAdminBookingOptions(db: SupabaseClient<Database>) {
+export async function getAdminBookingOptions(db: MongoCmsClient) {
   const [services, artists, settings] = await Promise.all([
     db.from("services").select("id,title,archived_at").order("title"),
     db.from("artists").select("id,title,archived_at,publication_status").order("title"),
@@ -33,12 +32,12 @@ export async function getAdminBookingOptions(db: SupabaseClient<Database>) {
   };
 }
 
-export async function listAdminBookings(db: SupabaseClient<Database>, filters: ReturnType<typeof parseBookingFilters>) {
+export async function listAdminBookings(db: MongoCmsClient, filters: ReturnType<typeof parseBookingFilters>) {
   const response = await db.rpc("cms_booking_list", { p_filters: filters });
   return response.data as unknown as BookingListResult | null;
 }
 
-export async function getBookingCalendar(db: SupabaseClient<Database>, from: string, until: string, artist?: string, status?: string) {
+export async function getBookingCalendar(db: MongoCmsClient, from: string, until: string, artist?: string, status?: string) {
   const response = await db.rpc("cms_booking_calendar", { p_from: from, p_until: until, p_artist: artist, p_status: status });
   return response.data as unknown as CalendarResult | null;
 }

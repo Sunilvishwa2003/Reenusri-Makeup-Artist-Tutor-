@@ -12,13 +12,13 @@
 | Preview and staging URLs | Pending approved protected deployments. |
 | Production hostname and candidate | Pending domain approval, protected candidate and TLS verification. |
 | Data and media migration | Pending source inventory, staging transfer, import validation and a backup checkpoint. |
-| QA and UAT | Local evidence in the [readiness record](PRODUCTION_READINESS.md). Hosted acceptance and named client sign-off pending. |
+| QA and UAT | Record current lint, type, build, Mongo integration and hosted acceptance evidence in the development log. Named client sign-off is required. |
 | Communications | Off by default. Provider, consent, callback and scheduler approval pending. |
 | Rollback owner and identifier | Pending the client operations assignment and recorded recovery target. See [rollback](ROLLBACK_GUIDE.md). |
 
 ## Before publication
 
-- Obtain explicit approval for plans and spend, production migrations and content import, any registrar or DNS change, public promotion and provider test sends. Record the approved recurring estimate and responsible owners. [Budget estimate](DEPLOYMENT_GUIDE.md)
+- Obtain explicit approval for plans and spend, production data provisioning, any registrar or DNS change, public promotion and provider test sends. Record the approved recurring estimate and responsible owners.
 - Reconcile the release branch, verify required GitHub checks, review dependency and security evidence and resolve launch-blocking findings.
 - Confirm approved content, legal review, retention, reference catalogue and recovery backup. Record the recovery drill and previous compatible release.
 - Verify MongoDB role and network access, Express API authentication, administrator session revocation, edge headers, customer privacy, GridFS file validation, booking overlap across independent connections and restricted deployment protection.

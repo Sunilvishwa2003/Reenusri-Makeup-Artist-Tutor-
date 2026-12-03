@@ -42,3 +42,7 @@ Cloudinary-backed jobs are only marked cancelled after Cloudinary confirms delet
 ## Administrator visibility
 
 The CMS Overview displays the active provider and whether uploads are available. The Media Library, Gallery and record-editor upload panels repeat the status and disable file selection whenever the status cannot be verified or uploads are disabled. The endpoint is authenticated and reports configuration state only; it never returns a key, secret, signature or Cloudinary URL.
+
+## Sprint 002 isolated verification
+
+The guarded test fixture enabled Cloudinary without modifying `.env.local`, uploaded generated JPEG, PNG, and WebP images through the administrator UI, checked cancellation/retry and multi-file queueing, and cleaned the resulting assets. It then started a new GridFS-configured Express instance against the same disposable database. Published Cloudinary delivery and existing GridFS delivery remained available, while a newly created intent selected GridFS. This is isolated test evidence only, not approval to enable Cloudinary in a client environment.

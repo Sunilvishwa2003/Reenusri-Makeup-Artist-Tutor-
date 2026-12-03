@@ -1,5 +1,9 @@
 # CLD-008 release report
 
+SPRINT-002R remains partial. Production Cloudinary activation is not approved; see [SPRINT-002R report](SPRINT-002R_IMPLEMENTATION_REPORT.md).
+
+> **Sprint 002 update (2026-11-30):** Cloudinary has isolated application-level evidence but is still **not approved for client activation**. The active configuration remains GridFS/disabled. See [MED-003 readiness report](MED-003_READINESS_REPORT.md) for the cutover/rollback result and blockers.
+
 **Status: NOT READY FOR CLIENT USE. Production Cloudinary uploads remain disabled.** No external deployment or client-media migration was performed.
 
 ## Current architecture and configuration

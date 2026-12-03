@@ -14,8 +14,8 @@ import { getHomeContent } from "@/lib/home-content";
 import { publicPages, siteName } from "@/lib/site";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { CmsAbout } from "@/components/sections/cms/public-about";
-import { getCmsArtists, getCmsSettings } from "@/lib/cms/public-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { getCmsArtists, getCmsImage, getCmsSettings } from "@/lib/cms/public-content";
+import { cmsEnabled } from "@/lib/cms/config";
 
 const pageTitle = `About | ${siteName}`;
 
@@ -62,12 +62,15 @@ export default async function AboutPage() {
   await connection();
   const configured = cmsEnabled();
   const courses = configured ? [] : (await getHomeContent()).content.courses.filter(item => item.label !== "Provisional course");
+  const settings = configured ? await getCmsSettings() : null;
+  const banner = settings?.about_banner_path ? await getCmsImage(settings.about_banner_path, "About Reenusri") : undefined;
 
   return (
     <>
       <InnerPageBanner
         breadcrumbs={[{ label: "Home", href: "/" }, { label: publicPages.about.title }]}
         description={aboutContent.bannerDescription}
+        photo={banner}
         title="About Me"
       />
       {configured ? <CmsAbout /> : <>

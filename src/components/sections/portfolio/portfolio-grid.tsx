@@ -55,10 +55,10 @@ export function PortfolioGrid({ initial, filters, headingLevel = "h3" }: Readonl
   }
 
   return <>
-    {filters && <p className="mb-4 text-sm text-muted" role="status">{items.length} {items.length === 1 ? "look" : "looks"} shown</p>}
-    <ul className="grid items-start gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    {filters && <p aria-live="polite" className="mb-4 text-sm text-muted" role="status">{items.length} {items.length === 1 ? "look" : "looks"} shown</p>}
+    <ul aria-busy={pending} className="motion-stagger grid items-start gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, index) => <li className="min-w-0" id={`look-${item.slug}`} key={item.id}>
-        <button aria-haspopup="dialog" aria-label={`Open ${item.media_type} preview for ${item.title}`} className="group block w-full rounded-xl border border-line text-start"
+        <button aria-haspopup="dialog" aria-label={`Open ${item.media_type} preview for ${item.title}`} className="motion-card group block w-full overflow-hidden rounded-xl border border-line bg-surface text-start"
           onClick={event => setOpened({ index, trigger: event.currentTarget })} type="button">
           <PortfolioPreviewImage item={item} />
         </button>
@@ -69,7 +69,7 @@ export function PortfolioGrid({ initial, filters, headingLevel = "h3" }: Readonl
       </li>)}
     </ul>
     {next && hasMore && <div className="mt-8 text-center">
-      <ButtonLink aria-disabled={pending} href={portfolioHref(next)} onClick={event => {
+      <ButtonLink aria-busy={pending} aria-disabled={pending} href={portfolioHref(next)} onClick={event => {
         if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
           event.preventDefault();
           void loadMore(next, event.detail === 0);

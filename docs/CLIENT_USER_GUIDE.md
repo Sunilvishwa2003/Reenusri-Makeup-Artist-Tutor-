@@ -15,7 +15,7 @@ Sign in at `/admin/login` with the account provisioned for you. Use **Forgot pas
 - Use **Artists** to publish biographies and confirmed qualifications. Assign artists to services and courses from either related editor.
 - Use **Courses** to enter the approved training details, fees and instructors. Use **Gallery** for photos and videos, categories, alt text and order.
 - Keep approved originals in your own archive. The gallery stores optimized WebP copies of still photos. Use MP4 or WebM for video.
-- Add an approved image thumbnail before publishing a video. Use **Display order** to move a look earlier or later. A file can be removed from the library once all records have detached it. See the [gallery workflow](GALLERY_MODULE.md).
+- Add an approved image thumbnail before publishing a video. Use **Display order** to move a look earlier or later. A file can be removed from the library once all records have detached it.
 - In **Homepage**, open a section, edit its copy, choose featured records, and save its publication state. Give it a lower display order to move it earlier.
 - On the homepage portfolio section, set **Number of portfolio photos** to choose how many published images to show.
 - Use **Testimonials** only for customer-approved quotes and photos. Set the approval checkbox before publishing.
@@ -29,7 +29,7 @@ Sign in at `/admin/login` with the account provisioned for you. Use **Forgot pas
 3. Open **Enquiries** and filter by course, batch or status. Search by student name or the reference the student received after submitting.
 4. Open the enquiry to review details and record internal notes. Select the relevant batch and use **Admission confirmed** once the student has secured a place. To release a seat, change the enquiry status. To stop accepting new enquiries for a batch, set it to **Admissions closed** or **Cancelled**.
 
-See the [courses module](COURSES_MODULE.md) for website publication and course content approvals.
+Confirm course publication and content approval with the client before enabling admissions.
 
 ## Manage appointments
 

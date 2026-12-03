@@ -1,4 +1,4 @@
-import { GridFSBucket, type Db, type MongoClient } from "mongodb";
+import { GridFSBucket, type Db, type Document, type MongoClient } from "mongodb";
 import { audit, CmsError, timestamp, writeAtomically } from "./database";
 import { deleteCloudinaryAsset } from "./cloudinary";
 import { mediaReferences } from "./queries";
@@ -6,8 +6,19 @@ import { mediaReferences } from "./queries";
 const unavailable = () => new CmsError("23503", "The media is unavailable or is still referenced.", 409);
 const leaseMs = 5 * 60_000;
 
+async function removeStoredMedia(db: Db, asset: Document, path: string) {
+  if (asset.provider === "cloudinary") {
+    return (await deleteCloudinaryAsset(asset.cloudinary_public_id, asset.resource_type, "authenticated")).ok;
+  }
+  const bucket = new GridFSBucket(db, { bucketName: "cms_files" });
+  const file = await bucket.find({ filename: `cms-media/${path}` }).limit(1).next();
+  if (file) await bucket.delete(file._id);
+  return true;
+}
+
 /** Reserve in a transaction before talking to storage; the write guard also serializes content saves. */
-export async function deleteMediaSafely(client: MongoClient, db: Db, actor: string, path: string) {
+export async function deleteMediaSafely(client: MongoClient, db: Db, actor: string, path: string,
+  remove: (db: Db, asset: Document, path: string) => Promise<boolean> = removeStoredMedia) {
   const reservation = await writeAtomically(client, db, async session => {
     const collection = db.collection("media_assets");
     const asset = await collection.findOne({ path }, { session });
@@ -38,14 +49,7 @@ export async function deleteMediaSafely(client: MongoClient, db: Db, actor: stri
   const { asset, requested } = reservation;
   let success = false;
   try {
-    if (asset.provider === "cloudinary") {
-      success = (await deleteCloudinaryAsset(asset.cloudinary_public_id, asset.resource_type, "authenticated")).ok;
-    } else {
-      const bucket = new GridFSBucket(db, { bucketName: "cms_files" });
-      const file = await bucket.find({ filename: `cms-media/${path}` }).limit(1).next();
-      if (file) await bucket.delete(file._id);
-      success = true;
-    }
+    success = await remove(db, asset, path);
   } catch { success = false; }
 
   await writeAtomically(client, db, async session => {

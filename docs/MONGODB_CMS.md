@@ -1,6 +1,6 @@
 # Express and MongoDB CMS
 
-The public site and administrator dashboard use the existing Next.js, React and Tailwind application. Express handles MongoDB access, administrator sessions, content, submissions and GridFS media. The Next.js server reuses the existing typed data client to call Express. MongoDB mode does not require a Supabase account.
+The public site and administrator dashboard use the existing Next.js, React and Tailwind application. Express handles MongoDB access, administrator sessions, content, submissions and GridFS media. The Next.js server uses a MongoDB CMS client to call Express.
 
 ## Local setup
 

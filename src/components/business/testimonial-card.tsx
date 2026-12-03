@@ -10,7 +10,7 @@ export interface TestimonialCardProps extends Omit<ContentCardProps, "title" | "
 
 export function TestimonialCard({ image, name, quote, rating, metadata, cta, as = "article", className = "" }: Readonly<TestimonialCardProps>) {
   return (
-    <Card as={as} className={`p-6 sm:p-8 ${className}`}>
+    <Card as={as} className={`motion-card p-6 sm:p-8 ${className}`}>
       <figure>
         {rating !== undefined && (
           <div aria-label={`Rated ${rating} out of 5`} className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-action" role="img">

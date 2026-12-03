@@ -15,7 +15,7 @@ export default async function NewBookingPage({ searchParams }: { searchParams: P
   const [options, source, prior] = await Promise.all([
     getBookingOptions(),
     enquiry ? db.from("enquiries").select("id,updated_at,customer_name,customer_phone,customer_email,message,service_id,enquiry_type").eq("id", enquiry).maybeSingle() : null,
-    enquiry ? db.from("bookings").select("id").eq("source_enquiry_id", enquiry).maybeSingle() : null,
+    enquiry ? db.from("bookings").select("id").eq("enquiry_id", enquiry).maybeSingle() : null,
   ]);
   if (prior?.data) redirect("/admin/bookings/" + prior.data.id);
   if (source?.error || prior?.error) return <><CmsHeading title="New booking" /><EmptyState title="Enquiry unavailable" description="Reload the page to try again." /></>;

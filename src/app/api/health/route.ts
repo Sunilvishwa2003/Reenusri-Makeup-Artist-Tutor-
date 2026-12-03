@@ -1,5 +1,5 @@
 import { getCmsPublicDb } from "@/lib/cms/public-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 
 export const dynamic = "force-dynamic";
 

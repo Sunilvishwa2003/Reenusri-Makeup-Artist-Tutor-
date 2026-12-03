@@ -6,7 +6,7 @@ import { ServiceBookingCTA } from "@/components/sections/services/service-bookin
 import { ServiceDetails } from "@/components/sections/services/service-details";
 import { ServiceGallery } from "@/components/sections/services/service-gallery";
 import { RelatedPortfolio } from "@/components/sections/portfolio/related-portfolio";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 import { ServicePackages } from "@/components/sections/services/service-package-card";
 import { ServicesFAQ } from "@/components/sections/services/services-faq";
 import { getRelatedServices } from "@/lib/service-catalog";

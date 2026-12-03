@@ -1,18 +1,16 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdminAuthForm } from "@/components/admin/cms/auth-form";
 import { AdminAuthShell } from "@/components/admin/cms/auth-shell";
 import { getCmsAdmin } from "@/lib/cms/admin";
-import { cmsConfigured, cmsEnabled } from "@/lib/supabase/config";
-import { mongoSelected } from "@/lib/deployment-env";
+import { cmsConfigured } from "@/lib/cms/config";
 import { mongoSignInConnection } from "@/lib/mongo-cms";
+import Link from "next/link";
 
 export default async function AdminLoginPage({ searchParams }: Readonly<{ searchParams: Promise<{ recovery?: string; updated?: string }> }>) {
   const params = await searchParams;
   if (await getCmsAdmin()) redirect("/admin");
   const configured = cmsConfigured();
-  const mongo = mongoSelected();
-  if (configured && mongo) {
+  if (configured) {
     const connection = await mongoSignInConnection();
     if (!connection.allowed && connection.local && connection.signInHref) redirect(connection.signInHref);
     if (!connection.allowed) return (
@@ -36,12 +34,11 @@ export default async function AdminLoginPage({ searchParams }: Readonly<{ search
       {configured ? (
         <>
           <AdminAuthForm mode="login" />
-          {!mongo && <Link className="mt-4 inline-flex min-h-11 items-center text-sm text-action underline underline-offset-4" href="/admin/reset-password">Forgot password?</Link>}
+          <Link className="mt-4 inline-flex min-h-11 items-center text-sm text-action underline underline-offset-4" href="/admin/forgot-password">Forgot password?</Link>
         </>
       ) : (
         <>
           <p className="text-sm leading-relaxed text-muted">Connect the CMS backend to enable administrator sign-in.</p>
-          {!cmsEnabled() && <Link className="mt-4 inline-flex min-h-11 items-center text-sm text-action underline underline-offset-4" href="/admin/home">Open the existing homepage editor</Link>}
         </>
       )}
     </AdminAuthShell>

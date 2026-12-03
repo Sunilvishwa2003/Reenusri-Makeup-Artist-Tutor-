@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { hasHomeAdminSession, isHomeAdminConfigured } from "@/lib/home-admin";
 import { getHomeContent } from "@/lib/home-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 import { signOut } from "./actions";
 
 export const metadata: Metadata = {

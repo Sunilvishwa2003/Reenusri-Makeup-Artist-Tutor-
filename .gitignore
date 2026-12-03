@@ -3,6 +3,7 @@
 /out/
 /coverage/
 /test-results/
+/.artifacts/
 /.vercel/
 /.npm-cache/
 /.data/

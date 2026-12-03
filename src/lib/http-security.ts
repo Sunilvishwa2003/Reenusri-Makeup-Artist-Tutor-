@@ -1,8 +1,7 @@
 import { getSiteOrigin } from "./site-origin";
-import { mongoSelected } from "./deployment-env";
 
 export function securityHeaders(env: NodeJS.ProcessEnv = process.env) {
-  const backend = URL.parse((mongoSelected(env) ? env.MONGO_API_ORIGIN : env.NEXT_PUBLIC_SUPABASE_URL)?.trim() ?? "");
+  const backend = URL.parse(env.MONGO_API_ORIGIN?.trim() ?? "");
   const localBackend = backend?.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(backend.hostname);
   const backendSource = backend && !backend.username && !backend.password && (backend.protocol === "https:" || localBackend)
     ? " " + backend.origin : "";

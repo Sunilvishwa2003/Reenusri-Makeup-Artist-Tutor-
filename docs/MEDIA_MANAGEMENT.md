@@ -1,5 +1,7 @@
 # Media management
 
+See [Media reconciliation guide](MEDIA_RECONCILIATION_GUIDE.md) for the bounded dry-run and explicitly confirmed cleanup workflow.
+
 ## Administrator workflow
 
 1. Open **Admin → Media Library**.
@@ -30,4 +32,10 @@ Cloudinary activation requires the deployment secrets described in [Cloudinary s
 
 Permanent deletion requires an administrator and explicit confirmation. The backend checks its registered content fields, including draft and archived records, then reserves the asset before removing it from GridFS or Cloudinary. Pending and failed assets cannot be selected for new content. A failed deletion remains visible for retry; a pending operation can be retried after five minutes. Successful deletion retains a metadata tombstone for audit and repeat requests. A retry after an interrupted operation treats a confirmed provider `not found` response as already deleted. Do not manually delete provider assets during recovery.
 
-Reference tracking currently covers the explicit fields listed in the integration report; it does not discover arbitrary nested fields. The library does not yet list usages or support bulk deletion. No Cloudinary orphan cleanup or automatic reconciliation worker is provided. Cloudinary uploads remain disabled, so uploading a replacement to Cloudinary is not currently available; an existing library image may be selected and saved instead. Clearing a supported optional image field removes only that relationship after saving, leaving the asset in the library.
+Reference tracking covers the explicit fields listed in the integration report; it does not discover arbitrary nested fields. No Cloudinary orphan cleanup or automatic reconciliation worker is provided. Cloudinary uploads remain disabled in the normal configuration, so uploading a replacement to Cloudinary is not currently available outside the guarded isolated test mode. Clearing a supported optional image field removes only that relationship after saving, leaving the asset in the library.
+
+## Sprint 002 media library controls
+
+The library now supports text search, GridFS/Cloudinary provider filtering, lifecycle filtering, image dimensions, file size, alternative text, and a count of direct CMS references. Administrators can select up to ten files for bulk deletion. Each selected file uses the same reference check, transactional reservation, provider confirmation, and retryable lifecycle as a single deletion; the UI reports partial failures rather than claiming that every file was removed.
+
+The direct-reference registry now covers mobile hero, course banner, package cover, mobile/footer logos, favicon, default sharing/fallback images, and the About/Booking/Contact banners in addition to the existing fields. It represents all current persisted image paths; arbitrary unmodelled nested data is not accepted as a media reference.

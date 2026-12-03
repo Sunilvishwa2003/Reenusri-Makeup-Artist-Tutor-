@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 const tones = {
   neutral: "bg-background text-text",
-  rose: "bg-secondary/55 text-action-hover",
+  rose: "bg-secondary/55 text-inverse",
   gold: "bg-accent/25 text-text",
 };
 

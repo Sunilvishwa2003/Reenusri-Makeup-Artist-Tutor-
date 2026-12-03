@@ -1,6 +1,6 @@
 "use server";
 
-import { createCmsPublicClient } from "@/lib/supabase/server";
+import { createCmsPublicClient } from "@/lib/cms/client";
 import { courseEnquirySchema } from "@/lib/validation/course";
 import { readCommunicationPreferences } from "@/lib/notifications/consent";
 

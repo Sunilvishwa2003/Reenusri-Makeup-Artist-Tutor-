@@ -1,5 +1,9 @@
 # CLD-007 Cloudinary QA report
 
+SPRINT-002R adds reconciliation and concurrency coverage; corrupted-file, throttled-network and injected-failure coverage remain incomplete. See [SPRINT-002R report](SPRINT-002R_IMPLEMENTATION_REPORT.md).
+
+> **Sprint 002 update (2026-11-30):** `npm run test:mongo` ran with browser and both guarded Cloudinary options against a disposable loopback replica set: **15 passed, 0 failed, 0 skipped**. It exercised generated JPEG, PNG, WebP, multiple dashboard uploads, cancellation, retry, private preview, publication, secure delivery, deletion, and generated-asset cleanup. Corrupted binary, slow-network progress timing, and injected recovery failures remain unexecuted; this report's release recommendation therefore remains conservative.
+
 Date: 2026-11-30. Recommendation: **NOT READY FOR CLD-008**. Production Cloudinary uploads remain disabled.
 
 CLD-008 follow-up: the isolated browser-enabled suite was rerun after fixing upload finalization to enforce intent expiry as well as the processing lease. All 13 MongoDB tests passed, including a regression with a stored GridFS fixture and checks for unauthorized upload/finalization. This does not change the release recommendation or the skipped cases below.
@@ -34,7 +38,7 @@ Upload case totals: 15 listed, 5 passed, 0 failed in the final run, 10 skipped. 
 | --- | --- | --- |
 | MongoDB, Cloudinary and browser | 12 passed, 0 failed, 0 skipped | `npm run test:mongo`, browser and both Cloudinary test flags enabled; tests use an isolated replica set. Includes provider metadata negative cases, session checks, GridFS storage/deletion, dashboard PNG upload, hero rendering and private delivery. |
 | Unit | 12 passed | `npm run test:unit` |
-| Existing integration | 11 passed | `npm run test:integration`; local SQL compatibility tests, no remote Supabase connection |
+| Existing integration | Historical result | Retired SQL compatibility suite; it is no longer part of the MongoDB test command. |
 | Existing security | 4 passed | `npm run test:security`; local compatibility security tests, not a full Cloudinary penetration test |
 | Lint / TypeScript / build | Passed | `npm run lint`, `node ./node_modules/typescript/bin/tsc --noEmit`, `npm run build` |
 | Requested `npx tsc --noEmit` | Failed to launch | Windows command parsing splits this workspace path at `&`; the direct invocation of the same local compiler passed. |

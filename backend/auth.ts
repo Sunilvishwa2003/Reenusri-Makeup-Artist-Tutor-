@@ -13,6 +13,7 @@ export const digest = (token: string) => createHash("sha256").update(token).dige
 export const newToken = () => randomBytes(32).toString("base64url");
 export const passwordSchema = z.string().min(12).max(72).refine(value => Buffer.byteLength(value) <= 72);
 export const emailSchema = z.email().max(254).toLowerCase();
+const recoverySeconds = 30 * 60;
 
 interface AdminSession {
   _id: string;
@@ -96,4 +97,45 @@ export async function changePassword(db: Db, admin: string, value: unknown) {
     $set: { ...await hashPassword(password), updated_at: timestamp(), password_version: newToken() },
   });
   await db.collection("admin_sessions").deleteMany({ admin_id: admin });
+}
+
+/**
+ * Creates a short-lived, single-use reset secret. Callers must never return the
+ * token to a browser response or log it; it is intended only for a configured
+ * server-side delivery adapter. The database retains the SHA-256 hash only.
+ */
+export async function createPasswordRecovery(db: Db, value: unknown) {
+  const email = emailSchema.parse(value);
+  await countAttempt(db, "password-recovery", email, 4, 15 * 60_000);
+  const account = await db.collection("admin_credentials").findOne({ email }, { projection: { id: 1 } });
+  const active = account && await db.collection("admin_profiles").findOne({ id: account.id, is_active: true }, { projection: { id: 1 } });
+  if (!account || !active) return null;
+  const token = newToken();
+  const now = new Date();
+  await db.collection("password_reset_tokens").updateMany({ admin_id: account.id, consumed_at: null }, { $set: { invalidated_at: now } });
+  await db.collection("password_reset_tokens").insertOne({
+    id: randomBytes(16).toString("hex"), admin_id: account.id, token_hash: digest(token),
+    expires_at: new Date(now.getTime() + recoverySeconds * 1000), created_at: now, consumed_at: null, invalidated_at: null,
+  });
+  return { adminId: String(account.id), token, expiresIn: recoverySeconds };
+}
+
+export async function consumePasswordRecovery(client: MongoClient, db: Db, input: unknown) {
+  const parsed = z.object({ token: tokenSchema, password: passwordSchema }).parse(input);
+  await writeAtomically(client, db, async session => {
+    const used = await db.collection("password_reset_tokens").findOneAndUpdate({
+      token_hash: digest(parsed.token), consumed_at: null, invalidated_at: null, expires_at: { $gt: new Date() },
+    }, { $set: { consumed_at: new Date() } }, { returnDocument: "before", session });
+    if (!used) throw new CmsError("42501", "The recovery link is invalid or has expired.", 400);
+    await db.collection("admin_credentials").updateOne({ id: used.admin_id }, {
+      $set: { ...await hashPassword(parsed.password), updated_at: timestamp(), password_version: newToken() },
+    }, { session });
+    await db.collection("admin_sessions").deleteMany({ admin_id: used.admin_id }, { session });
+    await db.collection("password_reset_tokens").updateMany({ admin_id: used.admin_id, consumed_at: null }, { $set: { invalidated_at: new Date() } }, { session });
+    await auditRecovery(db, used.admin_id, session);
+  });
+}
+
+async function auditRecovery(db: Db, admin: string, session: import("mongodb").ClientSession) {
+  await db.collection("audit_logs").insertOne(record({ actor_id: admin, entity: "admin_credentials", operation: "password_recovery", entity_id: admin }), { session });
 }

@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/form-field";
-import { removeCmsMedia } from "@/lib/cms/media-actions";
+import { removeCmsMedia, removeCmsMediaBulk } from "@/lib/cms/media-actions";
 import { updateCmsMedia } from "@/lib/cms/media-actions";
 import { cleanExpiredGalleryUploads } from "@/lib/gallery/upload-actions";
 import type { CmsOption } from "@/lib/cms/admin-content";
@@ -20,6 +20,25 @@ export function MediaRemoval({ options }: Readonly<{ options: readonly CmsOption
     {result.error && <p className="text-sm text-error" role="alert">{result.error}</p>}
     {result.message && <p className="text-sm text-text" role="status">{result.message}</p>}
     <Button disabled={pending || !options.length} size="sm" type="submit" variant="outline">{pending ? "Removing…" : "Remove file"}</Button>
+  </form>;
+}
+
+export function MediaBulkRemoval({ options }: Readonly<{ options: readonly CmsOption[] }>) {
+  const [result, remove, pending] = useActionState(removeCmsMediaBulk, {});
+  return <form action={remove} className="space-y-3 border-t border-line pt-4">
+    <fieldset disabled={!options.length || pending}>
+      <legend className="text-sm font-semibold text-inverse">Bulk permanent deletion</legend>
+      <p className="mt-1 text-sm text-muted">Select up to ten unused files. Each result is checked independently.</p>
+      <div className="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-line p-2">
+        {options.map(option => <label className="flex min-h-11 items-center gap-2 text-sm [overflow-wrap:anywhere]" key={option.value}>
+          <input className="size-4 shrink-0 accent-action" name="paths" type="checkbox" value={option.value} /> {option.label}
+        </label>)}
+      </div>
+    </fieldset>
+    <label className="flex min-h-11 items-center gap-3 text-sm"><input className="size-4 shrink-0 accent-action" disabled={!options.length || pending} name="confirm" required type="checkbox" /> Confirm permanent deletion of selected files</label>
+    {result.error && <p className="text-sm text-error" role="alert">{result.error}</p>}
+    {result.message && <p className="text-sm text-text" role="status">{result.message}</p>}
+    <Button disabled={pending || !options.length} size="sm" type="submit" variant="outline">{pending ? "Removing…" : "Remove selected files"}</Button>
   </form>;
 }
 

@@ -21,6 +21,7 @@ export interface ServicePackage extends ServicePrice {
   inclusions: readonly string[];
   isApproved: boolean;
   durationMinutes?: number | null;
+  coverImage?: ServiceImage | null;
 }
 
 export interface ServiceFaq {

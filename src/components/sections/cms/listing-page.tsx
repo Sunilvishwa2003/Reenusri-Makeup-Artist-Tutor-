@@ -3,9 +3,9 @@ import { InnerPageBanner } from "@/components/layout/inner-page-banner";
 import { Container } from "@/components/ui/container";
 import type { PublicPage } from "@/types/site";
 
-export function CmsPublicListing({ page, children }: Readonly<{ page: PublicPage; children: ReactNode }>) {
+export function CmsPublicListing({ page, children, photo }: Readonly<{ page: PublicPage; children: ReactNode; photo?: { src: string; alt: string } }>) {
   return <>
-    <InnerPageBanner breadcrumbs={[{ label: "Home", href: "/" }, { label: page.title }]} description={page.description} title={page.title} />
+    <InnerPageBanner breadcrumbs={[{ label: "Home", href: "/" }, { label: page.title }]} description={page.description} photo={photo} title={page.title} />
     <Container className="py-12 sm:py-16">{children}</Container>
   </>;
 }

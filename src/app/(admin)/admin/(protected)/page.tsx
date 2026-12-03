@@ -3,17 +3,19 @@ import { Card } from "@/components/ui/card";
 import { requireCmsAdmin } from "@/lib/cms/admin";
 import { mongoSelected } from "@/lib/deployment-env";
 import { mongoMediaStatus } from "@/lib/mongo-cms";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export default async function DashboardPage() {
   const { db } = await requireCmsAdmin();
   const requests = [
-    { label: "Total services", query: db.from("services").select("id", { count: "exact", head: true }).is("archived_at", null) },
-    { label: "Total artists", query: db.from("artists").select("id", { count: "exact", head: true }).is("archived_at", null) },
-    { label: "Total courses", query: db.from("courses").select("id", { count: "exact", head: true }).is("archived_at", null) },
-    { label: "Published gallery items", query: db.from("gallery").select("id", { count: "exact", head: true }).eq("publication_status", "published").is("archived_at", null) },
-    { label: "Total bookings", query: db.from("bookings").select("id", { count: "exact", head: true }) },
-    { label: "Pending bookings", query: db.from("bookings").select("id", { count: "exact", head: true }).eq("status", "pending") },
-    { label: "New enquiries", query: db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new") },
+    { label: "Total services", href: "/admin/services", query: db.from("services").select("id", { count: "exact", head: true }).is("archived_at", null) },
+    { label: "Total artists", href: "/admin/artists", query: db.from("artists").select("id", { count: "exact", head: true }).is("archived_at", null) },
+    { label: "Total courses", href: "/admin/courses", query: db.from("courses").select("id", { count: "exact", head: true }).is("archived_at", null) },
+    { label: "Published gallery items", href: "/admin/gallery", query: db.from("gallery").select("id", { count: "exact", head: true }).eq("publication_status", "published").is("archived_at", null) },
+    { label: "Total bookings", href: "/admin/bookings", query: db.from("bookings").select("id", { count: "exact", head: true }) },
+    { label: "Pending bookings", href: "/admin/bookings", query: db.from("bookings").select("id", { count: "exact", head: true }).eq("status", "pending") },
+    { label: "New enquiries", href: "/admin/enquiries", query: db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new") },
   ];
   const [counts, activity, media] = await Promise.all([
     Promise.all(requests.map(({ query }) => query)),
@@ -25,9 +27,9 @@ export default async function DashboardPage() {
     <>
       <CmsHeading title="Overview" />
       <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {requests.map(({ label }, index) => (
-          <div className="rounded-xl border border-line bg-surface p-4 shadow-sm" key={label}>
-            <dt className="text-sm font-medium text-muted">{label}</dt>
+        {requests.map(({ label, href }, index) => (
+          <div className="group relative min-h-28 rounded-2xl border border-line bg-surface p-5 shadow-soft motion-safe:transition-colors hover:bg-secondary/15" key={label}>
+            <dt className="flex items-start justify-between gap-2 text-sm font-medium text-muted"><Link className="after:absolute after:inset-0 after:rounded-2xl" href={href}>{label}</Link><ArrowUpRight aria-hidden="true" className="shrink-0 text-action motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" size={18} /></dt>
             <dd className="mt-2 font-display text-3xl text-inverse">{counts[index].error ? <span className="font-sans text-sm text-error">Unavailable</span> : counts[index].count}</dd>
           </div>
         ))}

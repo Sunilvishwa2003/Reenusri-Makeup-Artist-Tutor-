@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const variants = {
-  primary: "border-transparent bg-action text-white hover:bg-action-hover",
+  primary: "border-transparent bg-inverse text-white hover:bg-action-hover",
   secondary: "border-transparent bg-secondary text-text hover:bg-secondary/75",
-  outline: "border-control text-action hover:bg-secondary/35",
+  outline: "border-control text-inverse hover:bg-secondary/35",
   ghost: "border-transparent text-action hover:bg-secondary/35",
   link: "border-transparent text-action underline underline-offset-4 hover:text-action-hover",
   inverse: "border-transparent bg-background text-inverse hover:bg-secondary",

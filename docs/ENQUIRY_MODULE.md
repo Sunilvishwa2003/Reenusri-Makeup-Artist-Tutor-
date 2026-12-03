@@ -2,7 +2,7 @@
 
 The public contact page displays only approved business details from Website Settings. An approved Google Maps or OpenStreetMap embed can accompany a published studio address. Enter the embed URL under **Availability → Booking settings**. Links for phone, WhatsApp and social accounts appear when configured.
 
-Open /contact for general, makeup, bridal and other enquiries. The link /contact?type=service&service=service-slug selects a published service. The **Course admissions** link opens the existing course enquiry workflow, including course and optional batch selection. A successful save displays an enquiry reference. See the [courses module](COURSES_MODULE.md) for the academy workflow.
+Open /contact for general, makeup, bridal and other enquiries. The link /contact?type=service&service=service-slug selects a published service. The **Course admissions** link opens the existing course enquiry workflow, including course and optional batch selection. A successful save displays an enquiry reference.
 
 ## Process an enquiry
 

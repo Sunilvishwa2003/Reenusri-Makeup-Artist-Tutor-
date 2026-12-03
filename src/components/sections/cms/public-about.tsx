@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getCmsArtists, getCmsAssets, getCmsCourses, publicHttpsLink, publicImage, toCmsCourseCard } from "@/lib/cms/public-content";
 import { getPortfolioPreview } from "@/lib/gallery/queries";
-import { cmsMediaHref } from "@/lib/cms/media-response";
+import { cmsMediaHref } from "@/lib/cms/cloudinary-media-response";
 import { RelatedPortfolio } from "@/components/sections/portfolio/related-portfolio";
 
 export async function CmsAbout() {
@@ -18,7 +18,7 @@ export async function CmsAbout() {
   return <>
     {!artists.length ? <Container className="py-12"><EmptyState title="Artist profile coming soon" description="Published profiles will appear here." /></Container> : artists.map(artist => {
       const credentials = [
-        ["Specializations", artist.specializations], ["Certifications", artist.certifications], ["Achievements", artist.achievements],
+        ["Specializations", artist.specializations ?? []], ["Certifications", artist.certifications ?? []], ["Achievements", artist.achievements ?? []],
       ] as const;
       const social = [
         ["Instagram", publicHttpsLink(artist.instagram_url)], ["Facebook", publicHttpsLink(artist.facebook_url)], ["YouTube", publicHttpsLink(artist.youtube_url)],

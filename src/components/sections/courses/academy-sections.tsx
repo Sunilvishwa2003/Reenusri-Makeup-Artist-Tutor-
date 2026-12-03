@@ -44,7 +44,7 @@ export function CourseSyllabus({ modules }: Readonly<{ modules: readonly CourseM
     <Container className="py-12 sm:py-16">
       <SectionHeading id="course-syllabus" title="Course syllabus" />
       <div className="mt-6 grid gap-3">
-        {modules.map((module, index) => <details className="rounded-lg border border-line bg-background px-4 sm:px-5" key={module.id ?? index}>
+        {modules.map((module, index) => <details className="course-accordion rounded-xl border border-line bg-background px-4 sm:px-5" key={module.id ?? index}>
           <summary className="min-h-12 cursor-pointer py-3 font-semibold text-inverse [overflow-wrap:anywhere]">Module {index + 1} · {module.title}</summary>
           <div className="space-y-3 pb-4 text-muted [overflow-wrap:anywhere]">
             {module.description && <p className="whitespace-pre-line">{module.description}</p>}

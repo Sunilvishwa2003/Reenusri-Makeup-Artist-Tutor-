@@ -1,15 +1,12 @@
 import type { Db, Document, Filter, Sort } from "mongodb";
 import { adminTables, CmsError, publicTables, published } from "./database";
+import { mediaReferences } from "@/lib/cms/media-references";
+
+export { mediaReferences } from "@/lib/cms/media-references";
 
 export const rowProjection = { _id: 0 };
 const identifier = /^[a-z][a-z0-9_]{0,75}$/;
 export const mediaPathPattern = /^[a-f0-9-]{36}\/[a-f0-9-]{36}(?:-preview)?\.(?:jpg|png|webp|avif|mp4|webm)$/;
-
-export const mediaReferences = [
-  ["gallery", "media_path"], ["gallery", "thumbnail_path"], ["services", "cover_path"],
-  ["artists", "profile_path"], ["categories", "image_path"], ["courses", "image_path"], ["testimonials", "image_path"],
-  ["homepage_sections", "image_path"], ["site_settings", "logo_path"],
-] as const;
 
 export function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

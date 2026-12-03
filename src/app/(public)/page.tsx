@@ -15,7 +15,7 @@ import { siteName } from "@/lib/site";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { CmsHome } from "@/components/sections/cms/public-home";
 import { getCmsAssets, getCmsHome, getCmsSettings, publicImage } from "@/lib/cms/public-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo, heroPhoto } = homepageConfig;

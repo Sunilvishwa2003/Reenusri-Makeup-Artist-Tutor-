@@ -6,7 +6,7 @@ import { endHomeAdminSession, hasHomeAdminSession, startHomeAdminSession } from 
 import { saveHomeContent } from "@/lib/home-content";
 import { homeSections, type HomeSection } from "@/lib/home-editor-fields";
 import { storedHomeContentSchema } from "@/lib/validation/home-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 
 type SaveResult = {
   message: string;

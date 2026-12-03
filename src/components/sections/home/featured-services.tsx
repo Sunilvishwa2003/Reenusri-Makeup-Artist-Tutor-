@@ -13,7 +13,7 @@ export function FeaturedServices({ items, title = "Featured makeup services", de
   return (
     <section aria-labelledby="services-title" id="featured-services">
       <Container className="py-14 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="editorial-reveal flex flex-wrap items-end justify-between gap-4">
           <SectionHeading description={description} id="services-title" title={title} />
           <ButtonLink href={publicPages.services.href} variant="outline">{actionLabel}</ButtonLink>
         </div>

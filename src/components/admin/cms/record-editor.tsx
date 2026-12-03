@@ -44,7 +44,7 @@ export async function CmsRecordEditor({ moduleKey, id, saved, galleryAssociation
     definition.customerQueue && typeof record?.service_id === "string" ? db.from("services").select("title").eq("id", record.service_id).maybeSingle() : null,
     definition.customerQueue && typeof record?.artist_id === "string" ? db.from("artists").select("title").eq("id", record.artist_id).maybeSingle() : null,
     definition.customerQueue && typeof record?.course_id === "string" ? db.from("courses").select("title").eq("id", record.course_id).maybeSingle() : null,
-    moduleKey === "enquiries" && record ? db.from("bookings").select("id,booking_reference").eq("source_enquiry_id", record.id).maybeSingle() : null,
+    moduleKey === "enquiries" && record ? db.from("bookings").select("id,booking_reference").eq("enquiry_id", record.id).maybeSingle() : null,
   ]);
   const title = id ? String(record?.title ?? record?.business_name ?? record?.customer_name ?? definition.label) : `Add ${definition.singular}`;
   const archived = Boolean(record?.archived_at);
@@ -85,7 +85,6 @@ export async function CmsRecordEditor({ moduleKey, id, saved, galleryAssociation
           : !linkedBooking?.error && (type === "service" || type === "bridal") && <ButtonLink href={"/admin/bookings/new?enquiry=" + record.id} size="sm">Convert to booking</ButtonLink>}
       </div>}
       {moduleKey === "settings" && <ButtonLink className="mb-5" href="/admin/availability#booking-settings" size="sm" variant="outline">Booking and contact form settings</ButtonLink>}
-      {moduleKey === "settings" && <ButtonLink className="mb-5 ml-2" href="/admin/settings/notifications" size="sm" variant="outline">Notification settings</ButtonLink>}
       {moduleKey === "enquiries" && record && <ConsentSummary id={record.id} kind="enquiry" />}
       {supportsMedia && <details className="mb-4 rounded-xl border border-line bg-surface px-4 py-2">
         <summary className="min-h-11 cursor-pointer py-2 font-semibold text-inverse">Upload to media library</summary>

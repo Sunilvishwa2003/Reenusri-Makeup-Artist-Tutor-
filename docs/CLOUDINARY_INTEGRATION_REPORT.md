@@ -1,5 +1,7 @@
 # Cloudinary integration audit
 
+> **Sprint 002 update (2026-11-30):** This historical report is superseded for test counts by [SPRINT-002_IMPLEMENTATION_REPORT.md](SPRINT-002_IMPLEMENTATION_REPORT.md). The native API/browser workflow now has isolated evidence for generated JPEG, PNG, WebP, multi-file, cancel/retry, authenticated preview, publication, deletion, and rollback delivery. Production activation remains disabled and unapproved; the remaining recovery gaps are listed in [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md).
+
 Status: **Incomplete. Do not enable Cloudinary uploads for client media yet.**
 
 The local Cloudinary credentials passed a read-only API authentication check. Existing local uploads use MongoDB GridFS. The Cloudinary SDK and an unfinished signed-upload path were already present. No client images were migrated or deleted.
@@ -12,7 +14,7 @@ The current Cloudinary implementation has unresolved blockers:
 - Cloudinary permanent deletion does not yet implement a durable deletion-pending and reconciliation workflow for failures between provider deletion and database commit.
 - A generated test image was uploaded directly through the Cloudinary SDK as an authenticated asset, its provider metadata was retrieved, and that exact test image was deleted. This did not test the application upload workflow, private delivery, replacement or public rendering.
 - New uploads are rejected when complete Cloudinary credentials are configured, until the private delivery workflow is implemented and verified. Existing GridFS uploads continue when Cloudinary is unconfigured.
-- Existing GridFS assets require an explicitly reviewed migration. The legacy optional Supabase compatibility code remains in the repository; it was not introduced by this audit.
+- Existing GridFS assets require an explicitly reviewed migration. Cloudinary remains an optional provider and is disabled until its release checklist is approved.
 
 ## Existing image locations
 

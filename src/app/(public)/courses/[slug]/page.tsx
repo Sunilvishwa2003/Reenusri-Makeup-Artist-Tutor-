@@ -44,8 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CourseDetailPage({ params }: Props) {
   const course = await requirePublicCourse((await params).slug);
-  const [image, batches, syllabus, instructors, gallery, reviews, faqs, related, settings] = await Promise.all([
+  const [image, banner, batches, syllabus, instructors, gallery, reviews, faqs, related, settings] = await Promise.all([
     course.image_path ? getCmsImage(course.image_path, course.title) : undefined,
+    (course.banner_path ?? course.image_path) ? getCmsImage(course.banner_path ?? course.image_path!, course.title) : undefined,
     getUpcomingBatches([course.id], 12, 12),
     getCourseSyllabus(course),
     getCourseInstructors(course.id),
@@ -64,7 +65,7 @@ export default async function CourseDetailPage({ params }: Props) {
 
   return <>
     <InnerPageBanner breadcrumbs={[{ label: "Home", href: "/" }, { label: "Courses", href: "/courses" }, { label: course.title }]}
-      description={course.short_description ?? undefined} title={course.title} />
+      description={course.short_description ?? undefined} photo={banner} title={course.title} />
     <Container className={`grid gap-8 py-12 sm:py-16 ${image ? "md:grid-cols-2" : ""}`}>
       {image && <EditorialPhoto frameClassName="aspect-[4/3] rounded-2xl" photo={image} priority sizes="(min-width: 768px) 46vw, calc(100vw - 2rem)" />}
       <section aria-labelledby="course-overview" className="min-w-0 [overflow-wrap:anywhere]">

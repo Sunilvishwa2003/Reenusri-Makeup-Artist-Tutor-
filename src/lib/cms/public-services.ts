@@ -10,7 +10,7 @@ function serviceView(row: Rows["services"], categories: Rows["categories"][], as
     category: categories.find(category => category.id === row.category_id)?.title ?? "Makeup and styling",
     shortDescription: row.short_description ?? "", description: row.description,
     coverImage: publicImage(row.cover_path, assets, row.title) ?? null,
-    inclusions: row.inclusions, priceInr: row.price_inr, priceType: row.price_type, durationMinutes: row.duration_minutes,
+    inclusions: Array.isArray(row.inclusions) ? row.inclusions : [], priceInr: row.price_inr, priceType: row.price_type, durationMinutes: row.duration_minutes,
     galleryImages: [], packages: [], faqs: [], isFeatured: row.is_featured, isBookable: row.is_bookable,
     isActive: true, isApproved: true, displayOrder: row.display_order, seoTitle: row.seo_title, seoDescription: row.seo_description,
   };
@@ -32,8 +32,8 @@ export const getCmsServiceBySlug = cache(async (slug: string) => {
   if (!db || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return undefined;
   const { data: row } = await db.from("services").select("*").eq("slug", slug).maybeSingle();
   if (!row) return undefined;
-  const [categories, assets, packages, directFaqs, categoryFaqs, assignments] = await Promise.all([
-    getCmsCategories("service"), getCmsAssets(row.cover_path ? [row.cover_path] : []),
+  const [categories, packages, directFaqs, categoryFaqs, assignments] = await Promise.all([
+    getCmsCategories("service"),
     db.from("service_packages").select("*").eq("service_id", row.id).order("display_order").order("title"),
     db.from("faqs").select("id,title,answer").eq("service_id", row.id).order("display_order").order("id"),
     row.category_id ? db.from("faqs").select("id,title,answer").eq("category_id", row.category_id).is("service_id", null).order("display_order").order("id") : null,
@@ -43,13 +43,19 @@ export const getCmsServiceBySlug = cache(async (slug: string) => {
     ? await db.from("artists").select("id,slug,title").in("id", assignments.data.map(item => item.artist_id)).order("display_order").order("title")
     : null;
 
+  const assets = await getCmsAssets([
+    ...(row.cover_path ? [row.cover_path] : []),
+    ...(packages.data ?? []).flatMap(item => item.cover_path ? [item.cover_path] : []),
+  ]);
+
   const service = serviceView(row, categories, assets);
   return {
     ...service,
     artists: artists?.data?.map(artist => ({ name: artist.title, slug: artist.slug })) ?? [],
     packages: (packages.data ?? []).map(item => ({
-      id: item.id, name: item.title, description: item.description, inclusions: item.inclusions,
-      priceInr: item.price_inr, priceType: item.price_type, durationMinutes: item.duration_minutes, isApproved: true,
+      id: item.id, name: item.title, description: item.description, inclusions: Array.isArray(item.inclusions) ? item.inclusions : [],
+      priceInr: item.price_inr, priceType: item.price_type, durationMinutes: item.duration_minutes,
+      coverImage: publicImage(item.cover_path, assets, item.title) ?? null, isApproved: true,
     })),
     faqs: [...directFaqs.data ?? [], ...categoryFaqs?.data ?? []].map(item => ({ id: item.id, question: item.title, answer: item.answer, isApproved: true })),
   } satisfies Service;

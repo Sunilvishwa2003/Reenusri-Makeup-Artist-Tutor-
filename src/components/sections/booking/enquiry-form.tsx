@@ -16,7 +16,7 @@ export function EnquiryForm({ services, service, type, request, notice }: Readon
   const fields = result.fields ?? {};
   useEffect(() => { if (result.reference) heading.current?.focus(); }, [result.reference]);
 
-  if (result.reference) return <div aria-live="polite" className="space-y-3 rounded-xl border border-line bg-surface p-5">
+  if (result.reference) return <div aria-live="polite" className="form-feedback space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-soft">
     <h2 className="font-display text-2xl text-inverse" ref={heading} tabIndex={-1}>Enquiry received</h2>
     <p>Reference <strong className="break-all">{result.reference}</strong></p>
     <p className="text-muted">Keep your reference for any follow-up with the team.</p>
@@ -24,7 +24,7 @@ export function EnquiryForm({ services, service, type, request, notice }: Readon
 
   return <section aria-labelledby="customer-enquiry" className="space-y-4">
     <h2 className="font-display text-2xl text-inverse" id="customer-enquiry">Send an enquiry</h2>
-    <form action={submit} className="grid min-w-0 gap-4 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 sm:p-6" noValidate
+    <form action={submit} className="grid min-w-0 gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft sm:grid-cols-2 sm:p-6" noValidate
       onSubmit={event => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
@@ -44,7 +44,7 @@ export function EnquiryForm({ services, service, type, request, notice }: Readon
       <ConsentField error={fields.consent} id="enquiry-consent-error" message="I agree that the team may use my details to respond to this enquiry." notice={notice} />
       <CommunicationPreferences topic="this enquiry" />
       <div className="space-y-2 sm:col-span-2">
-        {result.error && <p className="text-sm text-error" role="alert">{result.error}</p>}
+        {result.error && <p className="form-feedback text-sm text-error" role="alert">{result.error}</p>}
         <Button disabled={pending} type="submit">{pending ? "Sending…" : "Send enquiry"}</Button>
       </div>
     </form>

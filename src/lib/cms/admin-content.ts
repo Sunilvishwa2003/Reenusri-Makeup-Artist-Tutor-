@@ -1,12 +1,12 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database, Rows } from "@/types/database";
+import type { Rows } from "@/types/database";
+import type { MongoCmsClient } from "@/lib/mongo-cms";
 import type { CmsField, CmsModule, CmsRecord } from "./modules";
 import { uuid } from "@/lib/validation/cms";
 import { courseLevels } from "@/types/course";
 import { enquiryTypes } from "@/types/booking";
 
-type DB = SupabaseClient<Database>;
+type DB = MongoCmsClient;
 export type AdminSearch = Record<string, string | string[] | undefined>;
 export interface CmsOption { value: string; label: string; mime?: string }
 

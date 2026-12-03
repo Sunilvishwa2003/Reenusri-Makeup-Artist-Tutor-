@@ -79,10 +79,10 @@ export function BookingForm({ services, artists, events, today, request, initial
 
   if (submitted.reference) return <BookingSuccess headingRef={heading} reference={submitted.reference} whatsapp={whatsapp} />;
 
-  return <form action={submit} className="max-w-5xl min-w-0 space-y-6 rounded-xl border border-line bg-surface p-4 sm:p-6" noValidate onSubmit={advance}>
+  return <form action={submit} className="max-w-5xl min-w-0 space-y-6 rounded-2xl border border-line bg-surface p-4 shadow-soft sm:p-6" noValidate onSubmit={advance}>
     <RequestFields request={request} />
     <ol aria-label="Booking progress" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {steps.map((label, index) => <li aria-current={step === index ? "step" : undefined} className={"rounded-lg border border-line p-2.5 text-sm " + (step === index ? "bg-secondary font-semibold text-inverse" : "text-muted")} key={label}>{label}</li>)}
+      {steps.map((label, index) => <li aria-current={step === index ? "step" : undefined} className={"rounded-lg border border-line p-2.5 text-sm transition-colors motion-reduce:transition-none " + (step === index ? "bg-secondary font-semibold text-inverse" : "text-muted")} key={label}><span className={`me-1 ${step === index ? "text-inverse" : "text-action"}`}>{index + 1}.</span>{label}</li>)}
     </ol>
     <h2 className="font-display text-3xl text-inverse" ref={heading} tabIndex={-1}>{steps[step]}</h2>
     <div hidden={step !== 0}>
@@ -135,7 +135,7 @@ export function BookingForm({ services, artists, events, today, request, initial
       </div>
     </div>
     {step === 3 && review && <BookingReview artists={artists} request={review} services={services} />}
-    {((step === 3 && submitted.error) || Object.keys(errors).length > 0) && <p className="text-sm font-semibold text-error" role="alert">{step === 3 && submitted.error ? submitted.error : "Review the highlighted fields before continuing."}</p>}
+    {((step === 3 && submitted.error) || Object.keys(errors).length > 0) && <p className="form-feedback text-sm font-semibold text-error" role="alert">{step === 3 && submitted.error ? submitted.error : "Review the highlighted fields before continuing."}</p>}
     <div className="flex flex-wrap gap-3">
       {step > 0 && <Button disabled={pending} onClick={() => displayStep(step - 1)} variant="outline">Back</Button>}
       <Button disabled={pending} type="submit">{pending ? "Saving…" : step === 3 ? offline ? "Create booking request" : "Submit booking request" : "Continue"}</Button>

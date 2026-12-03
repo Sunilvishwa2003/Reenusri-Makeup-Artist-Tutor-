@@ -17,20 +17,23 @@ import { getCmsServices } from "@/lib/cms/public-services";
 import { getFeaturedCourses, getUpcomingBatches } from "@/lib/courses/queries";
 import { PublishedCourseGrid } from "@/components/sections/courses/course-grid";
 import { getPortfolioPreview } from "@/lib/gallery/queries";
-import { cmsMediaHref } from "@/lib/cms/media-response";
+import { cmsMediaHref } from "@/lib/cms/cloudinary-media-response";
 import { publicPages, siteName } from "@/lib/site";
 import type { Rows } from "@/types/database";
 
 async function HomeSection({ section }: Readonly<{ section: Rows["homepage_sections"] }>) {
-  const { heading, description, primary_cta, secondary_cta, featured_ids, image_path } = section;
+  const { heading, description, primary_cta, secondary_cta, featured_ids, image_path, mobile_image_path } = section;
   const copy = { title: heading ?? undefined, description: description ?? undefined, actionLabel: primary_cta ?? undefined };
 
   switch (section.section_key) {
     case "hero": {
-      const [settings, assets] = await Promise.all([getCmsSettings(), getCmsAssets()]);
+      const settings = await getCmsSettings();
+      const assets = await getCmsAssets([image_path, mobile_image_path, settings?.fallback_image_path].filter((path): path is string => Boolean(path)));
+      const fallback = publicImage(settings?.fallback_image_path, assets, "Website image");
       return <HeroSection businessName={settings?.business_name} copy={{
         headline: heading ?? defaultHeroCopy.headline, description: description ?? defaultHeroCopy.description,
-      }} photo={publicImage(image_path, assets, heading ?? siteName)} primaryLabel={primary_cta ?? undefined} secondaryLabel={secondary_cta ?? undefined} />;
+      }} mobilePhoto={publicImage(mobile_image_path, assets, heading ?? siteName) ?? publicImage(image_path, assets, heading ?? siteName) ?? fallback}
+        photo={publicImage(image_path, assets, heading ?? siteName) ?? fallback} primaryLabel={primary_cta ?? undefined} secondaryLabel={secondary_cta ?? undefined} />;
     }
     case "artist": {
       const [artists, assets] = await Promise.all([getCmsArtists(), getCmsAssets()]);

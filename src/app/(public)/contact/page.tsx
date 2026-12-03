@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { publicMetadata } from "@/lib/public-metadata";
 import { publicPages } from "@/lib/site";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 import { getWhatsAppHref } from "@/components/layout/whatsapp-contact";
 import { CmsPublicListing } from "@/components/sections/cms/listing-page";
 import { ServicesFAQ } from "@/components/sections/services/services-faq";
@@ -10,7 +10,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ButtonLink } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/sections/booking/enquiry-form";
 import { CourseContact } from "@/components/sections/courses/course-contact";
-import { getCmsSettings, getGeneralCmsFaqs, publicHttpsLink } from "@/lib/cms/public-content";
+import { getCmsImage, getCmsSettings, getGeneralCmsFaqs, publicHttpsLink } from "@/lib/cms/public-content";
 import { getPublicCourse } from "@/lib/courses/queries";
 import { getCmsServices } from "@/lib/cms/public-services";
 import { bookingSlug, isApprovedMapUrl } from "@/lib/validation/booking";
@@ -26,6 +26,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     getCmsSettings(), getGeneralCmsFaqs(), isCourse ? [] : getCmsServices(),
     typeof query.course === "string" ? getPublicCourse(query.course) : null,
   ]);
+  const banner = settings?.contact_banner_path ? await getCmsImage(settings.contact_banner_path, "Contact Reenusri") : undefined;
   const serviceSlug = bookingSlug.safeParse(query.service).data;
   const service = services.find(item => item.slug === serviceSlug);
   const course = candidate?.accepts_enquiries ? candidate : null;
@@ -45,7 +46,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   ].filter(([, href]) => Boolean(href));
 
   return <>
-    <CmsPublicListing page={page}>
+    <CmsPublicListing page={page} photo={banner}>
       <nav aria-label="Enquiry forms" className="mb-6 flex flex-wrap gap-2">
         <ButtonLink aria-current={isCourse ? undefined : "page"} href="/contact" size="sm" variant={isCourse ? "outline" : "primary"}>General and makeup enquiries</ButtonLink>
         <ButtonLink aria-current={isCourse ? "page" : undefined} href="/contact?type=course" size="sm" variant={isCourse ? "primary" : "outline"}>Course admissions</ButtonLink>

@@ -14,4 +14,4 @@ Chromium axe reported zero automated violations across 10 public routes after th
 
 Review the remaining axe incomplete entries, voice-control naming, screen-reader reading order and announcements, real-device Safari keyboard settings, high-contrast modes, zoom and touch use. These local results cover the tested fixtures and do not determine full WCAG conformance.
 
-Raw browser evidence is written to `test-results/browser`. See [test execution](TEST_EXECUTION_REPORT.md) for the final run.
+Raw browser evidence is written to `test-results/browser`. Record future Mongo-backed verification in the development log.

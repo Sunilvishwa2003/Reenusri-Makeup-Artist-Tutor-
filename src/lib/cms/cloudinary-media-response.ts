@@ -1,10 +1,12 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { mongoCmsClient } from "@/lib/mongo-cms";
+import { mongoCmsClient, type MongoCmsClient } from "@/lib/mongo-cms";
 import { mediaPath } from "@/lib/validation/cms";
-import type { Database } from "@/types/database";
 
-export async function mongoCmsMediaResponse(path: string, adminDb?: SupabaseClient<Database>, range?: string | null) {
+export function cmsMediaHref(path: string) {
+  return `/api/media/${path}`;
+}
+
+export async function mongoCmsMediaResponse(path: string, adminDb?: MongoCmsClient, range?: string | null) {
   if (!mediaPath.safeParse(path).success) return new Response(null, { status: 404 });
   const db = adminDb ?? mongoCmsClient();
   if (!db) return new Response(null, { status: 404 });

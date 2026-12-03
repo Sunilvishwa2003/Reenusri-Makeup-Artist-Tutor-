@@ -29,6 +29,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -59,14 +60,9 @@
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-@keyframes soft-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-0.55rem); }
-}
-
-@keyframes hero-breathe {
-  0%, 100% { transform: scale(1.02); }
-  50% { transform: scale(1.055); }
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -75,8 +71,6 @@
   .motion-reveal-delay-2 { animation-delay: 200ms; }
   .motion-reveal-delay-3 { animation-delay: 300ms; }
   .motion-hero-image { animation: hero-image-in 900ms cubic-bezier(.2,.75,.25,1) 120ms both; }
-  .hero-photo { animation: hero-breathe 12s ease-in-out 1s infinite; }
-  .motion-float { animation: soft-float 6s ease-in-out 900ms infinite; }
   .motion-stagger > * { animation: rise-in 650ms cubic-bezier(.2,.75,.25,1) both; }
   .motion-stagger > :nth-child(2) { animation-delay: 80ms; }
   .motion-stagger > :nth-child(3) { animation-delay: 160ms; }
@@ -88,6 +82,20 @@
   .motion-card:hover .motion-card-image { transform: scale(1.045); }
   .motion-card-image { transition: transform 700ms cubic-bezier(.2,.75,.25,1); }
   .motion-menu-enter { animation: rise-in 220ms ease-out both; }
+  .form-feedback { animation: feedback-in 220ms ease-out both; }
+  .motion-banner-image { animation: hero-image-in 900ms cubic-bezier(.2,.75,.25,1) both; }
+  .course-accordion > summary { transition: color 200ms ease; }
+  .course-accordion[open] > summary { color: var(--color-action); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .editorial-reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

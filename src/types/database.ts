@@ -63,6 +63,7 @@ export type Rows = {
     title: string;
     slug: string;
     image_path: string | null;
+    banner_path: string | null;
     short_description: string | null;
     description: string | null;
     syllabus: string[];
@@ -103,6 +104,7 @@ export type Rows = {
   service_packages: Publishable & {
     title: string;
     service_id: string;
+    cover_path: string | null;
     description: string | null;
     inclusions: string[];
     price_inr: number | null;
@@ -134,6 +136,7 @@ export type Rows = {
     heading: string | null;
     description: string | null;
     image_path: string | null;
+    mobile_image_path: string | null;
     primary_cta: string | null;
     secondary_cta: string | null;
     featured_ids: string[];
@@ -147,7 +150,16 @@ export type Rows = {
     academy_heading: string | null;
     academy_intro: string | null;
     business_name: string;
+    business_description: string | null;
     logo_path: string | null;
+    mobile_logo_path: string | null;
+    footer_logo_path: string | null;
+    favicon_path: string | null;
+    social_image_path: string | null;
+    fallback_image_path: string | null;
+    about_banner_path: string | null;
+    booking_banner_path: string | null;
+    contact_banner_path: string | null;
     email: string | null;
     phone: string | null;
     whatsapp: string | null;
@@ -187,7 +199,7 @@ export type Rows = {
     completed_at: string | null;
     cancelled_at: string | null;
     booking_source: BookingSource | null;
-    source_enquiry_id: string | null;
+    enquiry_id: string | null;
     admin_notes: string | null;
     status_reason: string | null;
     request_key: string | null;
@@ -213,6 +225,7 @@ export type Rows = {
     customer_email: string | null;
     customer_phone: string | null;
     course_id: string | null;
+    converted_booking_id: string | null;
     subject: string | null;
     message: string | null;
     status: string;
@@ -243,6 +256,8 @@ export type Rows = {
     title: string; alt_text: string; make_gallery_draft: boolean; state: "queued" | "working" | "complete" | "cancelled";
     claim: string | null; lease_until: string | null; expires_at: string; cleaned_at: string | null; created_at: string;
     provider?: "cloudinary" | "gridfs"; cloudinary_public_id?: string | null; cloudinary_resource_type?: "image" | "video" | null;
+    cleanup_state?: "idle" | "running" | "completed" | "failed" | null; cleanup_lease_until?: string | null;
+    cleanup_attempts?: number; cleanup_error?: string | null; cleanup_requested_at?: string | null;
   };
   audit_logs: { id: string; admin_id: string | null; entity: string; record_key: string | null; operation: string; created_at: string };
 };
@@ -286,6 +301,8 @@ export interface Database {
       cms_finish_media_upload: { Args: { p_id: string; p_claim: string; p_size: number; p_width: number; p_height: number; p_preview_size?: number; p_preview_width?: number; p_preview_height?: number }; Returns: undefined };
       cms_cancel_media_upload: { Args: { p_id: string; p_claim?: string }; Returns: boolean };
       cms_mark_media_upload_clean: { Args: { p_id: string }; Returns: boolean };
+      cms_media_reconciliation_scan: { Args: { p_grace_hours?: number }; Returns: Json };
+      cms_media_reconciliation_cleanup: { Args: { p_candidates: string[]; p_grace_hours?: number }; Returns: Json };
       public_course_batches: { Args: { p_courses?: string[]; p_each?: number; p_limit?: number }; Returns: PublicBatch[] };
       cms_save_course_syllabus: { Args: { p_course: string; p_expected: string; p_modules: Json }; Returns: string };
       submit_course_enquiry: {

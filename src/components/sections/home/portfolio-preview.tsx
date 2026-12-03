@@ -19,7 +19,7 @@ export function PortfolioPreview({ items, title = "Portfolio preview", descripti
   return (
     <section aria-labelledby="portfolio-title" className="border-y border-line bg-secondary/35" id="portfolio-preview">
       <Container className="py-14 sm:py-20">
-        <SectionHeading align="center" description={description} id="portfolio-title" title={title} />
+        <SectionHeading align="center" className="editorial-reveal" description={description} id="portfolio-title" title={title} />
         {items.length ? (
           <ul className={`motion-stagger mt-8 grid gap-4 sm:gap-6 ${columns}`}>
             {items.map((item) => (

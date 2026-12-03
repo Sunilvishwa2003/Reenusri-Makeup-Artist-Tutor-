@@ -1,11 +1,12 @@
 import express, { type ErrorRequestHandler } from "express";
 import { MongoServerError, type Db, type MongoClient } from "mongodb";
 import { z } from "zod";
-import { changePassword, countAttempt, identify, revokeSession, secretMatches, signIn } from "./auth";
+import { changePassword, consumePasswordRecovery, countAttempt, createPasswordRecovery, emailSchema, identify, revokeSession, secretMatches, signIn } from "./auth";
 import { availability, bookingCalendar, bookingList, bookingSettings, courseAdmission, intake, jsonObject, offlineBooking, updateBooking } from "./appointments";
 import { courseBatches, portfolio } from "./catalogue";
 import { saveContent, saveSyllabus, transitionContent, updateMediaRecord } from "./content";
 import { deleteMediaSafely } from "./media-lifecycle";
+import { cleanMediaReconciliation, scanMediaReconciliation } from "./media-reconciliation";
 import { audit, CmsError, timestamp, writeAtomically } from "./database";
 import { beginMedia, finishMedia, mediaJobAction, mediaRouter } from "./media";
 import { mediaPathPattern, readRecords } from "./queries";
@@ -37,6 +38,20 @@ export function createApplication(client: MongoClient, db: Db, config: { key: st
   app.post("/cms/auth/sign-in", async (req, res) => {
     await countAttempt(db, "login-global", "all", 240, 15 * 60_000);
     res.json(await signIn(db, req.body));
+  });
+  app.post("/cms/auth/recovery/request", async (req, res) => {
+    // Never issue a deliverable secret unless an approved sender can carry it.
+    // The response intentionally remains generic to prevent account enumeration.
+    const deliveryEnabled = process.env.EMAIL_NOTIFICATIONS_ENABLED === "true" && process.env.EMAIL_PROVIDER === "approved";
+    if (deliveryEnabled) {
+      try { await createPasswordRecovery(db, emailSchema.safeParse(req.body?.email).success ? req.body.email : "invalid@example.invalid"); }
+      catch (error) { if (!(error instanceof CmsError) || error.code !== "P0429") throw error; }
+    }
+    res.status(202).json({ accepted: true, delivery: "unavailable" });
+  });
+  app.post("/cms/auth/recovery/consume", async (req, res) => {
+    await consumePasswordRecovery(client, db, req.body);
+    res.sendStatus(204);
   });
   app.use(async (req, res, next) => {
     res.locals.user = await identify(db, req.get("x-cms-session"));
@@ -88,6 +103,14 @@ export function createApplication(client: MongoClient, db: Db, config: { key: st
       await countAttempt(db, "media-delete", actor, 30, 15 * 60_000);
       await deleteMediaSafely(client, db, actor, z.string().regex(mediaPathPattern).parse(data.p_path));
       return res.json(null);
+    }
+    if (action === "cms_media_reconciliation_scan") {
+      await countAttempt(db, "media-reconciliation-scan", actor, 20, 15 * 60_000);
+      return res.json(await scanMediaReconciliation(db, data));
+    }
+    if (action === "cms_media_reconciliation_cleanup") {
+      await countAttempt(db, "media-reconciliation-cleanup", actor, 10, 15 * 60_000);
+      return res.json(await cleanMediaReconciliation(client, db, actor, data));
     }
     const result = await writeAtomically(client, db, async session => {
       switch (action) {

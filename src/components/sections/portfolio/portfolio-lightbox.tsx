@@ -59,7 +59,7 @@ export function PortfolioLightbox({ items, index, onStep, onClose, trigger }: Re
   }
 
   return <dialog aria-describedby={item.description ? descriptionId : undefined} aria-labelledby={titleId} aria-modal="true"
-    className="m-auto max-h-[calc(100dvh-1rem)] w-[min(56rem,calc(100%-1rem))] overflow-auto overscroll-contain rounded-2xl border border-line bg-surface text-text shadow-xl backdrop:bg-black/75 sm:max-h-[calc(100dvh-2rem)]"
+    className="motion-menu-enter m-auto max-h-[calc(100dvh-1rem)] w-[min(56rem,calc(100%-1rem))] overflow-auto overscroll-contain rounded-2xl border border-line bg-surface text-text shadow-xl backdrop:bg-black/75 sm:max-h-[calc(100dvh-2rem)]"
     onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) onClose(); }} onKeyDown={keyboard} ref={dialog}>
     <div className="min-w-0">
       <header className="flex items-center justify-between gap-2 px-4 py-2 sm:px-6">

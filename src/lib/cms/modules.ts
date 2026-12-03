@@ -68,7 +68,7 @@ export const cmsModules = {
   },
   courses: {
     table: "courses", label: "Courses", singular: "course", publishable: true,
-    fields: [title("Course name"), slug, image("image_path", "Course image"), paragraph("short_description", "Short description", 400), paragraph("description", "Description"),
+    fields: [title("Course name"), slug, image("image_path", "Course image"), image("banner_path", "Course banner image"), paragraph("short_description", "Short description", 400), paragraph("description", "Description"),
       optionalChoice("level", "Course level", courseLevels), optionalChoice("training_mode", "Training mode", trainingModes),
       field("duration_value", "Duration", "integer", { min: 1, max: 100000 }), optionalChoice("duration_unit", "Duration unit", durationUnits),
       { ...price, label: "Fee in INR" }, choice("price_type", "Pricing type", { enquire: "Enquire for course fees", fixed: "Fixed", from: "Starting from" }),
@@ -96,7 +96,7 @@ export const cmsModules = {
   },
   packages: {
     table: "service_packages", label: "Packages", singular: "package", publishable: true,
-    fields: [title("Package name"), reference("service_id", "Service", "services", { required: true }), paragraph("description", "Description"), inclusions, priceType, price, duration],
+    fields: [title("Package name"), reference("service_id", "Service", "services", { required: true }), image("cover_path", "Package cover image"), paragraph("description", "Description"), inclusions, priceType, price, duration],
   },
   testimonials: {
     table: "testimonials", label: "Testimonials", singular: "testimonial", publishable: true,
@@ -113,11 +113,13 @@ export const cmsModules = {
   homepage: {
     table: "homepage_sections", label: "Homepage", singular: "homepage section", publishable: true, existingOnly: true,
     fields: [title("Admin label"), field("heading", "Public heading", "text", { max: 160 }), paragraph("description", "Public copy", 1200),
-      image("image_path", "Section image"), field("primary_cta", "Primary action label"), field("secondary_cta", "Secondary action label")],
+      image("image_path", "Section image"), image("mobile_image_path", "Mobile section image"), field("primary_cta", "Primary action label"), field("secondary_cta", "Secondary action label")],
   },
   settings: {
     table: "site_settings", label: "Website settings", singular: "website settings", existingOnly: true,
-    fields: [field("business_name", "Business name", "text", { required: true, max: 160 }), image("logo_path", "Logo"),
+    fields: [field("business_name", "Business name", "text", { required: true, max: 160 }), paragraph("business_description", "Business description", 600), image("logo_path", "Desktop header logo"), image("mobile_logo_path", "Mobile header logo"), image("footer_logo_path", "Footer logo"),
+      image("favicon_path", "Favicon"), image("social_image_path", "Default social sharing image"), image("fallback_image_path", "Default website fallback image"),
+      image("about_banner_path", "About page banner"), image("booking_banner_path", "Booking page banner"), image("contact_banner_path", "Contact page banner"),
       field("academy_heading", "Academy heading", "text", { max: 160 }), paragraph("academy_intro", "Academy introduction", 2000),
       field("email", "Public email", "email"), field("phone", "Public phone", "phone"), field("whatsapp", "WhatsApp number", "phone"),
       paragraph("address", "Business address"), paragraph("business_hours", "Business hours"), ...socials,
@@ -141,7 +143,7 @@ export function getCmsModule(key: string): CmsModule | undefined {
 }
 
 const homepageFields: Record<string, readonly string[]> = {
-  hero: ["heading", "description", "image_path", "primary_cta", "secondary_cta"],
+  hero: ["heading", "description", "image_path", "mobile_image_path", "primary_cta", "secondary_cta"],
   artist: ["heading", "description", "image_path", "primary_cta"],
   courses: ["heading", "description", "image_path", "primary_cta"],
   services: ["heading", "description", "primary_cta"],
@@ -171,7 +173,7 @@ export function getModuleFields(module: CmsModule, record?: CmsRecord) {
 }
 
 export const courseFormGroups = [
-  { id: "course-basic", title: "Basic information", names: ["title","slug","image_path","short_description","description","level","training_mode","duration_value","duration_unit"] },
+  { id: "course-basic", title: "Basic information", names: ["title","slug","image_path","banner_path","short_description","description","level","training_mode","duration_value","duration_unit"] },
   { id: "course-fees", title: "Fees and requirements", names: ["price_type","price_inr","eligibility","learning_outcomes","requirements","certification"] },
   { id: "course-instructors", title: "Instructors", names: ["_artist_ids","_primary_artist_id"] },
   { id: "course-publication", title: "SEO and publication", names: ["seo_title","seo_description","display_order","is_featured","accepts_enquiries","publication_status"] },

@@ -82,12 +82,19 @@ export function signedCloudinaryUpload(input: { actor: string; id: string; mime:
 }
 
 export async function getCloudinaryAsset(publicId: string, type: "image" | "video", delivery: "upload" | "authenticated" = "upload") {
+  return (await getCloudinaryAssetStatus(publicId, type, delivery)).asset;
+}
+
+/** Keeps a provider outage distinct from a confirmed 404. Reconciliation must
+ * never treat an unavailable provider as permission to remove a database row. */
+export async function getCloudinaryAssetStatus(publicId: string, type: "image" | "video", delivery: "upload" | "authenticated" = "upload") {
   const configured = client();
-  if (!configured) return null;
+  if (!configured) return { asset: null, status: "unavailable" as const };
   try {
-    return await configured.api.api.resource(publicId, { resource_type: type, type: delivery, image_metadata: false });
-  } catch {
-    return null;
+    return { asset: await configured.api.api.resource(publicId, { resource_type: type, type: delivery, image_metadata: false }), status: "available" as const };
+  } catch (error) {
+    const code = typeof error === "object" && error && "http_code" in error ? Number(error.http_code) : 0;
+    return { asset: null, status: code === 404 ? "missing" as const : "unavailable" as const };
   }
 }
 

@@ -4,6 +4,7 @@ import { Readable } from "node:stream";
 import { Router, raw, type Request, type Response } from "express";
 import { GridFSBucket, type Db, type ClientSession } from "mongodb";
 import { z } from "zod";
+import sharp from "sharp";
 import { defaultMediaLimits, mediaExtensions, readMediaBudget } from "@/lib/cms/media-policy";
 import { cloudinaryPrivateDownloadUrl, deleteCloudinaryAsset, getCloudinaryAsset, signedCloudinaryUpload, verifyCloudinaryAsset } from "./cloudinary";
 import type { MediaPolicy } from "./media-config";
@@ -113,7 +114,26 @@ export async function finishMedia(db: Db, session: ClientSession, actor: string,
   const plans = [{ path: job.output_path, size: a.p_size, width: a.p_width, height: a.p_height, mime },
     ...(preview ? [{ path: job.preview_path, size: a.p_preview_size, width: a.p_preview_width, height: a.p_preview_height, mime: "image/webp" }] : [])];
   for (const plan of plans) {
-    if (!await files.findOne({ filename: filepath(outputBucket, plan.path), length: plan.size, "metadata.contentType": plan.mime }, { session })) throw invalid();
+    const stored = await files.findOne({ filename: filepath(outputBucket, plan.path), length: plan.size, "metadata.contentType": plan.mime }, { session });
+    if (!stored) throw invalid();
+    if (String(plan.mime).startsWith("image/")) {
+      // Revalidate the persisted output at the Express boundary, even if a
+      // caller bypasses the Next.js image processing action.
+      try {
+        const chunks: Buffer[] = [];
+        let length = 0;
+        for await (const chunk of mediaStore(db).openDownloadStream(stored._id)) {
+          const bytes = Buffer.from(chunk);
+          length += bytes.length;
+          if (length > maxBytes) throw invalid();
+          chunks.push(bytes);
+        }
+        const decoded = sharp(Buffer.concat(chunks), { limitInputPixels: 32_000_000, failOn: "error" });
+        const metadata = await decoded.metadata();
+        if (metadata.format !== "webp" || metadata.width !== plan.width || metadata.height !== plan.height || (metadata.pages ?? 1) !== 1) throw invalid();
+        await decoded.raw().toBuffer();
+      } catch { throw invalid(); }
+    }
     await db.collection("media_assets").insertOne(record({ path: plan.path, title: job.title, alt_text: job.alt_text,
       mime_type: plan.mime, size_bytes: plan.size, width: plan.width, height: plan.height }), { session });
   }

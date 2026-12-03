@@ -5,7 +5,6 @@ import { requireCmsAdmin } from "./admin";
 import type { CmsFormResult } from "./actions";
 import { revalidateCms } from "./revalidate";
 import { mediaPath } from "@/lib/validation/cms";
-import { mongoSelected } from "@/lib/deployment-env";
 
 export async function removeCmsMedia(_state: CmsFormResult, form: FormData): Promise<CmsFormResult> {
   const { db } = await requireCmsAdmin();
@@ -22,13 +21,29 @@ export async function removeCmsMedia(_state: CmsFormResult, form: FormData): Pro
     return { error: "The media could not be removed. Refresh the library and try again." };
   }
 
-  if (mongoSelected()) {
-    revalidateCms();
-    return { message: "Media permanently deleted." };
-  }
-  const removed = await db.storage.from("cms-media").remove([parsed.data]);
   revalidateCms();
-  return removed.error ? { error: "The file was detached. A storage administrator must remove the remaining private object." } : { message: "Media removed." };
+  return { message: "Media permanently deleted." };
+}
+
+/** Delete selected assets one at a time so every item retains the existing
+ * transaction, reference-protection, and provider-confirmation safeguards. */
+export async function removeCmsMediaBulk(_state: CmsFormResult, form: FormData): Promise<CmsFormResult> {
+  const { db } = await requireCmsAdmin();
+  const values = form.getAll("paths");
+  const parsed = z.array(mediaPath).min(1).max(10).transform(paths => [...new Set(paths)]).safeParse(values);
+  if (!parsed.success) return { error: "Choose between one and ten valid media files." };
+  if (form.get("confirm") !== "on") return { error: "Confirm that you want to permanently remove the selected media." };
+
+  let removed = 0;
+  const blocked: string[] = [];
+  for (const path of parsed.data) {
+    const result = await db.rpc("cms_remove_media", { p_path: path });
+    if (result.error) blocked.push(path);
+    else removed++;
+  }
+  revalidateCms();
+  if (blocked.length) return { error: `${removed} removed; ${blocked.length} could not be removed because it is referenced, pending, or storage could not confirm deletion.` };
+  return { message: `${removed} media file${removed === 1 ? "" : "s"} permanently deleted.` };
 }
 
 export async function updateCmsMedia(_state: CmsFormResult, form: FormData): Promise<CmsFormResult> {

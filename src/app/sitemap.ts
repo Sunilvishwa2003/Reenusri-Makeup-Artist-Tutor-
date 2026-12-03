@@ -5,7 +5,7 @@ import { restrictIndexing } from "@/lib/deployment-env";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { publishedSitePolicies } from "@/lib/site-policies";
 import { getVisibleServices } from "@/lib/services-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { publicPages } from "@/lib/site";
 import { getCmsSettings } from "@/lib/cms/public-content";
-import { cmsEnabled } from "@/lib/supabase/config";
+import { cmsEnabled } from "@/lib/cms/config";
 
 interface BookingCTAProps {
   headline: string;

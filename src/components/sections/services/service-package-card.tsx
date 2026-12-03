@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { getServiceBookingHref } from "@/lib/booking-query";
 import { formatServicePrice } from "@/lib/service-catalog";
 import type { ServicePackage } from "@/types/service";
@@ -14,7 +15,11 @@ interface ServicePackageCardProps {
 export function ServicePackageCard({ option, bookingHref }: Readonly<ServicePackageCardProps>) {
   if (!option.isApproved) return null;
   return (
-    <Card as="li" className="p-6 sm:p-7">
+    <Card as="li" className="motion-card overflow-hidden p-6 sm:p-7">
+      {option.coverImage && <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-lg bg-background">
+        <ResilientImage alt={option.coverImage.alt} className="motion-card-image object-cover" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, calc(100vw - 4rem)"
+          src={option.coverImage.src} unoptimized={option.coverImage.src.startsWith("/api/media/")} />
+      </div>}
       <h3 className="font-display text-2xl text-inverse">{option.name}</h3>
       {option.description && <p className="mt-2 leading-relaxed text-muted">{option.description}</p>}
       {option.inclusions.length > 0 && (
@@ -22,7 +27,7 @@ export function ServicePackageCard({ option, bookingHref }: Readonly<ServicePack
           {option.inclusions.map((item) => <li key={item}>{item}</li>)}
         </ul>
       )}
-      <p className="mt-4 text-sm font-semibold text-action">{formatServicePrice(option, option.isApproved)}</p>
+      <p className="mt-4 text-sm font-semibold text-inverse">{formatServicePrice(option, option.isApproved)}</p>
       {option.durationMinutes && <p className="mt-2 text-sm text-muted">{option.durationMinutes} minutes</p>}
       {bookingHref && <ButtonLink aria-label={`Book Now for ${option.name}`} className="mt-4" href={bookingHref} size="sm">Book Now</ButtonLink>}
     </Card>

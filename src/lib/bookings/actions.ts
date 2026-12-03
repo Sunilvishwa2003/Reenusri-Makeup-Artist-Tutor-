@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getCmsAdmin } from "@/lib/cms/admin";
-import { createCmsPublicClient } from "@/lib/supabase/server";
+import { createCmsPublicClient } from "@/lib/cms/client";
 import { readCommunicationPreferences } from "@/lib/notifications/consent";
 import {
   availabilityBlock, availabilityHours, bookingInput, bookingSettingsInput, bookingUpdate,

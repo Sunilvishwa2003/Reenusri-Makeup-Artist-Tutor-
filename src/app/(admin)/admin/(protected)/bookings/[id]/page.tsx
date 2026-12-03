@@ -70,7 +70,7 @@ export default async function BookingDetailPage({ params, searchParams }: {
         {phone && <ButtonLink href={"tel:" + phone} size="sm" variant="outline">Call customer</ButtonLink>}
         {email && <ButtonLink href={"mailto:" + email} size="sm" variant="outline">Email customer</ButtonLink>}
         {whatsapp && <ButtonLink href={whatsapp} rel="noopener noreferrer" size="sm" target="_blank" variant="outline">Contact on WhatsApp</ButtonLink>}
-        {booking.source_enquiry_id && <ButtonLink href={"/admin/enquiries/" + booking.source_enquiry_id + "/edit"} size="sm" variant="outline">View source enquiry</ButtonLink>}
+        {booking.enquiry_id && <ButtonLink href={"/admin/enquiries/" + booking.enquiry_id + "/edit"} size="sm" variant="outline">View source enquiry</ButtonLink>}
       </div>
     </section>
     <ConsentSummary id={id} kind="booking" />
