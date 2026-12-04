@@ -112,3 +112,8 @@
 - Ran `npm run test:mongo` with `MONGO_TEST_BROWSER=1`, `CLOUDINARY_UPLOAD_TEST=1`, and `CLOUDINARY_DELIVERY_TEST=1` against a disposable loopback replica set: 15 passed, 0 failed, 0 skipped.
 - The guarded Cloudinary workflow created and cleaned generated JPEG, PNG, and WebP assets only. It verified multi-file queueing, cancellation/retry, metadata persistence, private preview, publication, responsive hero delivery, deletion, and GridFS rollback delivery. Production settings and client records were not changed.
 - Cloudinary remains disabled in the normal configuration pending recovery, staging, backup, operational, and approval gates documented in `docs/DEVELOPMENT_BACKLOG.md`.
+
+## 2026-12-04 — Visible administrator password prompt
+
+- Added an explicit `--show-password` option for terminal administrator setup and reset; hidden input remains the default.
+- Verified the visible reset prompts with synthetic mismatched passwords, and ran `npm run lint`, `npm run typecheck`, and `npm run build` successfully. No staging database operation was attempted.

@@ -12,6 +12,7 @@ async function readAccount(reset: boolean) {
   const email = process.env.CMS_ADMIN_EMAIL;
   const password = process.env.CMS_ADMIN_PASSWORD;
   const displayName = process.env.CMS_ADMIN_DISPLAY_NAME;
+  const showPassword = process.argv.includes("--show-password");
   if ((email && password && (reset || displayName)) || !process.stdin.isTTY || !process.stdout.isTTY) {
     return { email, password, displayName };
   }
@@ -28,6 +29,7 @@ async function readAccount(reset: boolean) {
   prompt.once("close", () => cancelled.abort());
   const options = { signal: cancelled.signal };
   async function askPassword(label: string) {
+    if (showPassword) return prompt.question(label, options);
     process.stdout.write(label);
     hideInput = true;
     try {

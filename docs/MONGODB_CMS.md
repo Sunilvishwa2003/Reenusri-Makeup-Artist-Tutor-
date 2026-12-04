@@ -43,6 +43,8 @@ The LAN sign-in page detects this condition and links to the configured local ad
 
 The administrator can change their password from the profile page. For recovery, an authorized operator can run `npm run admin:reset-password` and enter the account email and new password. Password changes revoke sessions. Public sign-up is unavailable.
 
+To see both password entries while typing in a private terminal, run `npm run admin:reset-password -- --show-password`. The default prompt hides them.
+
 ## Separate deployment
 
 Deploy Next.js and Express from the same reviewed Git commit. For Express, build the supplied container from the repository root with `docker build -f backend/Dockerfile -t reenusri-api .`. A Node.js host can run `npm ci --omit=dev` and `npm run start:api`. Set the service bind address and port to match the host and check `/health`.

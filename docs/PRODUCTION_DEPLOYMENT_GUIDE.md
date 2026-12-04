@@ -56,6 +56,10 @@ Set these on Render: `MONGO_API_KEY`, `MONGODB_URI`, `MONGODB_DATABASE=reenusri_
 
 Use `CMS_ADMIN_EMAIL`, `CMS_ADMIN_PASSWORD`, and `CMS_ADMIN_DISPLAY_NAME` only during the one-time bootstrap. Do not set Cloudinary, email, or WhatsApp provider secrets.
 
+### Render staging backend values
+
+For the approved staging backend `https://reenusri-makeu-staging-backend.onrender.com`, configure `MONGO_STAGE=staging`, `MONGODB_DATABASE=reenusri_staging`, and a staging-only `MONGODB_URI`. Set `MONGODB_PRODUCTION_DATABASE=reenusri_production` so a staging process cannot satisfy the production database-name check. Set `MONGO_FRONTEND_ORIGIN` only after the Vercel staging URL is known. Never use the production Atlas URI or production database user in this service.
+
 ## Owner actions: Vercel frontend
 
 1. **Owner approval required:** `vercel.json` currently disables Git deployments. Leave it unchanged until the owner authorizes a staging deployment and selects the Vercel project/team.
@@ -65,6 +69,26 @@ Use `CMS_ADMIN_EMAIL`, `CMS_ADMIN_PASSWORD`, and `CMS_ADMIN_DISPLAY_NAME` only d
 5. Confirm `/api/health` on the Vercel deployment, then perform the administrator and public smoke checks before assigning the production domain.
 
 Do not put `MONGODB_URI`, `CMS_ADMIN_PASSWORD`, Cloudinary secrets, notification credentials, or `MONGO_API_KEY` in `NEXT_PUBLIC_*` variables. Vercel environment values without that prefix remain server-only.
+
+### Vercel Preview staging values
+
+Configure these values for the Vercel **Preview** environment only:
+
+```text
+CMS_BACKEND=mongo
+DEPLOYMENT_ENV=staging
+SITE_URL=https://<actual-vercel-preview-domain>
+MONGO_API_ORIGIN=https://reenusri-makeu-staging-backend.onrender.com
+MONGO_STAGING_API_ORIGIN=https://reenusri-makeu-staging-backend.onrender.com
+MONGO_PRODUCTION_API_ORIGIN=
+MONGO_API_KEY=<same-server-only-staging-key-configured-on-Render>
+MEDIA_STORAGE_PROVIDER=gridfs
+CLOUDINARY_UPLOADS_ENABLED=false
+NOTIFICATIONS_MODE=off
+NOTIFICATION_WORKER_ENABLED=false
+```
+
+Replace only `SITE_URL` with the actual Preview URL assigned by Vercel. Do not invent a production URL: leave `MONGO_PRODUCTION_API_ORIGIN` blank until an approved HTTPS production API exists. If it is later set, it must differ from the staging API. The staging API must always exactly match `MONGO_STAGING_API_ORIGIN`.
 
 ## Live smoke checklist
 
