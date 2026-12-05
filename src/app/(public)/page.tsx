@@ -64,7 +64,7 @@ export default async function HomePage() {
   const { content } = home;
 
   return (
-    <>
+    <div className="home-3d">
       <HeroSection copy={content.hero} photo={homepageConfig.heroPhoto} />
       <AboutPreview {...homepageConfig.about} />
       <FeaturedServices items={getFeaturedServices(home)} />
@@ -73,6 +73,6 @@ export default async function HomePage() {
       <WhyChooseUs strengths={homepageConfig.strengths} />
       <TestimonialsSection items={content.testimonials} />
       <BookingCTA {...homepageConfig.booking} />
-    </>
+    </div>
   );
 }

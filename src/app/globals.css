@@ -75,6 +75,16 @@
   50% { transform: translate3d(0, -0.7rem, 38px) rotateY(12deg) rotateZ(5deg); }
 }
 
+@keyframes home-section-arrive {
+  from { opacity: 0; transform: perspective(1400px) rotateX(4deg) translateY(1rem); }
+  to { opacity: 1; transform: perspective(1400px) rotateX(0) translateY(0); }
+}
+
+@keyframes home-cosmetic-float {
+  0%, 100% { transform: translate3d(0, 0, 18px) rotateY(-12deg) rotateZ(-5deg); }
+  50% { transform: translate3d(0, -0.6rem, 34px) rotateY(12deg) rotateZ(5deg); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .motion-reveal { animation: rise-in 700ms cubic-bezier(.2,.75,.25,1) both; }
   .motion-reveal-delay-1 { animation-delay: 100ms; }
@@ -98,6 +108,10 @@
   .about-art__compact { transform: translateZ(34px); animation: makeup-tool-drift 6s ease-in-out infinite; }
   .about-art__brush { transform: translateZ(42px); animation: makeup-tool-drift 7s ease-in-out -1.5s infinite; }
   .about-art__lipstick { transform: translateZ(30px); animation: makeup-tool-drift 6.5s ease-in-out -3s infinite; }
+  .home-3d > section { transform-style: preserve-3d; }
+  .home-3d .motion-card:hover { transform: perspective(900px) rotateX(2deg) rotateY(-1deg) translateY(-0.3rem); }
+  .home-cosmetic { transform-style: preserve-3d; animation: home-cosmetic-float 6s ease-in-out infinite; }
+  .home-cosmetic--brush { animation-delay: -2.5s; }
   .course-accordion > summary { transition: color 200ms ease; }
   .course-accordion[open] > summary { color: var(--color-action); }
 }
@@ -108,6 +122,11 @@
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
+    }
+    .home-3d > section {
+      animation: home-section-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
     }
   }
 }

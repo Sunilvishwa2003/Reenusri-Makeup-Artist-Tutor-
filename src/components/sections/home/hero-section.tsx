@@ -56,6 +56,12 @@ export function HeroSection({ copy, photo, mobilePhoto, businessName = siteName,
               src={photo.src}
               unoptimized={photo.src.startsWith("/api/media/")}
             />}
+            <div aria-hidden="true" className="home-cosmetic home-cosmetic--compact absolute end-3 top-8 z-10 grid size-16 place-items-center rounded-2xl border border-white/70 bg-[#fff8f3]/90 shadow-xl backdrop-blur-sm sm:end-5 sm:size-20">
+              <svg fill="none" viewBox="0 0 64 64" className="size-12 sm:size-14"><circle cx="32" cy="32" r="25" fill="#ead0cb" stroke="#884654" strokeWidth="2"/><circle cx="32" cy="32" r="18" fill="#f8eee9" stroke="#c6a15b" strokeWidth="2"/><path d="M25 35c5-11 10-11 15 0M27 39h10" stroke="#884654" strokeLinecap="round" strokeWidth="3"/><path d="m31 9 1 5m22 18h-5M10 32h5" stroke="#c6a15b" strokeLinecap="round" strokeWidth="2"/></svg>
+            </div>
+            <div aria-hidden="true" className="home-cosmetic home-cosmetic--brush absolute bottom-8 start-3 z-10 grid h-14 w-[4.5rem] place-items-center rounded-2xl border border-white/70 bg-white/90 shadow-xl backdrop-blur-sm sm:start-5 sm:h-16 sm:w-20">
+              <svg fill="none" viewBox="0 0 96 48" className="h-9 w-16 sm:w-[4.5rem]"><path d="M19 25 69 13l5 10-51 13-4-11Z" fill="#c6a15b" stroke="#884654" strokeWidth="2"/><path d="m68 13 8-7 8-2-6 19-6 1" fill="#5c3541" stroke="#884654" strokeLinejoin="round" strokeWidth="2"/><path d="m21 25-8 2-4 4 11 5" fill="#ead0cb" stroke="#884654" strokeLinejoin="round" strokeWidth="2"/></svg>
+            </div>
           </div>
           {(mobilePhoto?.caption ?? photo?.caption) && <figcaption className="mt-2 text-right text-sm text-muted">{mobilePhoto?.caption ?? photo?.caption}</figcaption>}
         </figure>

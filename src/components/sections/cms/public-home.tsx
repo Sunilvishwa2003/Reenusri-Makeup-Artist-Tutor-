@@ -93,8 +93,8 @@ export async function CmsHome() {
     <h1 className="mb-6 font-display text-4xl text-inverse">{(await getCmsSettings())?.business_name ?? siteName}</h1>
     <EmptyState title="Website content coming soon" description="Published content will appear here." />
   </Container>;
-  return <>
+  return <div className="home-3d">
     {!sections.some(section => section.section_key === "hero") && <h1 className="sr-only">{(await getCmsSettings())?.business_name ?? siteName}</h1>}
     {sections.map(section => <HomeSection key={section.id} section={section} />)}
-  </>;
+  </div>;
 }
