@@ -23,8 +23,15 @@ export function ArtistIntroduction({ profile, headingId = "artist-name", booking
             <div aria-hidden="true" className="about-art__halo absolute inset-[8%] rounded-full bg-[#d7a5a0]/35 blur-2xl" />
             <div className="about-art__frame relative rounded-[2rem] border border-white/80 bg-white/60 p-3 shadow-[0_30px_70px_-35px_rgba(75,35,48,.55)]">
               <EditorialPhoto className="w-full" frameClassName="aspect-[4/4.5] rounded-[1.5rem]" photo={portrait} priority sizes="(min-width: 1100px) 448px, (min-width: 768px) 42vw, (min-width: 520px) 448px, calc(100vw - 2rem)" />
-              <div aria-hidden="true" className="absolute -end-4 top-10 grid size-14 place-items-center rounded-2xl border border-white/80 bg-[#fff8f3]/90 text-xl shadow-lg sm:-end-7 sm:size-16">✦</div>
-              <div aria-hidden="true" className="absolute -start-4 bottom-10 h-12 w-24 rounded-2xl border border-white/80 bg-white/80 shadow-lg sm:-start-7 sm:h-14 sm:w-28" />
+              <div aria-hidden="true" className="about-art__compact absolute -end-5 top-8 grid size-16 place-items-center rounded-2xl border border-white/80 bg-[#fff8f3]/95 shadow-xl sm:-end-8 sm:size-20">
+                <svg fill="none" viewBox="0 0 64 64" className="size-12 sm:size-14"><circle cx="32" cy="32" r="25" fill="#ead0cb" stroke="#884654" strokeWidth="2"/><circle cx="32" cy="32" r="18" fill="#f8eee9" stroke="#c6a15b" strokeWidth="2"/><path d="M25 35c5-11 10-11 15 0M27 39h10" stroke="#884654" strokeLinecap="round" strokeWidth="3"/><path d="m31 9 1 5m22 18h-5M10 32h5" stroke="#c6a15b" strokeLinecap="round" strokeWidth="2"/></svg>
+              </div>
+              <div aria-hidden="true" className="about-art__brush absolute -start-5 bottom-14 grid h-16 w-20 place-items-center rounded-2xl border border-white/80 bg-white/90 shadow-xl sm:-start-8 sm:h-[4.5rem] sm:w-24">
+                <svg fill="none" viewBox="0 0 96 48" className="h-10 w-[4.5rem] sm:w-20"><path d="M19 25 69 13l5 10-51 13-4-11Z" fill="#c6a15b" stroke="#884654" strokeWidth="2"/><path d="m68 13 8-7 8-2-6 19-6 1" fill="#5c3541" stroke="#884654" strokeLinejoin="round" strokeWidth="2"/><path d="m21 25-8 2-4 4 11 5" fill="#ead0cb" stroke="#884654" strokeLinejoin="round" strokeWidth="2"/></svg>
+              </div>
+              <div aria-hidden="true" className="about-art__lipstick absolute -end-4 bottom-8 grid h-[4.5rem] w-14 place-items-center rounded-2xl border border-white/80 bg-white/90 shadow-xl sm:-end-7 sm:h-20 sm:w-16">
+                <svg fill="none" viewBox="0 0 40 64" className="h-12 w-8 sm:h-14"><path d="M15 8h10v20H15z" fill="#b76e79" stroke="#884654" strokeWidth="2"/><path d="m15 8 3-5h7v5" fill="#d99b9e" stroke="#884654" strokeLinejoin="round" strokeWidth="2"/><rect x="11" y="28" width="18" height="27" rx="3" fill="#c6a15b" stroke="#884654" strokeWidth="2"/><path d="M9 55h22v5H9z" fill="#884654" stroke="#884654" strokeWidth="2"/></svg>
+              </div>
             </div>
           </div>
         )}

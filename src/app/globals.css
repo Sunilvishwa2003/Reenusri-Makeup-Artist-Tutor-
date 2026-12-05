@@ -70,6 +70,11 @@
   50% { transform: rotateY(2deg) rotateX(-1deg) translateY(-0.55rem); }
 }
 
+@keyframes makeup-tool-drift {
+  0%, 100% { transform: translate3d(0, 0, 22px) rotateY(-12deg) rotateZ(-4deg); }
+  50% { transform: translate3d(0, -0.7rem, 38px) rotateY(12deg) rotateZ(5deg); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .motion-reveal { animation: rise-in 700ms cubic-bezier(.2,.75,.25,1) both; }
   .motion-reveal-delay-1 { animation-delay: 100ms; }
@@ -90,6 +95,9 @@
   .form-feedback { animation: feedback-in 220ms ease-out both; }
   .motion-banner-image { animation: hero-image-in 900ms cubic-bezier(.2,.75,.25,1) both; }
   .about-art__frame { transform-style: preserve-3d; animation: about-art-float 8s ease-in-out infinite; }
+  .about-art__compact { transform: translateZ(34px); animation: makeup-tool-drift 6s ease-in-out infinite; }
+  .about-art__brush { transform: translateZ(42px); animation: makeup-tool-drift 7s ease-in-out -1.5s infinite; }
+  .about-art__lipstick { transform: translateZ(30px); animation: makeup-tool-drift 6.5s ease-in-out -3s infinite; }
   .course-accordion > summary { transition: color 200ms ease; }
   .course-accordion[open] > summary { color: var(--color-action); }
 }
