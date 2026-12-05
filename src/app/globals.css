@@ -65,6 +65,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes about-art-float {
+  0%, 100% { transform: rotateY(-6deg) rotateX(2deg) translateY(0); }
+  50% { transform: rotateY(2deg) rotateX(-1deg) translateY(-0.55rem); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .motion-reveal { animation: rise-in 700ms cubic-bezier(.2,.75,.25,1) both; }
   .motion-reveal-delay-1 { animation-delay: 100ms; }
@@ -84,6 +89,7 @@
   .motion-menu-enter { animation: rise-in 220ms ease-out both; }
   .form-feedback { animation: feedback-in 220ms ease-out both; }
   .motion-banner-image { animation: hero-image-in 900ms cubic-bezier(.2,.75,.25,1) both; }
+  .about-art__frame { transform-style: preserve-3d; animation: about-art-float 8s ease-in-out infinite; }
   .course-accordion > summary { transition: color 200ms ease; }
   .course-accordion[open] > summary { color: var(--color-action); }
 }

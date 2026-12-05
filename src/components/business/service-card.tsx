@@ -19,8 +19,8 @@ export function ServiceCard({
   return (
     <Card as={as} className={`motion-card overflow-hidden ${className ?? ""}`}>
       {image ? (
-        <figure className="relative bg-[#fff8f4]">
-          <CardMedia className="aspect-[4/3] bg-[#fff8f4]" fit="contain" image={image} priority={imagePriority} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw" />
+        <figure className="relative bg-secondary/20">
+          <CardMedia className="aspect-video motion-card-image" image={image} priority={imagePriority} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
           {imageCaption && <figcaption className="absolute end-3 bottom-3 start-3 w-fit rounded-lg bg-surface px-3 py-1.5 text-sm text-muted">{imageCaption}</figcaption>}
         </figure>
       ) : reserveMedia && (
