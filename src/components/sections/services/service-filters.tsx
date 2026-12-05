@@ -38,13 +38,13 @@ export function ServiceFilters({ entries, categories = defaultCategories }: Read
           >
             All Services
           </Button>
-        <div className={hasImages ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" : "flex flex-wrap gap-2"}>
+        <div className={hasImages ? "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" : "flex flex-wrap gap-2"}>
           {categories.map(category => hasImages ? <button aria-controls="service-filter-results" aria-pressed={!all && category.name === selected}
-            className="motion-card group relative flex min-h-36 min-w-0 items-end overflow-hidden rounded-2xl border border-line bg-inverse p-4 text-left text-background shadow-soft focus-visible:outline-offset-4 aria-pressed:ring-2 aria-pressed:ring-action aria-pressed:ring-offset-2 sm:min-h-48"
+            className="motion-card group relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl border border-[#eadbd2] bg-[#fff8f4] p-2 text-left text-[#351521] shadow-soft transition-shadow hover:shadow-lg focus-visible:outline-offset-4 aria-pressed:ring-2 aria-pressed:ring-action aria-pressed:ring-offset-2 sm:aspect-[5/4] sm:p-3"
             key={category.name} onClick={() => setSelected(category.name)} type="button">
-            {category.image && <ResilientImage alt="" className="object-cover motion-card-image" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw" src={category.image.src} unoptimized />}
-            <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/20" />
-            <span className="relative rounded-md bg-black/80 px-2 py-1 font-display text-xl leading-tight text-white [overflow-wrap:anywhere] sm:text-2xl">{category.name}</span>
+            {category.image && <ResilientImage alt="" className="object-cover object-[center_28%] transition-transform duration-500 group-hover:scale-[1.03] motion-card-image" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw" src={category.image.src} unoptimized />}
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-[#351521]/75 via-[#351521]/25 to-transparent" />
+            <span className="absolute inset-x-2 bottom-2 rounded-lg border border-white/60 bg-[#fff8f4]/95 px-2 py-2 font-display text-sm leading-tight text-[#351521] shadow-sm [overflow-wrap:anywhere] sm:inset-x-3 sm:bottom-3 sm:px-3 sm:text-lg lg:text-xl">{category.name}</span>
           </button> : <Button aria-controls="service-filter-results" aria-pressed={!all && category.name === selected}
             key={category.name} onClick={() => setSelected(category.name)} size="sm" variant={!all && category.name === selected ? "primary" : "outline"}>{category.name}</Button>)}
         </div>
