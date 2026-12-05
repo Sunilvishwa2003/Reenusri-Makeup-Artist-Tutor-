@@ -29,8 +29,8 @@ export function CoursesPreview({ items, courseCards, photo, title = "Makeup cour
             <SectionHeading description={description} id="courses-title" title={title} />
             <ButtonLink className="mt-5" href={publicPages.courses.href}>{actionLabel}</ButtonLink>
           </div>
-          {photo && <div className="relative aspect-[16/10] h-full min-h-48 bg-secondary/40">
-            <ResilientImage alt={photo.alt} className="object-cover" fill sizes="(min-width: 1280px) 590px, (min-width: 768px) 48vw, 100vw" src={photo.src} unoptimized={photo.src.startsWith("/api/media/")} />
+          {photo && <div className="relative aspect-[16/10] h-full min-h-48 bg-[#fff8f3]">
+            <ResilientImage alt={photo.alt} className="object-contain" fill sizes="(min-width: 1280px) 590px, (min-width: 768px) 48vw, 100vw" src={photo.src} unoptimized={photo.src.startsWith("/api/media/")} />
           </div>}
         </div>
         {courseCards ? <div className="mt-6">{courseCards}</div> : items.length ? (

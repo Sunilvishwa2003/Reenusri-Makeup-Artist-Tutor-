@@ -16,7 +16,7 @@ export function PortfolioCard({
 }: Readonly<PortfolioCardProps>) {
   return (
     <Card as={as} className={`group motion-card overflow-hidden ${className}`}>
-      {image && <CardMedia className={`${aspect === "landscape" ? "aspect-[4/3] sm:aspect-video" : "aspect-[4/5]"} motion-card-image`} hover image={image} sizes={sizes} />}
+      {image && <CardMedia className={`${aspect === "landscape" ? "aspect-[4/3]" : "aspect-[4/5]"} bg-[#fff8f3]`} fit="contain" image={image} sizes={sizes} />}
       <div className="p-5 sm:p-6"><CardCopy {...copy} /></div>
     </Card>
   );

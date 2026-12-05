@@ -32,7 +32,7 @@ export function CourseCard({ image, as: Element = "article", className = "", lay
 
   return (
     <Card as={Element} className={`motion-card min-w-0 overflow-hidden [overflow-wrap:anywhere] ${className}`}>
-      {image && <CardMedia className="aspect-video motion-card-image" image={image} priority={eagerImage} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />}
+      {image && <CardMedia className="aspect-[4/3] bg-[#fff8f3]" fit="contain" image={image} priority={eagerImage} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw" />}
       <div className="p-6">
         {!image && <GraduationCap aria-hidden="true" className="mb-4 text-action" size={25} strokeWidth={1.55} />}
         {content}
