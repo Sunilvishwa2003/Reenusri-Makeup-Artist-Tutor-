@@ -46,7 +46,6 @@ export const siteNavigation = [
   publicPages.services,
   publicPages.portfolio,
   publicPages.courses,
-  publicPages.testimonials,
   publicPages.booking,
   publicPages.contact,
 ] as const;

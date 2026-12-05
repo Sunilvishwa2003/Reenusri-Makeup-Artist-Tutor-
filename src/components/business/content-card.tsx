@@ -29,14 +29,15 @@ interface CardMediaProps {
   sizes: string;
   hover?: boolean;
   priority?: boolean;
+  fit?: "cover" | "contain";
 }
 
-export function CardMedia({ image, className, sizes, hover = false, priority = false }: Readonly<CardMediaProps>) {
+export function CardMedia({ image, className, sizes, hover = false, priority = false, fit = "cover" }: Readonly<CardMediaProps>) {
   return (
     <div className={`relative overflow-hidden bg-secondary/40 ${className}`}>
       <ResilientImage
         alt={image.alt}
-        className={`object-cover ${hover ? "motion-card-image" : ""}`}
+        className={`${fit === "contain" ? "object-contain" : "object-cover"} ${hover ? "motion-card-image" : ""}`}
         fetchPriority={priority ? "high" : undefined}
         fill
         loading={priority ? "eager" : "lazy"}

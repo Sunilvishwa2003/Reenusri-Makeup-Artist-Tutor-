@@ -17,10 +17,10 @@ export function ArtistIntroduction({ profile, headingId = "artist-name", booking
   const { name, professionalTitle, biography, introduction, biographyApproved, portrait } = profile;
   return (
     <section aria-labelledby={headingId} className="bg-surface">
-      <Container className={`grid items-center gap-8 py-12 sm:py-16 lg:gap-20 ${portrait ? "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : ""}`}>
+      <Container className={`grid items-center gap-6 py-8 sm:py-10 lg:gap-12 ${portrait ? "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : ""}`}>
         {portrait && (
           <EditorialPhoto
-            className="mx-auto w-full max-w-md"
+            className="mx-auto w-full max-w-md [perspective:1200px] [transform:rotateY(-3deg)_rotateX(1deg)] drop-shadow-xl"
             frameClassName="aspect-[4/4.5] rounded-tl-[4rem] rounded-br-[4rem] sm:rounded-tl-[5rem] sm:rounded-br-[5rem]"
             photo={portrait}
             priority

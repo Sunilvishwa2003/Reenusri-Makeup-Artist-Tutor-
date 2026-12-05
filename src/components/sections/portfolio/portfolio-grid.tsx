@@ -56,7 +56,7 @@ export function PortfolioGrid({ initial, filters, headingLevel = "h3" }: Readonl
 
   return <>
     {filters && <p aria-live="polite" className="mb-4 text-sm text-muted" role="status">{items.length} {items.length === 1 ? "look" : "looks"} shown</p>}
-    <ul aria-busy={pending} className="motion-stagger grid items-start gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <ul aria-busy={pending} className="motion-stagger grid grid-cols-2 items-start gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
       {items.map((item, index) => <li className="min-w-0" id={`look-${item.slug}`} key={item.id}>
         <button aria-haspopup="dialog" aria-label={`Open ${item.media_type} preview for ${item.title}`} className="motion-card group block w-full overflow-hidden rounded-xl border border-line bg-surface text-start"
           onClick={event => setOpened({ index, trigger: event.currentTarget })} type="button">

@@ -51,12 +51,12 @@ export function PublicNavigation() {
         className={`${isOpen ? "motion-menu-enter block" : "hidden"} absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-line bg-surface px-4 py-3 shadow-soft sm:px-8 lg:static lg:block lg:max-h-none lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none`}
         id="primary-navigation"
       >
-        <ul className="flex flex-col items-stretch gap-1 lg:flex-row lg:items-center lg:gap-3 xl:gap-5">
+        <ul className="flex flex-col items-stretch gap-1 lg:flex-row lg:items-center lg:gap-1.5 xl:gap-2">
           {siteNavigation.map(({ href, title }) => (
             <li key={href}>
               <Link
                 aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
-                className="flex min-h-11 items-center text-sm font-medium whitespace-nowrap hover:text-action aria-[current=page]:text-action aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-6"
+                className="flex min-h-10 items-center justify-center rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-secondary/45 hover:text-action aria-[current=page]:bg-secondary/70 aria-[current=page]:text-action"
                 href={href}
                 onClick={() => setIsOpen(false)}
               >
