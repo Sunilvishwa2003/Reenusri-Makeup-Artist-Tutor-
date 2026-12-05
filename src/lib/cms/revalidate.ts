@@ -1,7 +1,8 @@
 import "server-only";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export function revalidateCms() {
+  revalidateTag("cms-public", { expire: 0 });
   for (const path of ["/", "/about", "/services", "/portfolio", "/courses", "/testimonials", "/booking", "/contact"]) {
     revalidatePath(path);
   }

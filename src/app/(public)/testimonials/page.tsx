@@ -16,7 +16,8 @@ export const metadata = publicMetadata("/testimonials", page.title, page.descrip
 export default async function TestimonialsPage() {
   await connection();
   if (!cmsEnabled()) return <PlaceholderPage {...page} />;
-  const [items, assets] = await Promise.all([getCmsTestimonials(), getCmsAssets()]);
+  const items = await getCmsTestimonials();
+  const assets = await getCmsAssets(items.map(item => item.image_path).filter((path): path is string => Boolean(path)));
   return <CmsPublicListing page={page}>
     {items.length ? <ul className="grid gap-4 lg:grid-cols-2">{items.map(item => {
       const card = toCmsTestimonialCard(item, assets);

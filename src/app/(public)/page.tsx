@@ -21,10 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const { seo, heroPhoto } = homepageConfig;
   const origin = getSiteOrigin();
   if (cmsEnabled()) {
-    const [settings, sections, assets] = await Promise.all([getCmsSettings(), getCmsHome(), getCmsAssets()]);
+    const [settings, sections] = await Promise.all([getCmsSettings(), getCmsHome()]);
     const title = settings?.seo_title ?? seo.title;
     const description = settings?.seo_description ?? seo.description;
     const hero = sections.find(section => section.section_key === "hero");
+    const assets = await getCmsAssets(hero?.image_path ? [hero.image_path] : []);
     const photo = publicImage(hero?.image_path, assets, title);
     return { title, description, ...(origin && { alternates: { canonical: new URL("/", origin) } }),
       ...(origin && photo && { twitter: { card: "summary_large_image" as const, title, description, images: [new URL(photo.src, origin).href] } }), openGraph: {

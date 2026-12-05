@@ -117,3 +117,23 @@
 
 - Added an explicit `--show-password` option for terminal administrator setup and reset; hidden input remains the default.
 - Verified the visible reset prompts with synthetic mismatched passwords, and ran `npm run lint`, `npm run typecheck`, and `npm run build` successfully. No staging database operation was attempted.
+
+## 2026-12-04 — Local demonstration seeding
+
+- Expanded the MongoDB demo seeder to deterministic, repeatable records for supported CMS content, relationships, bookings, enquiries, and 50 labelled GridFS assets. Added dry-run, verify and guarded reset commands; reset refuses non-seed references.
+- Ran dry-run, seeded twice without duplicates, verified counts and relationships, tested reset and its non-seed reference guard, then reseeded the dedicated local replica set. Non-version-2 record counts remained unchanged.
+- Ran unit tests (5 passed), MongoDB tests (22 passed; optional browser case skipped), typecheck, lint and build. Sampled seeded public pages, images, and administrator screens in Chromium. The optional full isolated browser case timed out at 220 seconds; its non-browser tests passed. See [seeding report](../DATA_SEEDING_REPORT.md) for counts, commands and limits.
+
+## 2026-12-05 — Demo media coverage
+
+- Assigned labelled demonstration images to draft testimonial records and extended seed verification to check every seeded media reference. Reset, dry run, seed, second idempotent seed, relationship/media verification, lint and typecheck passed on the local replica set.
+- Added an exact-host and exact-database staging guard, then seeded the user-specified `reenusri_staging` Atlas database. Before writing, the main content, booking, enquiry and media collections were empty; one settings record and eight homepage sections were preserved. The staging dry run planned the expected records, the second seed added none, and collection, relationship and GridFS verification passed. The temporary local staging credential file was removed. Production was untouched.
+# Staging content, media and performance sprint
+
+- Upgraded seeded services, packages, courses, batches, modules/topics, artists, FAQs, gallery items and enquiries in place. IDs and references were retained; unverified content remains draft for client approval. Testimonials remain fictional drafts.
+- Verified staging counts: 30 categories, 30 gallery items, 30 enquiries, 50 media assets and at least 15 in each other applicable seeded module. GridFS sources and relationships verified.
+- Migrated 50 generated demo images to authenticated Cloudinary staging assets; all signed download SHA-256 checks passed. GridFS originals remain available for rollback.
+- Added public CMS read caching with mutation invalidation, targeted media lookups and route loading feedback.
+- Lint, typecheck, unit tests (5/5), and production build passed. MongoDB integration and Cloudinary E2E tests could not run because the local disposable MongoDB binary/replica set is missing.
+- Local production warm response timings: Home 971→19 ms; About 762→46 ms. These are server timings, not Lighthouse metrics; see `PERFORMANCE_OPTIMIZATION_REPORT.md`.
+

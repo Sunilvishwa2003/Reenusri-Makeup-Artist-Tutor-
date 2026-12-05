@@ -9,9 +9,11 @@ import { cmsMediaHref } from "@/lib/cms/cloudinary-media-response";
 import { RelatedPortfolio } from "@/components/sections/portfolio/related-portfolio";
 
 export async function CmsAbout() {
-  const [artists, assets, courses, gallery] = await Promise.all([
-    getCmsArtists(), getCmsAssets(), getCmsCourses(), getPortfolioPreview({ p_category: "gallery-behind-the-scenes", p_images: true, p_limit: 6 }),
+  const [artists, courses, gallery] = await Promise.all([
+    getCmsArtists(), getCmsCourses(), getPortfolioPreview({ p_category: "gallery-behind-the-scenes", p_images: true, p_limit: 6 }),
   ]);
+  const assets = await getCmsAssets([...artists.map(item => item.profile_path), ...courses.slice(0, 3).map(item => item.image_path)]
+    .filter((path): path is string => Boolean(path)));
   const behind = gallery.map(item => ({ id: item.id, title: item.title, category: "Studio" as const,
     photo: { src: cmsMediaHref(item.thumbnail_path ?? item.storage_path), alt: item.alt_text }, description: item.description ?? undefined, approved: true }));
 

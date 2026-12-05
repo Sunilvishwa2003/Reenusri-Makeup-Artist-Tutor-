@@ -58,7 +58,10 @@ async function requestApi(config: { url: string; key: string } | null, path: str
   headers.set("x-cms-key", config.key);
   if (session) headers.set("x-cms-session", session);
   try {
-    return await fetch(url, { ...init, headers, redirect: "error", cache: "no-store" });
+    const publicRead = !session && (!init?.method || init.method === "GET") && path.startsWith("/rest/v1/");
+    return await fetch(url, { ...init, headers, redirect: "error",
+      ...(publicRead ? { next: { revalidate: 60, tags: ["cms-public"] } } : { cache: "no-store" }),
+    });
   } catch {
     return null;
   }

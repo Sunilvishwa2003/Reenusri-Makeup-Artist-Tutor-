@@ -36,8 +36,9 @@ async function HomeSection({ section }: Readonly<{ section: Rows["homepage_secti
         photo={publicImage(image_path, assets, heading ?? siteName) ?? fallback} primaryLabel={primary_cta ?? undefined} secondaryLabel={secondary_cta ?? undefined} />;
     }
     case "artist": {
-      const [artists, assets] = await Promise.all([getCmsArtists(), getCmsAssets()]);
+      const artists = await getCmsArtists();
       const primary = pickFeatured(artists, featured_ids, artist => artist.is_featured || artist.slug === "reenusri", 1)[0];
+      const assets = await getCmsAssets([image_path, primary?.profile_path].filter((path): path is string => Boolean(path)));
       return primary || heading || description ? <AboutPreview
         actionLabel={primary_cta ?? undefined}
         introduction={description ?? primary?.biography ?? ""}
@@ -58,7 +59,7 @@ async function HomeSection({ section }: Readonly<{ section: Rows["homepage_secti
       }))} />;
     }
     case "courses": {
-      const [selected, assets] = await Promise.all([getFeaturedCourses(featured_ids), getCmsAssets()]);
+      const [selected, assets] = await Promise.all([getFeaturedCourses(featured_ids), getCmsAssets(image_path ? [image_path] : [])]);
       const batches = await getUpcomingBatches(selected.map(course => course.id), 1, selected.length);
       return <CoursesPreview {...copy}
         courseCards={selected.length ? <PublishedCourseGrid batches={batches} courses={selected} /> : undefined}
@@ -67,8 +68,10 @@ async function HomeSection({ section }: Readonly<{ section: Rows["homepage_secti
       />;
     }
     case "testimonials": {
-      const [reviews, assets] = await Promise.all([getCmsTestimonials(), getCmsAssets()]);
-      return <TestimonialsSection {...copy} items={pickFeatured(reviews, featured_ids, item => item.is_featured).map(item => toCmsTestimonialCard(item, assets))} />;
+      const reviews = await getCmsTestimonials();
+      const selected = pickFeatured(reviews, featured_ids, item => item.is_featured);
+      const assets = await getCmsAssets(selected.map(item => item.image_path).filter((path): path is string => Boolean(path)));
+      return <TestimonialsSection {...copy} items={selected.map(item => toCmsTestimonialCard(item, assets))} />;
     }
     case "booking":
       return <BookingCTA
