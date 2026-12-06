@@ -17,7 +17,11 @@ export async function cmsSignIn(_state: AuthResult, form: FormData): Promise<Aut
   const result = await mongoSignIn(parsed.data);
   if (result === "signed-in") redirect("/admin");
   if (result === "insecure") return { error: "Reload the sign-in page for a supported address." };
-  return { error: "The credentials could not be verified for an administrator account." };
+  if (result === "invalid") return { error: "The email or password could not be verified." };
+  if (result === "rate-limited") return { error: "Too many sign-in attempts. Wait a few minutes, then try again." };
+  if (result === "misconfigured") return { error: "Administrator sign-in is not configured correctly. Contact the site administrator." };
+  if (result === "unavailable") return { error: "The sign-in service is temporarily unavailable. Try again shortly." };
+  return { error: "The sign-in service returned an unexpected response. Try again shortly." };
 }
 
 export async function cmsUpdatePassword(_state: AuthResult, form: FormData): Promise<AuthResult> {

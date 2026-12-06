@@ -1,12 +1,14 @@
 import { cookies, headers } from "next/headers";
 import { deploymentStage, mongoApiConfig, readOrigin } from "@/lib/deployment-env";
 import type { Database, Rows } from "@/types/database";
+import { adminCookieSecure, classifyMongoSignInResponse } from "@/lib/mongo-signin-result";
 
 const cookieName = "reenusri-admin";
 
 export type CmsError = { code: string; message: string; status?: number };
 export type CmsResult<T> = { data: T; error: CmsError | null; count?: number | null; status: number };
 export type CmsMaybeResult<T> = { data: T | null; error: CmsError | null; count?: number | null; status: number };
+export type MongoSignInResult = "signed-in" | "invalid" | "unavailable" | "misconfigured" | "rate-limited" | "backend-error" | "insecure";
 type QueryOptions = { count?: "exact"; head?: boolean };
 type OrderOptions = { ascending?: boolean };
 type StorageError = CmsError | null;
@@ -40,9 +42,9 @@ export async function mongoSignInConnection() {
   const request = await headers();
   const https = request.get("x-forwarded-proto") === "https";
   const local = deploymentStage() === "local";
-  const secure = https || !local || process.env.NODE_ENV === "production";
-  const loopback = local && Boolean(readOrigin("http://" + (request.get("host") ?? ""), true));
-  const allowed = https || !secure || loopback;
+  const loopback = Boolean(readOrigin("http://" + (request.get("host") ?? ""), true));
+  const secure = adminCookieSecure(https, loopback);
+  const allowed = https || loopback;
   const requestPort = URL.parse("http://" + (request.get("host") ?? ""))?.port;
   const signInOrigin = local
     ? readOrigin(`http://127.0.0.1${requestPort ? `:${requestPort}` : ""}`, true)
@@ -284,14 +286,28 @@ export async function mongoAdministrator() {
   return profile ? { db, profile, user } : null;
 }
 
-export async function mongoSignIn(credentials: { email: string; password: string }) {
+export async function mongoSignIn(credentials: { email: string; password: string }): Promise<MongoSignInResult> {
   const connection = await mongoSignInConnection();
   if (!connection.allowed) return "insecure";
+  if (!mongoApiConfig()) {
+    console.error("[cms-auth] sign-in configuration unavailable", { stage: deploymentStage() ?? "invalid" });
+    return "misconfigured";
+  }
   const response = await mongoApiFetch("/cms/auth/sign-in", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials),
   });
-  if (!response?.ok) return "invalid";
-  const { token, expiresIn } = await response.json() as { token: string; expiresIn: number };
+  if (!response?.ok) {
+    const result = await classifyMongoSignInResponse(response);
+    console.warn("[cms-auth] sign-in request rejected", { outcome: result, status: response?.status ?? 0, stage: deploymentStage() ?? "invalid" });
+    return result;
+  }
+  const payload: unknown = await response.json().catch(() => null);
+  if (!payload || typeof payload !== "object" || !("token" in payload) || typeof payload.token !== "string"
+    || !("expiresIn" in payload) || typeof payload.expiresIn !== "number" || !Number.isFinite(payload.expiresIn) || payload.expiresIn <= 0) {
+    console.error("[cms-auth] sign-in response invalid", { status: response.status, stage: deploymentStage() ?? "invalid" });
+    return "backend-error";
+  }
+  const { token, expiresIn } = payload;
   (await cookies()).set(cookieName, token, {
     httpOnly: true, sameSite: "lax", secure: connection.secure, path: "/", maxAge: expiresIn,
   });

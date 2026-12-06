@@ -137,3 +137,10 @@
 - Lint, typecheck, unit tests (5/5), and production build passed. MongoDB integration and Cloudinary E2E tests could not run because the local disposable MongoDB binary/replica set is missing.
 - Local production warm response timings: Home 971→19 ms; About 762→46 ms. These are server timings, not Lighthouse metrics; see `PERFORMANCE_OPTIMIZATION_REPORT.md`.
 
+# Staging administrator sign-in investigation
+
+- Separated invalid credentials, inactive/configuration rejection, backend unavailability, and rate limits in Next.js. Added privacy-safe auth log events without account identifiers or credential values.
+- Added an Atlas-staging-only, read-only admin/profile consistency verifier. No staging or production records were changed.
+- Corrected Secure cookie behavior to use request HTTPS/loopback state; tests cover secure-cookie policy and production-build browser checks confirm cookie flags, redirect, persistence, and logout.
+- Lint, typecheck, 8 unit tests, 23 Mongo integration tests (1 existing skip), production build and local production-auth browser suite passed. Live Vercel and Render health checks returned 200. Deployment key parity, Atlas administrator/profile records, sanitized live sign-in logs, and valid live login remain unverified because deployment account access and a staging test account were not available. See `STAGING_AUTH_INVESTIGATION.md`.
+

@@ -24,6 +24,7 @@
     "seed:reset": "node --import tsx scripts/seed-demo-mongo.ts reset",
     "admin:create": "node --import tsx backend/admin.ts",
     "admin:reset-password": "node --import tsx backend/admin.ts --reset-password",
+    "admin:verify-staging": "node --import tsx scripts/verify-staging-admin.ts",
     "build": "node ./node_modules/next/dist/bin/next build",
     "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "node ./node_modules/eslint/bin/eslint.js . --max-warnings=0",
