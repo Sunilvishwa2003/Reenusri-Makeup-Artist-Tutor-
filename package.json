@@ -2,46 +2,32 @@
   "name": "reenusri-makeup-artist-and-tutor",
   "version": "0.1.0",
   "private": true,
-  "engines": {
-    "node": "^22.13.0 || >=24"
-  },
+  "workspaces": ["frontend", "backend", "packages/*"],
+  "engines": { "node": "^22.13.0 || >=24" },
   "scripts": {
-    "dev": "node ./node_modules/next/dist/bin/next dev",
-    "dev:db": "node scripts/local-mongo.mjs",
-    "dev:api": "node --import tsx --watch backend/server.ts",
-    "start:api": "node --import tsx backend/server.ts",
-    "start:notifications": "node --import tsx backend/notification-worker.ts",
-    "seed:demo": "node --import tsx scripts/seed-demo-mongo.ts",
-    "admin:create": "node --import tsx backend/admin.ts",
-    "admin:reset-password": "node --import tsx backend/admin.ts --reset-password",
-    "admin:verify-staging": "node --import tsx scripts/verify-staging-admin.ts",
-    "build": "node ./node_modules/next/dist/bin/next build",
-    "start": "node ./node_modules/next/dist/bin/next start",
+    "dev": "npm run dev --workspace=@reenusri/frontend",
+    "dev:db": "npm run dev:db --workspace=@reenusri/backend",
+    "dev:api": "npm run dev --workspace=@reenusri/backend",
+    "start:api": "npm run start --workspace=@reenusri/backend",
+    "start:notifications": "npm run notifications --workspace=@reenusri/backend",
+    "seed:demo": "npm run seed:demo --workspace=@reenusri/backend",
+    "admin:create": "npm run admin:create --workspace=@reenusri/backend",
+    "admin:reset-password": "npm run admin:reset-password --workspace=@reenusri/backend",
+    "admin:verify-staging": "npm run admin:verify-staging --workspace=@reenusri/backend",
+    "build": "npm run build --workspace=@reenusri/frontend",
+    "start": "npm run start --workspace=@reenusri/frontend",
     "lint": "node ./node_modules/eslint/bin/eslint.js . --max-warnings=0",
-    "typecheck": "node ./node_modules/next/dist/bin/next typegen && node ./node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "npm run typecheck --workspace=@reenusri/frontend && npm run typecheck --workspace=@reenusri/backend",
     "test": "npm run test:unit && npm run test:mongo",
-    "test:unit": "node --experimental-strip-types --test tests/unit/*.test.mjs",
-    "test:mongo": "node --import tsx --test tests/mongo/*.test.ts",
-    "test:coverage": "node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=src/lib/** tests/unit/*.test.mjs"
-    ,"test:e2e:smoke": "node ./node_modules/playwright/cli.js test tests/e2e/infrastructure.smoke.spec.ts"
-    ,"test:e2e:cms": "node ./node_modules/playwright/cli.js test tests/e2e/cms.spec.ts"
-    ,"test:e2e:gridfs": "node ./node_modules/playwright/cli.js test --grep @gridfs"
-    ,"test:e2e:cloudinary": "node ./node_modules/playwright/cli.js test --grep @cloudinary"
-    ,"test:e2e:visual-smoke": "node ./node_modules/playwright/cli.js test tests/e2e/visual-fixture.spec.ts"
-  },
-  "dependencies": {
-    "cloudinary": "^2.11.0",
-    "express": "5.3.0",
-    "lucide-react": "^1.82.0",
-    "mediainfo.js": "^0.3.9",
-    "mongodb": "7.9.1",
-    "next": "16.4.6",
-    "next-cloudinary": "^7.1.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "sharp": "^0.35.5",
-    "tsx": "4.23.15",
-    "zod": "^4.0.0"
+    "test:unit": "npm run test:unit --workspace=@reenusri/frontend",
+    "test:mongo": "npm run test:mongo --workspace=@reenusri/backend",
+    "test:coverage": "node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=frontend/src/lib/** frontend/tests/unit/*.test.mjs",
+    "test:e2e": "npm run test:e2e --workspace=@reenusri/frontend",
+    "test:e2e:smoke": "npm run test:e2e:smoke --workspace=@reenusri/frontend",
+    "test:e2e:cms": "npm run test:e2e:cms --workspace=@reenusri/frontend",
+    "test:e2e:gridfs": "npm run test:e2e:gridfs --workspace=@reenusri/frontend",
+    "test:e2e:cloudinary": "npm run test:e2e:cloudinary --workspace=@reenusri/frontend",
+    "test:e2e:visual-smoke": "npm run test:e2e:visual-smoke --workspace=@reenusri/frontend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

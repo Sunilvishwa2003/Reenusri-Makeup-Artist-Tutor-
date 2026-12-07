@@ -1,8 +1,8 @@
 import type { Db, Document, Filter, Sort } from "mongodb";
 import { adminTables, CmsError, publicTables, published } from "./database";
-import { mediaReferences } from "@/lib/cms/media-references";
+import { mediaReferences } from "@reenusri/shared/lib/cms/media-references";
 
-export { mediaReferences } from "@/lib/cms/media-references";
+export { mediaReferences } from "@reenusri/shared/lib/cms/media-references";
 
 export const rowProjection = { _id: 0 };
 const identifier = /^[a-z][a-z0-9_]{0,75}$/;

@@ -54,7 +54,7 @@ async function readAccount(reset: boolean) {
 }
 
 async function main() {
-  if (existsSync(".env.local")) loadEnvFile(".env.local");
+  if (existsSync("../.env.local")) loadEnvFile("../.env.local");
   const reset = process.argv.includes("--reset-password");
   const input = await readAccount(reset);
   const email = emailSchema.safeParse(input.email?.trim());

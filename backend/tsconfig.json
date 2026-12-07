@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": ["../frontend/src/*"],
+      "@reenusri/shared/*": ["../packages/shared/src/*.ts"]
+    }
+  },
+  "include": ["./**/*.ts", "../packages/shared/src/**/*.ts", "../frontend/src/lib/mongo-cms.ts"],
+  "exclude": ["../node_modules"]
+}

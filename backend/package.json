@@ -1,0 +1,24 @@
+{
+  "name": "@reenusri/backend",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env.local --import tsx --watch server.ts",
+    "start": "node --env-file-if-exists=../.env.local --import tsx server.ts",
+    "notifications": "node --env-file-if-exists=../.env.local --import tsx notification-worker.ts",
+    "seed:demo": "node --env-file-if-exists=../.env.local --import tsx scripts/seed-demo-mongo.ts",
+    "admin:create": "node --env-file-if-exists=../.env.local --import tsx admin.ts",
+    "admin:reset-password": "node --env-file-if-exists=../.env.local --import tsx admin.ts --reset-password",
+    "admin:verify-staging": "node --env-file-if-exists=../.env.local --import tsx scripts/verify-staging-admin.ts",
+    "dev:db": "node scripts/local-mongo.mjs",
+    "typecheck": "node ../node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+    "test:mongo": "node --env-file-if-exists=../.env.local --import tsx --test tests/mongo/*.test.ts"
+  },
+  "dependencies": {
+    "@reenusri/shared": "*",
+    "cloudinary": "^2.11.0",
+    "express": "5.3.0",
+    "mongodb": "7.9.1",
+    "tsx": "4.23.15",
+    "zod": "^4.0.0"
+  }
+}

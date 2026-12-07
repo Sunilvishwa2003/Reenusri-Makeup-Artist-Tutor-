@@ -36,7 +36,7 @@ Set platform-specific `BACKEND_PORT` or `PORT` values as required. Do not leave 
 
 ## Authorized deployment procedure
 
-`vercel.json` currently contains `git.deploymentEnabled: false`. This intentionally prevents automatic Git-triggered Vercel deployments. Do not change it or run a deployment command without the repository owner's written approval.
+`frontend/vercel.json` disables Git-triggered deployments for all branches except `staging`. The staging branch is enabled. This restructure does not push code or invoke a deployment. Confirm the Vercel project Root Directory is `frontend` and allow source files outside that directory for `packages/shared`.
 
 After approval, choose and document the frontend and backend hosts, regions, billing owners, domain, and rollback owner. Supply the reviewed production secrets through each host's secret manager, build Next.js with `npm run build`, start it with `npm run start`, and deploy Express separately with `npm run start:api` (or the supplied backend Dockerfile). Confirm both health endpoints and the live smoke checklist before directing DNS traffic to the release.
 
@@ -62,7 +62,7 @@ For the approved staging backend `https://reenusri-makeu-staging-backend.onrende
 
 ## Owner actions: Vercel frontend
 
-1. **Owner approval required:** `vercel.json` currently disables Git deployments. Leave it unchanged until the owner authorizes a staging deployment and selects the Vercel project/team.
+1. **Owner approval required for production:** Git deployments are disabled for other branches and enabled for `staging` in `frontend/vercel.json`. Confirm the intended project/team and Vercel root-directory settings before relying on a staging deployment.
 2. Create the Vercel project from this repository. Use the repository's default build command, `npm run build`; the runtime start command is managed by Vercel.
 3. Set production environment variables: `CMS_BACKEND=mongo`, `DEPLOYMENT_ENV=production`, `SITE_URL`, `MONGO_API_ORIGIN`, `MONGO_PRODUCTION_API_ORIGIN`, and the identical server-only `MONGO_API_KEY` used by Render. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` only after client approval.
 4. `MONGO_API_ORIGIN` and `MONGO_PRODUCTION_API_ORIGIN` must both be the final HTTPS Render API origin. `SITE_URL` must be the final HTTPS Vercel/custom-domain origin. The Next.js build rejects incompatible production values.

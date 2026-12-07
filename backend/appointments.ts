@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 import type { Db, ClientSession, Document, Filter } from "mongodb";
 import { z } from "zod";
-import { bookingToday, localDateTimeValue } from "@/lib/bookings/time";
-import { availabilityBlock, availabilityHours, bookingInput, bookingSettingsInput, bookingUpdate, enquiryInput, offlineSource } from "@/lib/validation/booking";
-import { bookingTransitions, type BookingStatus } from "@/types/booking";
-import { courseEnquirySchema } from "@/lib/validation/course";
+import { bookingToday, localDateTimeValue } from "@reenusri/shared/lib/bookings/time";
+import { availabilityBlock, availabilityHours, bookingInput, bookingSettingsInput, bookingUpdate, enquiryInput, offlineSource } from "@reenusri/shared/lib/validation/booking";
+import { bookingTransitions, type BookingStatus } from "@reenusri/shared/types/booking";
+import { courseEnquirySchema } from "@reenusri/shared/lib/validation/course";
 import { audit, CmsError, published, record, settingsId, timestamp, versionAfter } from "./database";
 import { digest } from "./auth";
 import { escapeRegex, rowProjection } from "./queries";

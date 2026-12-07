@@ -1,15 +1,27 @@
 # Git and continuous integration
 
-## Repository inspection
+## Workspace model
 
-On 28 November 2026 the local branch was `main` at `c983c1d`, with earlier DEV changes in an uncommitted working tree. The configured GitHub origin was `Sunilvishwa2003/Reenusri-Makeup-Artist-Tutor-`. A read-only remote query confirmed `origin/main` at `cb76e42`. The known histories were two commits ahead locally and one commit ahead remotely, and local `main` lacked an upstream. Confirm that the client intends this repository and review both histories before publishing a branch.
+The root `package.json` defines npm workspaces for `frontend`, `backend` and `packages/shared`. Install with `npm ci` from the repository root and commit the root `package-lock.json` whenever dependency manifests change. Root scripts forward into workspace commands. CI must use the committed lockfile and must never receive production or client database credentials.
 
-Preserve the local work and the remote commit. Have an authorized contributor save the approved source on a review branch, compare both trees and reconcile them through a reviewed integration. Record the agreed commit and branch before connecting Vercel. Enable repository security controls and limit repository administration to named owners.
+## GitHub Actions
 
-## Checks
+`.github/workflows/ci.yml` uses Node 24 on pull requests, `main` and `staging`. It runs lint, frontend/backend typechecking, unit tests, MongoDB integration tests on an ephemeral replica set, a production frontend build, and an independent Chromium smoke fixture. The MongoDB test URI points at the workflow's disposable loopback database. Cloudinary asset tests are excluded from normal CI because they need separately approved provider credentials and create/delete an external asset.
 
-[The CI workflow](../.github/workflows/ci.yml) runs for pull requests, pushes to `main` and explicit dispatch. The quality job uses Node 24, a locked install, lint, route types, unit and database checks and a production build. The browser job installs Chromium, Firefox and WebKit on Ubuntu and builds a disposable local app with synthetic PostgreSQL, Auth and Storage fixtures. Both jobs use read-only repository permission and receive no deployment or production database credentials.
+Run the same checks locally from the root:
 
-Once the approved workflow is on GitHub, make **Quality and database** and **Production browser fixtures** required checks on the approved production branch. Require review, including review of workflow and migration changes. Restrict direct pushes and disallow force pushes. If the production branch name changes, update the workflow and Vercel branch tracking together. [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+```powershell
+npm.cmd ci
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run test:unit
+npm.cmd run test:mongo
+npm.cmd run build
+npm.cmd run test:e2e:smoke
+```
 
-[Vercel Git configuration](../vercel.json) leaves deployments manually gated even after the GitHub app is connected. CI records build and test results only. External launch approvals remain in the [go-live checklist](GO_LIVE_CHECKLIST.md).
+The full CMS/visual browser fixtures require local `mongod` and Playwright browser setup. Keep `MONGO_TEST_BINARY` pointed to a local binary and use only the fixture's generated disposable databases. Do not use an Atlas client or production URI.
+
+## Deployment boundaries
+
+The workflow validates source only; it does not deploy. Vercel configuration is in [`frontend/vercel.json`](../frontend/vercel.json), and the Vercel project Root Directory must be `frontend` with source outside the root enabled for `packages/shared`. Render builds from the repository root using [`backend/Dockerfile`](../backend/Dockerfile). Platform settings and secrets are not managed or changed by CI. See [master project documentation](../MASTER_PROJECT_DOCUMENTATION.md) for deployment and release gates.

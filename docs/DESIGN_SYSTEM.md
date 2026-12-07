@@ -4,7 +4,7 @@ DEV-002 defines the public site and homepage editor’s shared visual language. 
 
 ## Colour
 
-The tokens are defined in `src/app/globals.css` using Tailwind CSS 4 theme variables.
+The tokens are defined in `frontend/src/app/globals.css` using Tailwind CSS 4 theme variables.
 
 | Token | Hex | Use |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Use functional tokens for small text, interactive borders, and actions. Reserve 
 
 - Use `font-display` for headings. Playfair Display includes upright and italic faces with weights 400 through 900.
 - Use `font-sans` for body text, labels, links, and controls. Poppins includes weights 400, 500, 600, and 700. Start body text at 16 px and use at least 14 px for regular secondary labels.
-- Next.js self-hosts the Latin WOFF2 assets in `src/app/fonts/` using `next/font/local` and `display: swap`. The font licenses are included alongside the files.
+- Next.js self-hosts the Latin WOFF2 assets in `frontend/src/app/fonts/` using `next/font/local` and `display: swap`. The font licenses are included alongside the files.
 - Use one page-level `h1`, then follow the content hierarchy. Use `SectionHeading` for consistent sizing and spacing.
 
 ## Spacing and responsive layout

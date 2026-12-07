@@ -1,6 +1,6 @@
 import type { Db, Document, Filter } from "mongodb";
 import { z } from "zod";
-import { bookingToday } from "@/lib/bookings/time";
+import { bookingToday } from "@reenusri/shared/lib/bookings/time";
 import { published, settingsId } from "./database";
 import { escapeRegex } from "./queries";
 

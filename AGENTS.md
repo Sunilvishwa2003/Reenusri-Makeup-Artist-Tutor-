@@ -4,12 +4,12 @@ This is a live client project for a makeup artist and tutor website. The CMS use
 
 ## Architecture
 
-- The Express and MongoDB CMS is selected with `CMS_BACKEND=mongo`. Keep MongoDB credentials and integrations in `backend/`. Next.js calls Express from the server, and private media uses expiring GridFS grants. See [MongoDB CMS](docs/MONGODB_CMS.md).
+- This npm-workspaces monorepo has `frontend/` (Next.js), `backend/` (Express/MongoDB), and `packages/shared/` (domain types and validators). `CMS_BACKEND=mongo` selects the CMS. Keep MongoDB credentials and integrations in `backend/`. Next.js calls Express from the server, and private media uses expiring GridFS grants. See [MongoDB CMS](docs/MONGODB_CMS.md) and [master documentation](MASTER_PROJECT_DOCUMENTATION.md).
 
-- Use Next.js App Router inside `src/app`. Keep the public site shell in `(public)`, admin pages in `(admin)/admin`, and HTTP handlers in `api`.
+- Use Next.js App Router inside `frontend/src/app`. Keep the public site shell in `(public)`, admin pages in `(admin)/admin`, and HTTP handlers in `api`.
 - Use Server Components by default. Limit Client Components to interactive elements that need browser APIs or client state.
-- Put shared presentation in `src/components/ui`, site layout in `src/components/layout`, shared types in `src/types`, and reusable schemas and utilities in `src/lib/validation` and `src/lib/utils`.
-- Use `@/` for imports across source areas. Reuse the Tailwind theme tokens in `src/app/globals.css`.
+- Put shared presentation in `frontend/src/components/ui`, site layout in `frontend/src/components/layout`, frontend modules in `frontend/src/lib`, and cross-workspace types/schemas in `packages/shared/src`.
+- Use `@/` inside the frontend and `@reenusri/shared/*` for shared workspace imports. Reuse the Tailwind theme tokens in `frontend/src/app/globals.css`.
 - Keep MongoDB collection indexes, validation and atomic CMS mutations in versioned application code. Use public Express reads only for published content and authorized server clients for CMS access.
 
 ## Coding standards
@@ -28,9 +28,9 @@ This is a live client project for a makeup artist and tutor website. The CMS use
 ## Development workflow
 
 1. Check Git status and the active task scope before editing.
-2. Install from the lockfile with `npm ci` and use `npm run dev` for local work.
+2. Install from the root lockfile with `npm ci`; root scripts start the frontend or backend workspace.
 3. Run `npm run lint`, `npm run typecheck` and `npm run build`. Check affected pages with keyboard navigation and at narrow and wide widths when a browser is available.
-4. Run `npm run test:mongo` against a disposable MongoDB replica set for Express CMS, session, media and booking changes. Preserve client records and record verified results in `docs/DEVELOPMENT_LOG.md`.
+4. Run `npm run test:mongo` against a disposable MongoDB replica set for Express CMS, session, media and booking changes. Preserve client records and record verified results in `MASTER_PROJECT_DOCUMENTATION.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

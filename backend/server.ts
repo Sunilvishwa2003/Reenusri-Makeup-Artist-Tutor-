@@ -4,7 +4,7 @@ import { createApplication } from "./app";
 import { connectDatabase, initializeDatabase } from "./database";
 
 async function main() {
-  if (existsSync(".env.local")) loadEnvFile(".env.local");
+  if (existsSync("../.env.local")) loadEnvFile("../.env.local");
   const key = process.env.MONGO_API_KEY ?? "";
   const frontend = new URL(process.env.MONGO_FRONTEND_ORIGIN ?? "http://localhost:3000").origin;
   if (key.length < 32) throw new Error("Set a server-only MONGO_API_KEY of at least 32 characters.");
