@@ -121,4 +121,4 @@
 
 - The live staging page still showed the old generic sign-in error because the auth fix had been committed on `main` while Vercel staging deploys from the separate `staging` branch. Applied the focused auth fix and regression tests to `staging` only.
 - Lint, typecheck, build, unit tests (8/8), MongoDB integration tests (23 passed, 1 existing skip), and production-build browser tests (2/2) passed. The staging admin verifier safely refused the local development database.
-- Staging deployment and live login verification are pending the staging branch update. No production resources or administrator credentials were changed.
+- Pushed commit `32e7b8f` to `staging`; Vercel reported deployment success. The staging branch login and health endpoint returned HTTP 200. One generated fake-account sign-in produced the generic credential error, confirming Vercel-to-Express configuration works. The real admin record remains unverified because staging Atlas credentials are not present in the workspace. No production resources, existing data, or admin credentials were changed.
