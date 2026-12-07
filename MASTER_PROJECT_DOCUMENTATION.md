@@ -291,6 +291,10 @@ Verified on 2026-12-07 after the moves and fixes:
 | Full Playwright suite | 10 passed, 0 failed, 1 Cloudinary live-provider placeholder skipped. The separate guarded Mongo/Cloudinary provider integration suite passed 24/24. |
 | Route sweep | 13 public routes and 18 authenticated admin modules returned successfully; `/admin/profile` was separately confirmed HTTP 200 with its heading and form. |
 | Health/API | Next `/api/health` returned 200; CMS, booking, enquiry and media browser checks exercised the Express API and MongoDB. |
+| Current staging alias smoke | All 11 public routes returned HTTP 200. The 18 admin routes returned 307 to `/admin/login` without a session, confirming the auth redirect only; no authenticated staging dashboard test was possible. The alias is not confirmed to serve the new monorepo build. |
+| Current staging alias browser | No broken images were found on the homepage. With normal motion preference, the homepage document exceeded viewport width at all requested widths (320, 375, 390, 768, 1024, 1440 and 1920px); reduced motion removed overflow at 320px. The live page runs a `home-section-arrive` perspective/rotateX animation, but that selector is not present in the checked-out source, so the finding may belong to the previously deployed build. |
+| Current staging alias accessibility | Axe reported serious color-contrast violations on three targets and one moderate landmark violation on the homepage. This was an automated homepage check only; manual accessibility and full-page coverage remain undone. |
+| Current staging alias performance | One browser-native run: TTFB 197ms, FCP 1.8s, LCP 11.2s, CLS 0.406, load event 11.6s, transferred 1.15MB. These single-run values are diagnostic only and the alias is not confirmed to serve the current commit. Lighthouse could not connect to its Chrome DevTools endpoint. |
 | Container build | Not run: Docker CLI is installed, but the Docker daemon pipe is unavailable. Dockerfile and workspace paths were checked statically. |
 | Dependency audit | Pass; compatible transitive `cross-spawn` and `minimatch` fixes were written to the lockfile; clean `npm ci` reports 0 vulnerabilities. No direct dependency ranges were changed. |
 
@@ -300,7 +304,7 @@ The guarded Cloudinary provider integration used the locally configured provider
 
 Mongo tests need a disposable local replica set (`MONGO_TEST_BINARY` or a safe `MONGODB_TEST_URI`); never use client/production data. Browser tests may need a local MongoDB executable and installed Playwright browser. External provider tests must use generated assets and isolated staging credentials.
 
-The prior accessibility report recorded zero automated axe violations on 10 tested public routes after the accessible-name fix. Nine contrast results required manual review. Keyboard checks covered skip navigation, gallery close/focus return, booking-step focus and course-syllabus operation; screen-reader, voice-control, high-contrast, zoom and real-device acceptance were still manual follow-ups. The historical Lighthouse mobile scores were home 92, services 96, portfolio 92, courses 95 and booking 100; desktop was 100 on the five measured routes. Mobile home/portfolio LCP remained about 3.2 seconds and transfer increased in the comparison. These were single local synthetic-data runs, not staging performance guarantees.
+The prior accessibility report recorded zero automated axe violations on 10 tested local public routes after the accessible-name fix. Nine contrast results required manual review. Keyboard checks covered skip navigation, gallery close/focus return, booking-step focus and course-syllabus operation; screen-reader, voice-control, high-contrast, zoom and real-device acceptance were still manual follow-ups. The historical Lighthouse mobile scores were home 92, services 96, portfolio 92, courses 95 and booking 100; desktop was 100 on the five measured routes. Mobile home/portfolio LCP remained about 3.2 seconds and transfer increased in the comparison. These were local synthetic-data runs, not staging performance guarantees. A later one-run check of the currently reachable staging alias reported LCP 11.2s and CLS 0.406 with three contrast nodes and one landmark violation on the homepage; animation-related overflow was measured at every requested width under normal motion. The deployment is not tied to the new commit, so treat these as findings to reproduce after a successful staging build.
 
 ## L. Installation, environment and deployment
 
@@ -356,7 +360,7 @@ Back up the database and GridFS collections together. Rehearse restore to a sepa
 | Criterion | Status | Evidence and remaining work |
 | --- | --- | --- |
 | UI/UX design quality | PASS | Design system and page layouts were preserved; visual admin/homepage editing fixtures passed. Final brand and content approval remains client-owned. |
-| Responsiveness | PARTIAL | Automated local production-build sweep covered 320, 375, 390, 768, 1024, 1440 and 1920px, including public pages and admin overview/profile, with no horizontal overflow. Physical devices and manual zoom remain untested. |
+| Responsiveness | PARTIAL | Local production-build sweep covered all seven widths without overflow. The currently reachable staging alias overflows at all seven widths under normal motion and has no overflow at 320px with reduced motion; recheck and fix once the current source is deployed. Physical devices and manual zoom remain untested. |
 | Frontend functionality | PASS | Build passed; public page routes, booking/contact flows, homepage editor, service/category/artist editing, session boundaries and logout passed local browser checks. |
 | Backend functionality | PASS | 23 isolated MongoDB integration tests passed across auth, CMS, bookings, enquiries, GridFS and media lifecycle. |
 | API integration | PASS | Local Next health and browser-driven CMS, booking, enquiry, and GridFS requests reached the Express service and disposable MongoDB. Live staging secrets were not inspected. |
@@ -364,7 +368,7 @@ Back up the database and GridFS collections together. Rehearse restore to a sepa
 | Admin dashboard functionality | PASS | All 18 navigation modules rendered with a generated admin session; production browser coverage also verified login, session persistence, services, booking/enquiry views and logout. |
 | Code quality and project structure | PASS | Workspace install, lint, frontend/backend typecheck, unit tests and production build pass after the restructuring fixes. |
 | Creativity and problem-solving | PASS | Makeup/academy site features include a custom Mongo CMS, secured sessions, signed media, media reconciliation and booking workflows. |
-| Deployment and documentation | PARTIAL | GitHub CI/browser smoke passed and workspace deployment files passed static review. Vercel staging failed with logs inaccessible without its CLI login; Render deployment, staging secrets/Atlas, live admin acceptance and staging media remain unverified. Docker daemon unavailable. |
+| Deployment and documentation | PARTIAL | GitHub CI/browser smoke passed and workspace deployment files passed static review. Vercel deployment for code commit `b8eeb5d` failed; `4f8977f` also failed and directs an authenticated CLI log inspection. Docs-only commit `1d2ddd1` was pending at last check. Render deployment, staging secrets/Atlas, live admin acceptance and staging media remain unverified. Docker daemon unavailable. |
 
 ### Final checklist and remaining work
 
