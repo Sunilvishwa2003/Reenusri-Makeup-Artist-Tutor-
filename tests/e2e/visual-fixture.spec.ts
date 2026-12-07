@@ -16,7 +16,15 @@ test("visual fixture renders an authenticated homepage editor and captures a scr
   await page.goto(fixture.siteUrl + "/admin/home");
   await expect(page.getByRole("heading", { name: /homepage/i })).toBeVisible();
   await expectNoHorizontalOverflow(page);
-  await expect(page).toHaveScreenshot("homepage-editor.png", { fullPage: true, animations: "disabled" });
+  await expect(page).toHaveScreenshot("homepage-editor.png", { fullPage: true, animations: "disabled", caret: "initial" });
+});
+
+test("public homepage fits the supported viewport widths", async ({ page }) => {
+  await page.goto(fixture.siteUrl + "/");
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectNoHorizontalOverflow(page);
+  }
 });
 
 test("homepage editor saves changes and synchronizes published public content", async ({ page }) => {

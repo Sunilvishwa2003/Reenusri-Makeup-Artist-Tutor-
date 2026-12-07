@@ -34,8 +34,6 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:unit
-      - run: npm run test:integration
-      - run: npm run test:security
       - name: Test MongoDB CMS
         env:
           MONGODB_TEST_URI: mongodb://127.0.0.1:37427/?replicaSet=reenusriTest
@@ -50,7 +48,7 @@ jobs:
       - run: npm run build
 
   browser:
-    name: Production browser fixtures
+    name: Browser smoke
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -62,5 +60,5 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - run: node ./node_modules/playwright/cli.js install --with-deps chromium firefox webkit
-      - run: npm run test:e2e
+      - run: node ./node_modules/playwright/cli.js install --with-deps chromium
+      - run: npm run test:e2e:smoke

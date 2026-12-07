@@ -1,7 +1,0 @@
-# Media reconciliation guide
-
-Open Admin → Media Library → Media reconciliation. Select a grace period from 1 to 336 hours and run the read-only scan. Review the listed paths, provider, state, timestamps, upload identifiers, reference counts and reason. The scan does not remove media. It examines up to 100 expired incomplete uploads, 100 failed or pending deletions, and 50 registered Cloudinary objects per run; it is not a complete provider account inventory.
-
-Only explicitly selected eligible items can be cleaned after confirmation. The server independently rescans, checks the grace period, upload lease, ownership, provider identifiers and references including other uncleaned uploads, and reserves a cleanup lease. Provider deletion must be confirmed before an upload is marked cleaned. Failed or interrupted work is retained for retry; an interrupted cleanup lease expires after five minutes. Each completed or failed storage operation is audited. For deletion-pending assets, the existing reference-protected deletion flow is used. Missing Cloudinary objects are flagged for manual review only. Normal unused Media Library records are preserved.
-
-The scan does not enumerate Cloudinary account objects with no application upload record, and its bounded result set may omit older or additional entries. It does not automatically reconcile, schedule, or delete production data. Investigate unexpected references, missing provider objects, and any provider outage manually. Back up and verify recovery procedures before any production cleanup.

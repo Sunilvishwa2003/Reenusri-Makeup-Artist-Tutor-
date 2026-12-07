@@ -32,12 +32,12 @@
     "test": "npm run test:unit && npm run test:mongo",
     "test:unit": "node --experimental-strip-types --test tests/unit/*.test.mjs",
     "test:mongo": "node --import tsx --test tests/mongo/*.test.ts",
-    "test:coverage": "node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=src/lib/** tests/unit/*.test.mjs"
-    ,"test:e2e:smoke": "node ./node_modules/playwright/cli.js test tests/e2e/infrastructure.smoke.spec.ts"
-    ,"test:e2e:cms": "node ./node_modules/playwright/cli.js test tests/e2e/cms.spec.ts"
-    ,"test:e2e:gridfs": "node ./node_modules/playwright/cli.js test --grep @gridfs"
-    ,"test:e2e:cloudinary": "node ./node_modules/playwright/cli.js test --grep @cloudinary"
-    ,"test:e2e:visual-smoke": "node ./node_modules/playwright/cli.js test tests/e2e/visual-fixture.spec.ts"
+    "test:coverage": "node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=src/lib/** tests/unit/*.test.mjs",
+    "test:e2e:smoke": "node ./node_modules/playwright/cli.js test tests/e2e/infrastructure.smoke.spec.ts",
+    "test:e2e:cms": "node ./node_modules/playwright/cli.js test tests/e2e/cms.spec.ts",
+    "test:e2e:gridfs": "node ./node_modules/playwright/cli.js test --grep @gridfs",
+    "test:e2e:cloudinary": "node ./node_modules/playwright/cli.js test --grep @cloudinary",
+    "test:e2e:visual-smoke": "node ./node_modules/playwright/cli.js test tests/e2e/visual-fixture.spec.ts"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",
@@ -46,7 +46,6 @@
     "mediainfo.js": "^0.3.9",
     "mongodb": "7.9.1",
     "next": "16.4.6",
-    "next-cloudinary": "^7.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "^0.35.5",
@@ -64,7 +63,6 @@
     "axe-core": "4.14.0",
     "eslint": "^10.0.0",
     "eslint-plugin-react-hooks": "^7.1.0",
-    "lighthouse": "13.6.0",
     "playwright": "1.65.1",
     "tailwindcss": "^4.0.0",
     "typescript": "~6.0.0",

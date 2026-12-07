@@ -1,7 +1,0 @@
-# Media failure recovery report
-
-SPRINT-002R status: partial. Expired upload cleanup uses an exclusive lease and records retryable storage failures; failed or stale media deletion is retried through the existing transactional reference guard. A missing Cloudinary object is flagged for manual review. Cleanup rechecks references immediately before storage deletion. Concurrency tests cover two cleanup requests and an attachment racing a deletion for a service cover. The fixture verifies that one conflicting request fails and no successful service attachment points at deleted media.
-
-An injected provider deletion failure now demonstrates a durable `deletion_failed` status followed by a successful retry and idempotent repeated deletion. A separate simulated interruption changes the deletion reservation after provider confirmation and demonstrates a failed response followed by stale-lease recovery. The tests also cover concurrent finalization, concurrent deletion and a rejected replacement with the original intact.
-
-The suite does not yet inject Cloudinary timeouts, an actual MongoDB write failure after provider deletion, interrupted finalization, or every requested concurrency interleaving. Do not interpret these safeguards as proof that those scenarios are solved. A provider deletion followed by an interrupted database update requires lease expiry and a retry; provider `not found` is treated as an idempotent deletion confirmation. Do not delete any unrelated provider objects while investigating.

@@ -1,12 +1,13 @@
-/node_modules/
-/.next/
+**/node_modules/
+**/.next/
+**/.next-*/
 /out/
-/coverage/
-/test-results/
-/.artifacts/
-/.vercel/
-/.npm-cache/
-/.data/
+**/coverage/
+**/test-results/
+**/.artifacts/
+**/.vercel/
+**/.npm-cache/
+**/.data/
 /supabase/.temp/
 /supabase/.branches/
 

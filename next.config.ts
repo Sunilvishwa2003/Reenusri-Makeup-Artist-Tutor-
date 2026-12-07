@@ -6,6 +6,7 @@ const issues = deploymentIssues();
 if (issues.length) throw new Error("Deployment configuration: " + issues.join(". "));
 
 const config: NextConfig = {
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   poweredByHeader: false,
   async headers() {
     const privateHeaders = [
