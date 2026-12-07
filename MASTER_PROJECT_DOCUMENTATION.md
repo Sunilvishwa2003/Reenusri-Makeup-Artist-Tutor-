@@ -291,7 +291,7 @@ Verified on 2026-12-07 after the moves and fixes:
 | Full Playwright suite | 10 passed, 0 failed, 1 Cloudinary live-provider placeholder skipped. The separate guarded Mongo/Cloudinary provider integration suite passed 24/24. |
 | Route sweep | 13 public routes and 18 authenticated admin modules returned successfully; `/admin/profile` was separately confirmed HTTP 200 with its heading and form. |
 | Health/API | Next `/api/health` returned 200; CMS, booking, enquiry and media browser checks exercised the Express API and MongoDB. |
-| Container build | Not run: Docker CLI is installed, but the Docker daemon pipe is unavailable in this session. Dockerfile and workspace paths were checked statically. |
+| Container build | Not run: Docker CLI is installed, but the Docker daemon pipe is unavailable. Dockerfile and workspace paths were checked statically. |
 | Dependency audit | Pass; compatible transitive `cross-spawn` and `minimatch` fixes were written to the lockfile; clean `npm ci` reports 0 vulnerabilities. No direct dependency ranges were changed. |
 
 The guarded Cloudinary provider integration used the locally configured provider credentials and generated disposable test media; upload authorization, preview, delivery, deletion and cleanup passed. The separate Playwright live-provider placeholder remains skipped. This verifies provider behavior only; it does not verify the Cloudinary credentials configured in staging. Staging Vercel/Render secrets, Atlas records and live administrator login were not read or changed in this restructuring task.
@@ -345,7 +345,7 @@ Production/staging must use separate keys, database users, Atlas databases and s
 - Backend: Render service URL is not recorded because the Render project dashboard and service credentials are unavailable in this workspace. Configure the Render service with repository root as build context, `backend/Dockerfile`, startup via that Dockerfile, and `/health` as health check.
 - Staging persistence target: MongoDB Atlas database `reenusri_staging`; staging runtime secrets must be configured in Vercel and Render secret settings, never in this document or a local dev `.env.local`.
 - Current local `.env.local` is explicitly `MONGO_STAGE=local` and `MONGODB_DATABASE=reenusri_dev`; its credentials were not used for staging verification or deployment.
-- Staging deployment workflow: commit to the `staging` branch, allow the connected Vercel/Render staging services to build from the configured roots, then verify both health endpoints, the admin session lifecycle, content/API reads and media acceptance. Commit `b8eeb5d` was pushed to `staging`. GitHub reports the `reenusri-staging` Vercel deployment as pending; a separate `reenusri-makeup-artist-tutor` Vercel check reported failure and is not the staging project. The supplied staging URL returned HTTP 200 for `/api/health` (`{"status":"ok"}`) and `/admin/login`, but these checks do not establish that commit `b8eeb5d` is deployed. Render deployment and dashboard settings remain unverified.
+- Staging deployment workflow: commit to the `staging` branch, allow the connected Vercel/Render staging services to build from the configured roots, then verify both health endpoints, the admin session lifecycle, content/API reads and media acceptance. Commit `b8eeb5d` was pushed to `staging`; GitHub CI and browser smoke jobs passed. The Vercel `reenusri-staging` check changed from pending to failure. Its public status asks for `npx vercel inspect dpl_2HboQPrQFEoTh5TrGUQDRxLrVp7p --logs`; the Vercel deployment page did not expose logs, and this environment has no Vercel CLI session or token, so the underlying failure reason is unknown and cannot be safely fixed here. A separate Vercel project check also failed; its settings were not changed. The supplied staging URL returned HTTP 200 for `/api/health` (`{"status":"ok"}`) and `/admin/login`, but this does not prove commit `b8eeb5d` is deployed. No Render deployment was listed for the commit; its URL and dashboard settings are unavailable. Local `.env.local` targets `reenusri_dev`, not staging. Staging secrets, API-key parity, Atlas connectivity, admin session lifecycle and staging Cloudinary operations remain unverified.
 
 ### Backups and recovery
 
@@ -364,7 +364,7 @@ Back up the database and GridFS collections together. Rehearse restore to a sepa
 | Admin dashboard functionality | PASS | All 18 navigation modules rendered with a generated admin session; production browser coverage also verified login, session persistence, services, booking/enquiry views and logout. |
 | Code quality and project structure | PASS | Workspace install, lint, frontend/backend typecheck, unit tests and production build pass after the restructuring fixes. |
 | Creativity and problem-solving | PASS | Makeup/academy site features include a custom Mongo CMS, secured sessions, signed media, media reconciliation and booking workflows. |
-| Deployment and documentation | PARTIAL | Workspace-aware Vercel, Render Dockerfile and CI settings passed static review; Docker daemon and actual Vercel/Render project settings were unavailable for end-to-end deployment verification. |
+| Deployment and documentation | PARTIAL | GitHub CI/browser smoke passed and workspace deployment files passed static review. Vercel staging failed with logs inaccessible without its CLI login; Render deployment, staging secrets/Atlas, live admin acceptance and staging media remain unverified. Docker daemon unavailable. |
 
 ### Final checklist and remaining work
 
@@ -376,8 +376,8 @@ Back up the database and GridFS collections together. Rehearse restore to a sepa
 - [x] Reran lint, frontend/backend typecheck, unit, Mongo integration (24 passed, including guarded Cloudinary provider operations), production build and local browser checks from workspace paths.
 - [x] Checked responsiveness at 320, 375, 390, 768, 1024, 1440 and 1920px; public pages and admin overview/profile had no horizontal overflow in the automated local sweep.
 - [x] Consolidated the relevant development history here and removed `docs/DEVELOPMENT_LOG.md` after confirming no remaining references.
-- [ ] Apply Vercel Root Directory/outside-source setting and confirm Render context/Dockerfile settings in their dashboards before staging deployment.
-- [ ] Verify a real staging administrator login using the staging account and platform secrets; this task used generated local credentials only. Cloudinary remains gated.
+- [ ] Inspect the failed Vercel staging build logs using the authenticated Vercel CLI, fix the reported staging build issue, and confirm the new monorepo commit is deployed. Verify Vercel Root Directory/outside-source settings and Render root build context/Dockerfile settings in their dashboards.
+- [ ] Verify staging environment values/key parity and Atlas connectivity, then test a real administrator login, dashboard modules, session persistence/logout, and authorized Cloudinary upload/preview/delivery/deletion. Staging credentials were unavailable; no password was reset.
 - [ ] Finish manual accessibility review, broader create/edit/archive browser coverage, representative staging performance checks and backup/restore rehearsal.
 - [ ] Keep external notification delivery, Cloudinary cutover and provider failure-injection work disabled until their separate approval and test gates are met.
 
