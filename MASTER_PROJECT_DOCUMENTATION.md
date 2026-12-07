@@ -162,7 +162,7 @@ Media upload uses a separate authenticated upload-intent/finalize workflow, foll
 
 ## 17. UI/UX and responsiveness
 
-The restored visual direction is a warm bridal editorial presentation with shared spacing, typography, color tokens, responsive cards/forms/navigation, semantic landmarks, keyboard focus and reduced-motion handling. The project includes browser and accessibility tooling, but this cleanup has not performed a fresh cross-width visual or accessibility audit. No design changes were made.
+The restored visual direction is a warm bridal editorial presentation with shared spacing, typography, color tokens, responsive cards/forms/navigation, semantic landmarks, keyboard focus and reduced-motion handling. The cleanup made one CSS transform-origin adjustment to preserve the existing 3D scroll effect without horizontal overflow; the visual fixture and seven viewport widths pass locally. A complete accessibility audit was not performed.
 
 ## 18. Challenges and implemented solutions
 
