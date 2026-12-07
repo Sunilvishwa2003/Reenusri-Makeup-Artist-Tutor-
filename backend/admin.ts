@@ -83,6 +83,9 @@ void main().catch(error => {
   if (error instanceof AdminSetupError) console.error(error.message);
   else if (error instanceof MongoServerError && error.code === 11000) console.error("That account already exists. Use admin:reset-password to set a new password.");
   else if (error instanceof Error && error.name === "AbortError") console.error("Administrator setup cancelled.");
+  else if (error instanceof MongoServerError) console.error(`MongoDB operation failed (code ${error.code}). Check Atlas credentials and database permissions.`);
+  else if (error instanceof Error && /MongoServerSelection|MongoNetwork/.test(error.name)) console.error("Could not connect to the staging Atlas cluster. Check the URI host and Atlas IP access list.");
+  else if (error instanceof Error) console.error(`Administrator operation failed (${error.name}). Check staging database access.`);
   else console.error("The administrator operation failed. Check that the configured MongoDB replica set is running.");
   process.exitCode = 1;
 });

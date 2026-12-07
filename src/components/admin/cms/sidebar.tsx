@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell, CalendarDays, CalendarRange, CircleHelp, Clock3, FileImage, GraduationCap, House,
-  Image, LayoutDashboard, Menu, MessageSquare, Package, PanelLeftClose, PanelLeftOpen,
+  Image, LayoutDashboard, LogOut, Menu, MessageSquare, Package, PanelLeftClose, PanelLeftOpen,
   Settings, Sparkles, Star, Tags, UserRound, Users,
   type LucideIcon,
 } from "lucide-react";
@@ -49,7 +49,7 @@ function Navigation({ close, compact = false }: Readonly<{ close?: () => void; c
       })}
       <form action={cmsSignOut}>
         <button aria-label={compact ? "Log out" : undefined} className={`mt-1 flex min-h-11 w-full items-center rounded-lg py-2 text-start text-sm font-medium text-action hover:bg-background ${compact ? "justify-center px-2" : "gap-3 px-3"}`} title={compact ? "Log out" : undefined} type="submit">
-          <span aria-hidden="true" className="text-lg leading-none">â†�</span><span className={compact ? "sr-only" : "min-w-0 truncate"}>Log out</span>
+          <LogOut aria-hidden="true" className="shrink-0" size={18} /><span className={compact ? "sr-only" : "min-w-0 truncate"}>Log out</span>
         </button>
       </form>
     </nav>
