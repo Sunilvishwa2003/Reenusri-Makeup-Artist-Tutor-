@@ -1,5 +1,5 @@
 .git
-**/.next
+.next
 .npm-cache
 .data
 .vercel
@@ -9,6 +9,4 @@ node_modules
 **/.env
 **/.env.*
 test-results
-**/test-results
-**/.artifacts
 coverage

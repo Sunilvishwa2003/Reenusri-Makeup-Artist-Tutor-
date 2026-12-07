@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { MongoClient, type Db, type ClientSession, type Document } from "mongodb";
-import { siteSettingsId } from "@reenusri/shared/lib/cms/constants";
+import { siteSettingsId } from "@/lib/cms/constants";
 
 export class CmsError extends Error {
   constructor(readonly code: string, message: string, readonly status = 400) {

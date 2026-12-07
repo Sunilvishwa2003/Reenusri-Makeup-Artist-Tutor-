@@ -5,7 +5,7 @@ import { Router, raw, type Request, type Response } from "express";
 import { GridFSBucket, type Db, type ClientSession } from "mongodb";
 import { z } from "zod";
 import sharp from "sharp";
-import { defaultMediaLimits, mediaExtensions, readMediaBudget } from "@reenusri/shared/lib/cms/media-policy";
+import { defaultMediaLimits, mediaExtensions, readMediaBudget } from "@/lib/cms/media-policy";
 import { cloudinaryPrivateDownloadUrl, deleteCloudinaryAsset, getCloudinaryAsset, signedCloudinaryUpload, verifyCloudinaryAsset } from "./cloudinary";
 import type { MediaPolicy } from "./media-config";
 import { CmsError, record, timestamp } from "./database";

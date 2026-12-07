@@ -17,7 +17,7 @@ export async function processNotificationBatch(db: Awaited<ReturnType<typeof con
 }
 
 async function main() {
-  if (existsSync("../.env.local")) loadEnvFile("../.env.local");
+  if (existsSync(".env.local")) loadEnvFile(".env.local");
   if (process.env.NOTIFICATION_WORKER_ENABLED !== "true") throw new Error("Notification worker is disabled. Set NOTIFICATION_WORKER_ENABLED=true only for an approved environment.");
   const { client, db } = await connectDatabase();
   const workerId = `worker-${randomUUID()}`;

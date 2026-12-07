@@ -5,19 +5,19 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["**/.next/**", "**/.npm-cache/**", "**/.artifacts/**", "**/out/**", "**/coverage/**", "**/test-results/**", "**/next-env.d.ts"]),
+  globalIgnores([".next/**", ".npm-cache/**", ".artifacts/**", "out/**", "coverage/**", "test-results/**", "next-env.d.ts"]),
   js.configs.recommended,
   {
-    files: ["frontend/**/*.mjs"],
+    files: ["tests/**/*.mjs"],
     languageOptions: { globals: { Buffer: "readonly", File: "readonly", Request: "readonly", URL: "readonly", URLSearchParams: "readonly",
-      AbortSignal: "readonly", console: "readonly", document: "readonly", fetch: "readonly", innerWidth: "readonly", process: "readonly", window: "readonly" } },
+      AbortSignal: "readonly", console: "readonly", document: "readonly", fetch: "readonly", process: "readonly", window: "readonly" } },
   },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [tseslint.configs.recommended],
   },
   {
-    files: ["frontend/src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}"],
     extends: [reactHooks.configs.flat.recommended],
     plugins: { "@next/next": nextPlugin },
     rules: {
@@ -25,5 +25,4 @@ export default defineConfig([
       ...nextPlugin.configs["core-web-vitals"].rules,
     },
   },
-  { settings: { next: { rootDir: "frontend/" } } },
 ]);

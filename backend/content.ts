@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { Db, ClientSession, Document } from "mongodb";
 import { z } from "zod";
-import { cmsModules, getModuleFields, type CmsModule, type CmsRecord } from "@reenusri/shared/lib/cms/modules";
-import { readCmsField } from "@reenusri/shared/lib/validation/cms";
-import { syllabusSchema } from "@reenusri/shared/lib/validation/course";
+import { cmsModules, getModuleFields, type CmsModule, type CmsRecord } from "@/lib/cms/modules";
+import { readCmsField } from "@/lib/validation/cms";
+import { syllabusSchema } from "@/lib/validation/course";
 import { audit, CmsError, published, record, settingsId, timestamp, versionAfter } from "./database";
 
 const cmsPayload = z.object({
