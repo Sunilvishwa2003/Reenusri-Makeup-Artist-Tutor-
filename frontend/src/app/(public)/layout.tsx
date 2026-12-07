@@ -43,7 +43,7 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
         {children}
       </main>
       <PublicFooter address={settings?.address} businessDescription={settings?.business_description} businessName={businessName} hasFloatingContact={Boolean(whatsappHref)} logo={footerLogo ?? logo} />
-      {whatsappHref && <WhatsAppContact href={whatsappHref} />}
+      {whatsappHref && <aside aria-label="Quick contact"><WhatsAppContact href={whatsappHref} /></aside>}
     </div>
   );
 }

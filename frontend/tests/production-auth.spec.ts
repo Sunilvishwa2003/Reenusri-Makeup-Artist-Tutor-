@@ -1,5 +1,9 @@
 import { expect, test } from "playwright/test";
 import { randomUUID } from "node:crypto";
+import { GridFSBucket } from "mongodb";
+import sharp from "sharp";
+import axe from "axe-core";
+import { settingsId } from "../../backend/database";
 import { signInThroughUi } from "./fixtures/admin-ui";
 import { startProductionCmsFixture, type VisualCmsFixture } from "./fixtures/mongo-cms";
 
@@ -64,4 +68,49 @@ test("production build accepts generated booking and course enquiry workflows", 
   await expect.poll(() => fixture.db.collection("enquiries").countDocuments({ customer_email: enquiryEmail, course_id: courseId })).toBe(1);
 
   await signInThroughUi(page, fixture); await page.goto(fixture.siteUrl + "/admin/bookings"); await expect(page.getByText(`Booking ${suffix}`, { exact: true })).toBeVisible(); await page.goto(fixture.siteUrl + "/admin/enquiries"); await expect(page.getByText(`Course ${suffix}`, { exact: true })).toBeVisible();
+});
+
+test("production hero selects one image per viewport and labels the floating contact landmark", async ({ page }) => {
+  const hero = await fixture.db.collection("homepage_sections").findOne({ section_key: "hero" });
+  expect(hero).not.toBeNull();
+  const id = (await fixture.db.collection("admin_credentials").findOne({ email: fixture.email }))?.id;
+  if (typeof id !== "string") throw new Error("Fixture administrator ID is missing.");
+  const mobilePath = `${id}/${randomUUID()}.webp`;
+  const desktopPath = `${id}/${randomUUID()}.webp`;
+  const bytes = await sharp({ create: { width: 32, height: 36, channels: 3, background: "#b76e79" } }).webp().toBuffer();
+  const bucket = new GridFSBucket(fixture.db, { bucketName: "cms_files" });
+  for (const path of [mobilePath, desktopPath]) {
+    const stream = bucket.openUploadStream(`cms-media/${path}`, { metadata: { contentType: "image/webp" } });
+    await new Promise<void>((resolve, reject) => { stream.once("finish", resolve); stream.once("error", reject); stream.end(bytes); });
+  }
+  const timestamp = new Date().toISOString();
+  await fixture.db.collection("media_assets").insertMany([mobilePath, desktopPath].map(path => ({ id: randomUUID(), path, title: "Generated hero test image", alt_text: "Generated makeup artist portrait", mime_type: "image/webp", size_bytes: bytes.length, width: 32, height: 36, provider: "gridfs", archived_at: null, lifecycle_status: "active", created_at: timestamp, updated_at: timestamp })));
+  await fixture.db.collection("homepage_sections").updateOne({ id: hero!.id }, { $set: { image_path: desktopPath, mobile_image_path: mobilePath } });
+  await fixture.db.collection("site_settings").updateOne({ id: settingsId }, { $set: { whatsapp: "15555550123" } });
+
+  for (const [width, imagePath] of [[320, mobilePath], [1440, desktopPath]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(fixture.siteUrl + "/", { waitUntil: "domcontentloaded" });
+    const image = page.locator(".hero-photo-frame img");
+    await expect.poll(() => image.evaluate(element => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
+    expect(new URL(await image.evaluate(element => (element as HTMLImageElement).currentSrc)).pathname).toBe(`/api/media/${imagePath}`);
+  }
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(fixture.siteUrl + "/", { waitUntil: "domcontentloaded" });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.waitForTimeout(950);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+  }
+  await expect(page.getByRole("complementary", { name: "Quick contact" }).getByRole("link", { name: /contact reenusri on whatsapp/i })).toBeVisible();
+  await page.addScriptTag({ content: axe.source });
+  const accessibility = await page.evaluate(async () => {
+    const engine = (window as Window & { axe?: { run: (context: Document, options: object) => Promise<{ violations: Array<{ id: string }> }> } }).axe;
+    if (!engine) throw new Error("Axe did not load in the page.");
+    return (await engine.run(document, { runOnly: { type: "rule", values: ["color-contrast", "region"] } })).violations.map(({ id }) => id);
+  });
+  expect(accessibility).toEqual([]);
 });

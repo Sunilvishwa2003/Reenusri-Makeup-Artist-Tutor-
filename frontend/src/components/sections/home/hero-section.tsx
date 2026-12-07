@@ -1,5 +1,6 @@
 import { ResilientImage } from "@/components/ui/resilient-image";
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import { getImageProps } from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { publicPages, siteName } from "@/lib/site";
@@ -16,6 +17,11 @@ interface HeroSectionProps {
 
 export function HeroSection({ copy, photo, mobilePhoto, businessName = siteName, primaryLabel = "Book Appointment", secondaryLabel = "Explore Services" }: Readonly<HeroSectionProps>) {
   const hasDistinctMobilePhoto = Boolean(mobilePhoto && (!photo || mobilePhoto.src !== photo.src));
+  const artDirectedPhoto = Boolean(photo && mobilePhoto && hasDistinctMobilePhoto && mobilePhoto.alt === photo.alt);
+  const mobileSrcSet = artDirectedPhoto && mobilePhoto ? getImageProps({
+    alt: mobilePhoto.alt, src: mobilePhoto.src, width: 800, height: 900, sizes: "calc(100vw - 2rem)",
+    unoptimized: !mobilePhoto.src.startsWith("/") || mobilePhoto.src.startsWith("/api/media/"),
+  }).props.srcSet ?? mobilePhoto.src : undefined;
   return (
     <section aria-labelledby="home-title" className="relative isolate overflow-hidden border-b border-line bg-linear-to-br from-background via-[#fbf2ee] to-secondary/30 before:absolute before:top-[-12rem] before:right-[-9rem] before:-z-10 before:size-[28rem] before:rounded-full before:bg-accent/15 before:blur-3xl">
       <Container className="grid items-center gap-10 py-12 sm:py-16 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-16 lg:py-20 xl:py-24">
@@ -36,26 +42,42 @@ export function HeroSection({ copy, photo, mobilePhoto, businessName = siteName,
         </div>
         <figure className="motion-hero-image mx-auto w-full min-w-0 max-w-xl md:max-w-none">
           <div className="hero-photo-frame relative aspect-[4/4.5] w-full overflow-hidden rounded-t-[36%] rounded-b-3xl border border-accent/30 bg-secondary shadow-soft ring-8 ring-surface/45 md:aspect-[5/5.2]">
-            {mobilePhoto && hasDistinctMobilePhoto && <ResilientImage
-              alt={mobilePhoto.alt}
-              className={`hero-photo object-cover object-[center_36%]${photo ? " sm:hidden" : ""}`}
-              fetchPriority="high"
-              fill
-              loading="eager"
-              sizes="calc(100vw - 2rem)"
-              src={mobilePhoto.src}
-              unoptimized={mobilePhoto.src.startsWith("/api/media/")}
-            />}
-            {photo && <ResilientImage
-              alt={photo.alt}
-              className={`hero-photo object-cover object-[center_36%]${hasDistinctMobilePhoto ? " hidden sm:block" : ""}`}
-              fetchPriority="high"
-              fill
-              loading="eager"
-              sizes="(min-width: 1280px) 590px, (min-width: 768px) 49vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2rem)"
-              src={photo.src}
-              unoptimized={photo.src.startsWith("/api/media/")}
-            />}
+            {artDirectedPhoto && photo && mobilePhoto ? (
+              <picture className="absolute inset-0">
+                <source media="(max-width: 639px)" sizes="calc(100vw - 2rem)" srcSet={mobileSrcSet} />
+                <ResilientImage
+                  alt={photo.alt}
+                  className="hero-photo object-cover object-[center_36%]"
+                  fetchPriority="high"
+                  fill
+                  sizes="(min-width: 1280px) 590px, (min-width: 768px) 49vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2rem)"
+                  src={photo.src}
+                  unoptimized={!photo.src.startsWith("/") || photo.src.startsWith("/api/media/")}
+                />
+              </picture>
+            ) : (
+              <>
+                {mobilePhoto && hasDistinctMobilePhoto && <ResilientImage
+                  alt={mobilePhoto.alt}
+                  className={`hero-photo object-cover object-[center_36%]${photo ? " sm:hidden" : ""}`}
+                  fill
+                  loading="lazy"
+                  sizes="calc(100vw - 2rem)"
+                  src={mobilePhoto.src}
+                  unoptimized={!mobilePhoto.src.startsWith("/") || mobilePhoto.src.startsWith("/api/media/")}
+                />}
+                {photo && <ResilientImage
+                  alt={photo.alt}
+                  className={`hero-photo object-cover object-[center_36%]${hasDistinctMobilePhoto ? " hidden sm:block" : ""}`}
+                  fetchPriority={hasDistinctMobilePhoto ? undefined : "high"}
+                  fill
+                  loading="lazy"
+                  sizes="(min-width: 1280px) 590px, (min-width: 768px) 49vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2rem)"
+                  src={photo.src}
+                  unoptimized={!photo.src.startsWith("/") || photo.src.startsWith("/api/media/")}
+                />}
+              </>
+            )}
           </div>
           {(mobilePhoto?.caption ?? photo?.caption) && <figcaption className="mt-2 text-right text-sm text-muted">{mobilePhoto?.caption ?? photo?.caption}</figcaption>}
         </figure>

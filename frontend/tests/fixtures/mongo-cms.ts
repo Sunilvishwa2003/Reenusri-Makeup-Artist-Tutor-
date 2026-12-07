@@ -72,9 +72,10 @@ async function availablePort() {
 
 export async function startVisualCmsFixture(): Promise<VisualCmsFixture> {
   const fixture = await startMongoCmsFixture(); const port = await availablePort(); const siteUrl = `http://127.0.0.1:${port}`;
+  const distDir = path.join(".npm-cache", `next-dev-${port}`);
   let output = "";
   const next = spawn(process.execPath, ["../node_modules/next/dist/bin/next", "dev", "-H", "127.0.0.1", "-p", String(port)], {
-    windowsHide: true, stdio: "pipe", env: { ...process.env, NODE_ENV: "development", CMS_BACKEND: "mongo", DEPLOYMENT_ENV: "local", MONGO_API_ORIGIN: fixture.origin,
+    windowsHide: true, stdio: "pipe", env: { ...process.env, NODE_ENV: "development", NEXT_DIST_DIR: distDir, CMS_BACKEND: "mongo", DEPLOYMENT_ENV: "local", MONGO_API_ORIGIN: fixture.origin,
       MONGO_API_KEY: fixture.key, MONGO_FRONTEND_ORIGIN: siteUrl, MONGO_PRODUCTION_API_ORIGIN: "", NEXT_TELEMETRY_DISABLED: "1" },
   });
   next.stdout?.on("data", value => { output += String(value); }); next.stderr?.on("data", value => { output += String(value); });
@@ -83,8 +84,8 @@ export async function startVisualCmsFixture(): Promise<VisualCmsFixture> {
     try { ready = (await fetch(siteUrl + "/api/health", { signal: AbortSignal.timeout(1_000) })).ok; } catch { /* Server still starting. */ }
     if (ready || next.exitCode !== null) break; await delay(300);
   }
-  if (!ready) { await stop(next); await fixture.close(); throw new Error(`Visual Next.js fixture did not become ready. ${output.slice(-2_000)}`); }
-  return { ...fixture, siteUrl, async close() { await stop(next); await fixture.close(); } };
+  if (!ready) { await stop(next); await fixture.close(); await rm(path.resolve(distDir), { recursive: true, force: true, maxRetries: 3 }); throw new Error(`Visual Next.js fixture did not become ready. ${output.slice(-2_000)}`); }
+  return { ...fixture, siteUrl, async close() { await stop(next); await fixture.close(); await rm(path.resolve(distDir), { recursive: true, force: true, maxRetries: 3 }); } };
 }
 
 /** Starts the already-built Next.js application rather than the development server. */
