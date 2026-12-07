@@ -345,7 +345,7 @@ Production/staging must use separate keys, database users, Atlas databases and s
 - Backend: Render service URL is not recorded because the Render project dashboard and service credentials are unavailable in this workspace. Configure the Render service with repository root as build context, `backend/Dockerfile`, startup via that Dockerfile, and `/health` as health check.
 - Staging persistence target: MongoDB Atlas database `reenusri_staging`; staging runtime secrets must be configured in Vercel and Render secret settings, never in this document or a local dev `.env.local`.
 - Current local `.env.local` is explicitly `MONGO_STAGE=local` and `MONGODB_DATABASE=reenusri_dev`; its credentials were not used for staging verification or deployment.
-- Staging deployment workflow: commit to the `staging` branch, allow the connected Vercel/Render staging services to build from the configured roots, then verify both health endpoints, the admin session lifecycle, content/API reads and media acceptance. This task has not verified that both hosts auto-deploy from GitHub or changed their dashboard settings.
+- Staging deployment workflow: commit to the `staging` branch, allow the connected Vercel/Render staging services to build from the configured roots, then verify both health endpoints, the admin session lifecycle, content/API reads and media acceptance. Commit `b8eeb5d` was pushed to `staging`. GitHub reports the `reenusri-staging` Vercel deployment as pending; a separate `reenusri-makeup-artist-tutor` Vercel check reported failure and is not the staging project. The supplied staging URL returned HTTP 200 for `/api/health` (`{"status":"ok"}`) and `/admin/login`, but these checks do not establish that commit `b8eeb5d` is deployed. Render deployment and dashboard settings remain unverified.
 
 ### Backups and recovery
 
@@ -381,7 +381,7 @@ Back up the database and GridFS collections together. Rehearse restore to a sepa
 - [ ] Finish manual accessibility review, broader create/edit/archive browser coverage, representative staging performance checks and backup/restore rehearsal.
 - [ ] Keep external notification delivery, Cloudinary cutover and provider failure-injection work disabled until their separate approval and test gates are met.
 
-**Checkpoint:** `50b7250` (`Checkpoint sidebar and admin reset diagnostics`). The restructure is on branch `staging`; final staging push and deployment verification are pending.
+**Checkpoint:** `50b7250` (`Checkpoint sidebar and admin reset diagnostics`). Restructure commit `b8eeb5d` (`Restructure project into npm workspaces`) was pushed to the dedicated `staging` branch. Staging Vercel deployment is pending; Render and acceptance verification remain incomplete.
 
 **Files moved:** Next app/config/assets/tests into `frontend/`; Express tests and scripts into `backend/`; shared type/domain modules into `packages/shared/`; Vercel config into `frontend/`.
 
