@@ -117,3 +117,8 @@
 
 - Added an explicit `--show-password` option for terminal administrator setup and reset; hidden input remains the default.
 - Verified the visible reset prompts with synthetic mismatched passwords, and ran `npm run lint`, `npm run typecheck`, and `npm run build` successfully. No staging database operation was attempted.
+## 2026-12-07 — Staging administrator sign-in
+
+- The live staging page still showed the old generic sign-in error because the auth fix had been committed on `main` while Vercel staging deploys from the separate `staging` branch. Applied the focused auth fix and regression tests to `staging` only.
+- Lint, typecheck, build, unit tests (8/8), MongoDB integration tests (23 passed, 1 existing skip), and production-build browser tests (2/2) passed. The staging admin verifier safely refused the local development database.
+- Staging deployment and live login verification are pending the staging branch update. No production resources or administrator credentials were changed.

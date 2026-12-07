@@ -36,8 +36,14 @@ export function createApplication(client: MongoClient, db: Db, config: { key: st
   });
   app.use(express.json({ limit: "512kb" }));
   app.post("/cms/auth/sign-in", async (req, res) => {
-    await countAttempt(db, "login-global", "all", 240, 15 * 60_000);
-    res.json(await signIn(db, req.body));
+    try {
+      await countAttempt(db, "login-global", "all", 240, 15 * 60_000);
+      res.json(await signIn(db, req.body));
+    } catch (error) {
+      if (error instanceof CmsError && error.status === 401) console.warn("[cms-auth] credentials rejected");
+      else if (error instanceof CmsError && error.status === 429) console.warn("[cms-auth] sign-in rate limited");
+      throw error;
+    }
   });
   app.post("/cms/auth/recovery/request", async (req, res) => {
     // Never issue a deliverable secret unless an approved sender can carry it.

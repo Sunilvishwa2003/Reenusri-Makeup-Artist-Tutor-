@@ -14,7 +14,7 @@ test("production build preserves administrator authentication and session bounda
   await page.getByLabel("Email address").fill("invalid@example.test");
   await page.getByLabel("Password", { exact: true }).fill("invalid-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByText("The credentials could not be verified for an administrator account.", { exact: true })).toBeVisible();
+  await expect(page.getByText("The email or password could not be verified.", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/admin\/login/);
 
   await page.getByLabel("Email address").fill(fixture.email);
@@ -26,6 +26,7 @@ test("production build preserves administrator authentication and session bounda
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
   const session = (await page.context().cookies()).find(cookie => cookie.name === "reenusri-admin");
   expect(session).toMatchObject({ httpOnly: true, sameSite: "Lax" });
+  expect(session?.secure).toBe(new URL(fixture.siteUrl).protocol === "https:");
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();

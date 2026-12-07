@@ -141,6 +141,20 @@ test("administrator cookies can be backed by authenticated, revocable Express se
   assert.equal((await cms(token).from("admin_profiles").select("*").eq("id", adminId).maybeSingle()).data?.display_name, "Test operator");
 });
 
+test("sign-in rejects inactive profiles and rate limits without revealing account state", async () => {
+  const inactiveEmail = "inactive@example.test";
+  await createAdministrator(client!, db, { email: inactiveEmail, password: "Inactive fixture password 2026", displayName: "Inactive fixture" });
+  await db.collection("admin_profiles").updateOne({ display_name: "Inactive fixture" }, { $set: { is_active: false } });
+  const inactive = await request("/cms/auth/sign-in", { email: inactiveEmail, password: "Inactive fixture password 2026" });
+  assert.equal(inactive.status, 401);
+  assert.equal((await inactive.json()).message, "The credentials could not be verified for an administrator account.");
+
+  await db.collection("rate_limits").deleteMany({});
+  for (let attempt = 0; attempt < 8; attempt++) assert.equal((await request("/cms/auth/sign-in", { email, password: "wrong" })).status, 401);
+  assert.equal((await request("/cms/auth/sign-in", { email, password })).status, 429);
+  await db.collection("rate_limits").deleteMany({});
+});
+
 test("password recovery stores only a short-lived hash, consumes once, and revokes sessions", async () => {
   const recoveryEmail = "recovery@example.test";
   const priorPassword = "Initial recovery password 2026";

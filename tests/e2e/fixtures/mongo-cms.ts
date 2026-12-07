@@ -92,7 +92,7 @@ export async function startProductionCmsFixture(): Promise<VisualCmsFixture> {
   const fixture = await startMongoCmsFixture(); const port = await availablePort(); const siteUrl = `http://127.0.0.1:${port}`;
   let output = "";
   const next = spawn(process.execPath, ["./node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], {
-    windowsHide: true, stdio: "pipe", env: { ...process.env, NODE_ENV: "production", CMS_BACKEND: "mongo", DEPLOYMENT_ENV: "local", MONGO_API_ORIGIN: fixture.origin,
+    windowsHide: true, stdio: "pipe", env: { ...process.env, NODE_ENV: "production", CMS_BACKEND: "mongo", DEPLOYMENT_ENV: "local", VERCEL_ENV: "development", VERCEL_TARGET_ENV: "development", MONGO_API_ORIGIN: fixture.origin,
       MONGO_API_KEY: fixture.key, MONGO_FRONTEND_ORIGIN: siteUrl, MONGO_PRODUCTION_API_ORIGIN: "", NEXT_TELEMETRY_DISABLED: "1" },
   });
   next.stdout?.on("data", value => { output += String(value); }); next.stderr?.on("data", value => { output += String(value); });
